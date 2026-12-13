@@ -1,0 +1,953 @@
+/**
+ * 5th Grade Christmas Trivia Tournament — Main App Controller
+ */
+
+import {
+  createInitialTournamentState,
+  createDefaultStudents,
+  recordMatchResult,
+  undoMatchResult,
+  canUndoMatch,
+  getReadyMatches,
+  getNextReadyMatch,
+  getStudentStats,
+  getSlotLabel,
+  getTournamentProgress,
+  recomputeStatuses,
+} from './bracket.js';
+import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js';
+import { CategoryWheel } from './wheel.js';
+import { sound, FUNNY_MISS_MODES } from './sound.js';
+
+const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
+
+// ==================== App State ====================
+let appData = loadState();
+let currentView = 'stage';
+let currentBracketFilter = 'all';
+
+// Live round state (in-progress match on the stage)
+let liveRound = {
+  matchId: null,
+  activeTurn: 'A', // 'A' or 'B'
+  questionNumber: 1,
+  selectedCategory: null,
+  currentQuestion: null,
+  answerVisible: false,
+  usedQuestions: {}, // { [catId]: Set<number> }
+  lastCompletedMatchId: null,
+};
+
+let wheel = null;
+let toastTimer = null;
+
+// ==================== Persistence ====================
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.tournament && parsed.categories) {
+        recomputeStatuses(parsed.tournament);
+        return parsed;
+      }
+    }
+  } catch (e) {
+    console.warn('Could not load saved tournament state:', e);
+  }
+  return {
+    tournament: createInitialTournamentState(createDefaultStudents()),
+    categories: DEFAULT_CATEGORIES.map((c) => ({ ...c })),
+    showBuiltInQuestions: true,
+    muted: false,
+    missSoundMode: 'random',
+  };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  } catch (e) {
+    console.warn('Could not save tournament state:', e);
+  }
+}
+
+// ==================== Helpers ====================
+function getStudent(number) {
+  return appData.tournament.students.find((s) => s.number === number) || { number, name: `Student ${number}` };
+}
+
+function formatStudent(number) {
+  const s = getStudent(number);
+  const defaultName = `Student ${number}`;
+  if (!s.name || s.name.trim() === '' || s.name.trim() === defaultName) {
+    return `#${number}`;
+  }
+  return `#${number} (${s.name.trim()})`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+// ==================== Initialization ====================
+function init() {
+  initGarlandLights();
+  initSnowfall();
+
+  sound.setMuted(Boolean(appData.muted));
+  sound.setMissMode(appData.missSoundMode || 'random');
+  updateSoundButton();
+  initSoundboardUI();
+
+  // Initialize Wheel
+  const canvas = document.getElementById('wheel-canvas');
+  wheel = new CategoryWheel(canvas, appData.categories, handleWheelLanded);
+
+  window.addEventListener('resize', () => {
+    if (wheel) wheel.resize();
+  });
+
+  // Ensure an active match is selected if tournament isn't over
+  selectInitialMatch();
+
+  bindEvents();
+  renderAll();
+}
+
+function initGarlandLights() {
+  const container = document.getElementById('garland-lights');
+  if (!container) return;
+  container.innerHTML = '';
+  for (let i = 0; i < 28; i++) {
+    const bulb = document.createElement('span');
+    bulb.className = 'bulb';
+    container.appendChild(bulb);
+  }
+}
+
+function initSnowfall() {
+  const canvas = document.getElementById('snow-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  const flakes = Array.from({ length: 48 }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: 1.2 + Math.random() * 2.4,
+    speedY: 0.35 + Math.random() * 0.75,
+    drift: (Math.random() - 0.5) * 0.4,
+    opacity: 0.25 + Math.random() * 0.45,
+  }));
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  function tick() {
+    ctx.clearRect(0, 0, width, height);
+    for (const f of flakes) {
+      f.y += f.speedY;
+      f.x += f.drift + Math.sin(f.y * 0.012) * 0.25;
+      if (f.y > height + 5) {
+        f.y = -5;
+        f.x = Math.random() * width;
+      }
+      if (f.x > width + 5) f.x = -5;
+      if (f.x < -5) f.x = width + 5;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 253, 248, ${f.opacity})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+function selectInitialMatch() {
+  const t = appData.tournament;
+  if (t.champion) {
+    liveRound.matchId = null;
+    return;
+  }
+  const current = liveRound.matchId ? t.matches[liveRound.matchId] : null;
+  if (!current || current.status !== 'ready') {
+    const next = getNextReadyMatch(t);
+    loadMatchIntoStage(next ? next.id : null);
+  }
+}
+
+function loadMatchIntoStage(matchId) {
+  liveRound.matchId = matchId;
+  liveRound.activeTurn = 'A';
+  liveRound.questionNumber = 1;
+  liveRound.selectedCategory = null;
+  liveRound.currentQuestion = null;
+  liveRound.answerVisible = false;
+  renderStage();
+}
+
+// ==================== Event Bindings ====================
+function bindEvents() {
+  // Navigation tabs
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+
+  // Sound toggle
+  document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+    appData.muted = !appData.muted;
+    sound.setMuted(appData.muted);
+    updateSoundButton();
+    saveState();
+  });
+
+  // Spin wheel button & canvas click
+  const triggerSpin = () => {
+    if (!liveRound.matchId) return;
+    if (wheel.isSpinning) return;
+    document.getElementById('btn-spin-wheel').disabled = true;
+    wheel.spin();
+  };
+  document.getElementById('btn-spin-wheel').addEventListener('click', triggerSpin);
+  document.getElementById('btn-respin').addEventListener('click', triggerSpin);
+  document.getElementById('wheel-canvas').addEventListener('click', triggerSpin);
+
+  // Built-in questions toggle
+  const qToggle = document.getElementById('toggle-builtin-questions');
+  qToggle.checked = appData.showBuiltInQuestions;
+  qToggle.addEventListener('change', () => {
+    appData.showBuiltInQuestions = qToggle.checked;
+    saveState();
+    renderQuestionArea();
+  });
+
+  // Question controls
+  document.getElementById('btn-next-question').addEventListener('click', () => {
+    if (liveRound.selectedCategory) {
+      pickQuestionForCategory(liveRound.selectedCategory.id);
+      renderQuestionArea();
+    }
+  });
+
+  document.getElementById('btn-toggle-answer').addEventListener('click', () => {
+    liveRound.answerVisible = !liveRound.answerVisible;
+    renderQuestionArea();
+  });
+
+  // Judging buttons (Sudden Death: First to miss loses!)
+  document.getElementById('btn-mark-correct').addEventListener('click', handleCorrectAnswer);
+  document.getElementById('btn-mark-missed').addEventListener('click', handleMissedAnswer);
+
+  document.getElementById('btn-swap-starter').addEventListener('click', () => {
+    liveRound.activeTurn = liveRound.activeTurn === 'A' ? 'B' : 'A';
+    renderStage();
+  });
+
+  document.getElementById('btn-pick-another-match').addEventListener('click', () => {
+    switchView('bracket');
+  });
+
+  // Bracket filters & quick play
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentBracketFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      applyBracketFilter();
+    });
+  });
+
+  document.getElementById('btn-bracket-next-match').addEventListener('click', () => {
+    const next = getNextReadyMatch(appData.tournament);
+    if (next) {
+      loadMatchIntoStage(next.id);
+      switchView('stage');
+    } else {
+      showToast('Tournament is complete!');
+    }
+  });
+
+  // Champion banner buttons
+  document.getElementById('btn-champ-bracket').addEventListener('click', () => switchView('bracket'));
+  document.getElementById('btn-champ-reset').addEventListener('click', confirmResetTournament);
+
+  // Roster & setup buttons
+  document.getElementById('btn-shuffle-roster').addEventListener('click', handleShuffleRoster);
+  document.getElementById('btn-reset-tournament').addEventListener('click', confirmResetTournament);
+  document.getElementById('btn-reset-categories').addEventListener('click', () => {
+    appData.categories = DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+    wheel.setCategories(appData.categories);
+    saveState();
+    renderSetup();
+    showToast('Wheel categories reset to defaults!');
+  });
+
+  // Soundboard test buttons
+  document.getElementById('btn-test-miss').addEventListener('click', () => sound.playMiss());
+  document.getElementById('btn-test-correct').addEventListener('click', () => sound.playCorrect());
+  document.getElementById('btn-test-wheel').addEventListener('click', () => sound.playWheelLand());
+  document.getElementById('btn-test-fanfare').addEventListener('click', () => sound.playFanfare());
+
+  // Result modal actions
+  document.getElementById('btn-result-next').addEventListener('click', () => {
+    closeResultModal();
+    const next = getNextReadyMatch(appData.tournament);
+    loadMatchIntoStage(next ? next.id : null);
+    renderAll();
+  });
+
+  document.getElementById('btn-result-bracket').addEventListener('click', () => {
+    closeResultModal();
+    switchView('bracket');
+  });
+
+  document.getElementById('btn-result-undo').addEventListener('click', () => {
+    const id = liveRound.lastCompletedMatchId;
+    if (id && undoMatchResult(appData.tournament, id)) {
+      closeResultModal();
+      saveState();
+      loadMatchIntoStage(id);
+      renderAll();
+      showToast(`Undid result for Match ${id}`);
+    }
+  });
+}
+
+function initSoundboardUI() {
+  const select = document.getElementById('select-miss-sound');
+  if (!select) return;
+  select.innerHTML = '';
+  for (const mode of FUNNY_MISS_MODES) {
+    const opt = document.createElement('option');
+    opt.value = mode.id;
+    opt.textContent = mode.label;
+    select.appendChild(opt);
+  }
+  select.value = appData.missSoundMode || 'random';
+  select.addEventListener('change', () => {
+    appData.missSoundMode = select.value;
+    sound.setMissMode(appData.missSoundMode);
+    saveState();
+    sound.playMiss();
+  });
+}
+
+function switchView(viewName) {
+  currentView = viewName;
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.view === viewName);
+  });
+  document.querySelectorAll('.view').forEach((v) => {
+    v.classList.toggle('active', v.id === `view-${viewName}`);
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (viewName === 'stage' && wheel) {
+    setTimeout(() => wheel.resize(), 20);
+  }
+  renderAll();
+}
+
+function updateSoundButton() {
+  const btn = document.getElementById('btn-sound-toggle');
+  btn.textContent = appData.muted ? '🔇' : '🔊';
+  btn.title = appData.muted ? 'Sound muted (click to unmute)' : 'Sound on (click to mute)';
+}
+
+// ==================== Wheel & Question Flow ====================
+function handleWheelLanded(category) {
+  document.getElementById('btn-spin-wheel').disabled = false;
+  liveRound.selectedCategory = category;
+  pickQuestionForCategory(category.id);
+  renderCategoryDisplay();
+  renderQuestionArea();
+  showToast(`🎡 Category: ${category.name}!`);
+}
+
+function pickQuestionForCategory(catId) {
+  const pool = QUESTION_BANK[catId] || QUESTION_BANK.northpole;
+  if (!liveRound.usedQuestions[catId]) {
+    liveRound.usedQuestions[catId] = new Set();
+  }
+  const used = liveRound.usedQuestions[catId];
+  if (used.size >= pool.length) {
+    used.clear();
+  }
+  const availableIndices = pool
+    .map((_, idx) => idx)
+    .filter((idx) => !used.has(idx));
+  const pickIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+  used.add(pickIdx);
+  liveRound.currentQuestion = pool[pickIdx];
+  liveRound.answerVisible = false;
+}
+
+function handleCorrectAnswer() {
+  const match = appData.tournament.matches[liveRound.matchId];
+  if (!match || match.status !== 'ready') return;
+
+  sound.playCorrect();
+  liveRound.activeTurn = liveRound.activeTurn === 'A' ? 'B' : 'A';
+  liveRound.questionNumber += 1;
+
+  // Automatically draw a fresh question from the current category for the opponent
+  if (liveRound.selectedCategory) {
+    pickQuestionForCategory(liveRound.selectedCategory.id);
+  }
+  renderStage();
+}
+
+function handleMissedAnswer() {
+  const match = appData.tournament.matches[liveRound.matchId];
+  if (!match || match.status !== 'ready') return;
+
+  sound.playMiss();
+
+  const loserNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
+  const winnerNum = liveRound.activeTurn === 'A' ? match.playerB : match.playerA;
+  const catName = liveRound.selectedCategory ? liveRound.selectedCategory.name : 'Christmas Trivia';
+
+  const ok = recordMatchResult(appData.tournament, match.id, winnerNum, {
+    category: catName,
+    exchanges: liveRound.questionNumber,
+  });
+
+  if (!ok) return;
+
+  liveRound.lastCompletedMatchId = match.id;
+  saveState();
+
+  // Let the funny wrong-answer sound play cleanly in full; play holiday fanfare after if a champion is crowned
+  if (appData.tournament.champion) {
+    setTimeout(() => sound.playFanfare(), 1650);
+  }
+  openResultModal(match, winnerNum, loserNum, catName);
+  renderHeaderProgress();
+  renderBracket();
+  renderSetup();
+}
+
+function openResultModal(match, winnerNum, loserNum, catName) {
+  const winner = getStudent(winnerNum);
+  const loser = getStudent(loserNum);
+  const t = appData.tournament;
+
+  document.getElementById('result-winner-num').textContent = `#${winnerNum}`;
+  document.getElementById('result-title').textContent = t.champion === winnerNum
+    ? `🏆 ${winner.name} is the Champion!`
+    : `${winner.name} Wins!`;
+  document.getElementById('result-subtitle').textContent =
+    `${formatStudent(loserNum)} missed on Question #${liveRound.questionNumber} (${catName}).`;
+
+  // Describe exact bracket movements
+  const winMoveEl = document.getElementById('move-winner-text');
+  const lossMoveEl = document.getElementById('move-loser-text');
+
+  if (t.champion === winnerNum) {
+    document.getElementById('result-ribbon').textContent = '🏆 Tournament Champion Crowned!';
+    winMoveEl.textContent = `${formatStudent(winnerNum)} wins the 5th Grade Christmas Trivia Tournament!`;
+    lossMoveEl.textContent = `${formatStudent(loserNum)} finishes as Tournament Runner-Up!`;
+  } else if (match.id === 'GF-1' && winnerNum === match.playerB) {
+    document.getElementById('result-ribbon').textContent = '🔥 Bracket Reset!';
+    winMoveEl.textContent = `${formatStudent(winnerNum)} forces a Grand Finals Reset (Match GF-2)!`;
+    lossMoveEl.textContent = `${formatStudent(loserNum)} takes their first loss — one final match decides it all!`;
+  } else {
+    document.getElementById('result-ribbon').textContent = `🎉 Match ${match.id} Complete!`;
+    if (match.winnerTo) {
+      const nextM = t.matches[match.winnerTo.matchId];
+      winMoveEl.textContent = `${formatStudent(winnerNum)} advances to ${nextM.roundName} (${nextM.id})`;
+    }
+    if (match.loserTo) {
+      const dropM = t.matches[match.loserTo.matchId];
+      lossMoveEl.textContent = `${formatStudent(loserNum)} moves to Losers Bracket (${dropM.id})`;
+    } else {
+      lossMoveEl.textContent = `${formatStudent(loserNum)} is eliminated after 2 losses — great job!`;
+    }
+  }
+
+  document.getElementById('btn-result-next').textContent = t.champion ? 'See Champion 🏆' : 'Next Match ▶';
+  document.getElementById('result-modal').classList.remove('hidden');
+}
+
+function closeResultModal() {
+  document.getElementById('result-modal').classList.add('hidden');
+}
+
+// ==================== Roster & Reset Actions ====================
+function handleShuffleRoster() {
+  const hasProgress = appData.tournament.history.length > 0;
+  if (hasProgress) {
+    const ok = window.confirm(
+      'Shuffling student numbers will reset the current bracket and start a fresh tournament. Continue?'
+    );
+    if (!ok) return;
+  }
+
+  // Fisher-Yates shuffle the names across numbers 1-20
+  const names = appData.tournament.students.map((s) => s.name);
+  for (let i = names.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [names[i], names[j]] = [names[j], names[i]];
+  }
+  const shuffledStudents = names.map((name, idx) => ({
+    number: idx + 1,
+    name,
+  }));
+
+  appData.tournament = createInitialTournamentState(shuffledStudents);
+  saveState();
+  selectInitialMatch();
+  renderAll();
+  showToast('🎲 Student numbers shuffled & bracket refreshed!');
+}
+
+function confirmResetTournament() {
+  const ok = window.confirm(
+    'Reset all match results and start a brand-new 20-student tournament? (Student names will be kept.)'
+  );
+  if (!ok) return;
+
+  const existingStudents = appData.tournament.students.map((s) => ({ ...s }));
+  appData.tournament = createInitialTournamentState(existingStudents);
+  saveState();
+  selectInitialMatch();
+  renderAll();
+  showToast('🎄 Tournament reset! Ready for Match W1-1.');
+}
+
+// ==================== Rendering ====================
+function renderAll() {
+  renderHeaderProgress();
+  renderStage();
+  renderBracket();
+  renderSetup();
+}
+
+function renderHeaderProgress() {
+  const prog = getTournamentProgress(appData.tournament);
+  document.getElementById('progress-text').textContent =
+    `${prog.completedMatches} / ${prog.totalMatches} Matches • ${prog.remainingPlayers} Left`;
+}
+
+function renderStage() {
+  const t = appData.tournament;
+  const champBanner = document.getElementById('champion-banner');
+  const activeStage = document.getElementById('active-stage');
+
+  if (t.champion) {
+    champBanner.classList.remove('hidden');
+    activeStage.classList.add('hidden');
+    const champ = getStudent(t.champion);
+    const runner = getStudent(t.runnerUp);
+    document.getElementById('champion-name').textContent = `#${champ.number} — ${champ.name}`;
+    document.getElementById('runnerup-name').textContent = `Runner-Up: #${runner.number} — ${runner.name}`;
+    return;
+  }
+
+  champBanner.classList.add('hidden');
+  activeStage.classList.remove('hidden');
+
+  if (!liveRound.matchId || t.matches[liveRound.matchId]?.status !== 'ready') {
+    const next = getNextReadyMatch(t);
+    liveRound.matchId = next ? next.id : null;
+  }
+
+  const match = liveRound.matchId ? t.matches[liveRound.matchId] : null;
+  if (!match) return;
+
+  // Match banner
+  const badge = document.getElementById('stage-bracket-badge');
+  badge.className = `bracket-tag ${match.bracket}`;
+  badge.textContent =
+    match.bracket === 'winners'
+      ? 'Winners Bracket'
+      : match.bracket === 'losers'
+      ? 'Losers Bracket (Elimination)'
+      : 'Grand Finals';
+
+  document.getElementById('stage-round-label').textContent = `${match.roundName} • Match ${match.id}`;
+  document.getElementById('stage-rally-badge').textContent = `Question #${liveRound.questionNumber}`;
+
+  // Contender cards
+  const stats = getStudentStats(t);
+  const sA = stats[match.playerA];
+  const sB = stats[match.playerB];
+
+  document.getElementById('num-player-a').textContent = `#${sA.number}`;
+  document.getElementById('name-player-a').textContent = sA.name;
+  document.getElementById('record-player-a').textContent =
+    `${sA.wins}W – ${sA.losses}L • ${sA.losses === 0 ? 'Undefeated' : '1 Loss (Must Win)'}`;
+
+  document.getElementById('num-player-b').textContent = `#${sB.number}`;
+  document.getElementById('name-player-b').textContent = sB.name;
+  document.getElementById('record-player-b').textContent =
+    `${sB.wins}W – ${sB.losses}L • ${sB.losses === 0 ? 'Undefeated' : '1 Loss (Must Win)'}`;
+
+  const cardA = document.getElementById('card-player-a');
+  const cardB = document.getElementById('card-player-b');
+  const turnA = document.getElementById('turn-a');
+  const turnB = document.getElementById('turn-b');
+
+  if (liveRound.activeTurn === 'A') {
+    cardA.classList.add('active-turn');
+    cardB.classList.remove('active-turn');
+    turnA.textContent = '⭐ Answering Now';
+    turnB.textContent = 'Waiting Turn';
+  } else {
+    cardB.classList.add('active-turn');
+    cardA.classList.remove('active-turn');
+    turnB.textContent = '⭐ Answering Now';
+    turnA.textContent = 'Waiting Turn';
+  }
+
+  // Judging prompt
+  const activeNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
+  document.getElementById('prompt-player-name').textContent = formatStudent(activeNum);
+
+  renderCategoryDisplay();
+  renderQuestionArea();
+  renderReadyQueue();
+}
+
+function renderCategoryDisplay() {
+  const display = document.getElementById('category-display');
+  const iconEl = document.getElementById('cat-icon');
+  const nameEl = document.getElementById('cat-name');
+
+  if (liveRound.selectedCategory) {
+    display.classList.remove('empty');
+    display.style.background = liveRound.selectedCategory.color;
+    iconEl.textContent = liveRound.selectedCategory.icon || '🎄';
+    nameEl.textContent = liveRound.selectedCategory.name;
+  } else {
+    display.classList.add('empty');
+    display.style.background = '';
+    iconEl.textContent = '🎄';
+    nameEl.textContent = 'Spin the wheel to choose a category!';
+  }
+}
+
+function renderQuestionArea() {
+  const qBox = document.getElementById('question-box');
+  const customBox = document.getElementById('custom-question-box');
+  const match = liveRound.matchId ? appData.tournament.matches[liveRound.matchId] : null;
+  if (!match) return;
+
+  const activeNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
+
+  if (!liveRound.selectedCategory) {
+    qBox.classList.add('hidden');
+    customBox.classList.add('hidden');
+    return;
+  }
+
+  if (appData.showBuiltInQuestions && liveRound.currentQuestion) {
+    qBox.classList.remove('hidden');
+    customBox.classList.add('hidden');
+    document.getElementById('question-for-label').textContent =
+      `Question #${liveRound.questionNumber} for ${formatStudent(activeNum)}`;
+    document.getElementById('question-text').textContent = liveRound.currentQuestion.q;
+
+    const ansEl = document.getElementById('answer-text');
+    const ansBtn = document.getElementById('btn-toggle-answer');
+    ansEl.textContent = liveRound.currentQuestion.a;
+    ansEl.classList.toggle('hidden', !liveRound.answerVisible);
+    ansBtn.textContent = liveRound.answerVisible ? '🙈 Hide Answer' : '👁️ Show Answer';
+  } else {
+    qBox.classList.add('hidden');
+    customBox.classList.remove('hidden');
+    document.getElementById('custom-cat-name').textContent = liveRound.selectedCategory.name;
+    document.getElementById('custom-player-label').textContent = formatStudent(activeNum);
+  }
+}
+
+function renderReadyQueue() {
+  const container = document.getElementById('ready-queue');
+  const ready = getReadyMatches(appData.tournament);
+  container.innerHTML = '';
+
+  if (ready.length === 0) {
+    container.innerHTML = '<span style="color:rgba(255,253,248,0.65);font-size:0.84rem;">No other ready matches</span>';
+    return;
+  }
+
+  for (const m of ready) {
+    const chip = document.createElement('button');
+    chip.className = `queue-chip ${m.id === liveRound.matchId ? 'active' : ''}`;
+    chip.textContent = `${m.id}: #${m.playerA} vs #${m.playerB}`;
+    chip.addEventListener('click', () => {
+      if (m.id !== liveRound.matchId) {
+        loadMatchIntoStage(m.id);
+      }
+    });
+    container.appendChild(chip);
+  }
+}
+
+// ==================== Bracket Rendering ====================
+function renderBracket() {
+  const t = appData.tournament;
+  renderBracketSection('winners', 'winners-rounds', [
+    { round: 1, title: 'Play-In (4)' },
+    { round: 2, title: 'Round of 16 (8)' },
+    { round: 3, title: 'Quarterfinals (4)' },
+    { round: 4, title: 'Semifinals (2)' },
+    { round: 5, title: 'Winners Final (1)' },
+  ]);
+
+  renderBracketSection('losers', 'losers-rounds', [
+    { round: 1, title: 'Losers R1 (4)' },
+    { round: 2, title: 'Losers R2 (4)' },
+    { round: 3, title: 'Losers R3 (4)' },
+    { round: 4, title: 'Losers R4 (2)' },
+    { round: 5, title: 'Losers QF (2)' },
+    { round: 6, title: 'Losers SF (1)' },
+    { round: 7, title: 'Losers Final (1)' },
+  ]);
+
+  renderBracketSection('finals', 'finals-rounds', [
+    { round: 1, title: 'Grand Finals' },
+    { round: 2, title: 'Bracket Reset (If Needed)' },
+  ]);
+
+  applyBracketFilter();
+}
+
+function renderBracketSection(bracketKey, containerId, rounds) {
+  const container = document.getElementById(containerId);
+  const t = appData.tournament;
+  container.innerHTML = '';
+
+  for (const r of rounds) {
+    const col = document.createElement('div');
+    col.className = 'round-column';
+
+    const header = document.createElement('div');
+    header.className = 'round-col-header';
+    header.textContent = r.title;
+    col.appendChild(header);
+
+    const matches = Object.values(t.matches).filter(
+      (m) => m.bracket === bracketKey && m.round === r.round
+    );
+
+    for (const m of matches) {
+      col.appendChild(createMatchCard(m));
+    }
+    container.appendChild(col);
+  }
+}
+
+function createMatchCard(m) {
+  const card = document.createElement('div');
+  card.className = `match-card status-${m.status}`;
+  card.dataset.matchId = m.id;
+
+  const statusText =
+    m.status === 'ready'
+      ? 'READY'
+      : m.status === 'completed'
+      ? 'DONE'
+      : m.status === 'skipped'
+      ? 'NOT NEEDED'
+      : 'WAITING';
+
+  const head = document.createElement('div');
+  head.className = 'match-card-head';
+  head.innerHTML = `<span>${m.id}</span><span>${statusText}</span>`;
+  card.appendChild(head);
+
+  card.appendChild(createSlotRow(m, 'A'));
+  card.appendChild(createSlotRow(m, 'B'));
+
+  if (m.status === 'ready') {
+    const foot = document.createElement('div');
+    foot.className = 'match-card-foot';
+    const playBtn = document.createElement('button');
+    playBtn.className = 'btn btn-crimson mini-play-btn';
+    playBtn.textContent = '▶ Play Match';
+    playBtn.addEventListener('click', () => {
+      loadMatchIntoStage(m.id);
+      switchView('stage');
+    });
+    foot.appendChild(playBtn);
+    card.appendChild(foot);
+  } else if (m.status === 'completed') {
+    const foot = document.createElement('div');
+    foot.className = 'match-card-foot';
+
+    const catTag = document.createElement('span');
+    catTag.className = 'match-cat-tag';
+    catTag.textContent = m.category ? `🎡 ${m.category}` : 'Completed';
+    foot.appendChild(catTag);
+
+    if (canUndoMatch(appData.tournament, m.id)) {
+      const undoBtn = document.createElement('button');
+      undoBtn.className = 'btn btn-sm btn-subtle';
+      undoBtn.style.padding = '3px 8px';
+      undoBtn.style.fontSize = '0.72rem';
+      undoBtn.textContent = '↩ Undo';
+      undoBtn.title = 'Undo this match result';
+      undoBtn.addEventListener('click', () => {
+        if (undoMatchResult(appData.tournament, m.id)) {
+          saveState();
+          renderAll();
+          showToast(`Undid Match ${m.id}`);
+        }
+      });
+      foot.appendChild(undoBtn);
+    }
+
+    card.appendChild(foot);
+  }
+
+  return card;
+}
+
+function createSlotRow(m, side) {
+  const playerNum = side === 'A' ? m.playerA : m.playerB;
+  const slotDef = side === 'A' ? m.slotA : m.slotB;
+
+  const row = document.createElement('div');
+  row.className = 'match-slot';
+
+  if (playerNum == null) {
+    row.classList.add('tbd');
+    row.textContent = m.status === 'skipped' ? '—' : getSlotLabel(slotDef);
+    return row;
+  }
+
+  const student = getStudent(playerNum);
+  const isWinner = m.winner === playerNum;
+  const isLoser = m.loser === playerNum;
+
+  if (isWinner) row.classList.add('winner');
+  if (isLoser) row.classList.add('loser');
+
+  const left = document.createElement('div');
+  left.className = 'slot-player';
+  left.innerHTML = `<span class="slot-num">#${student.number}</span><span class="slot-name"></span>`;
+  left.querySelector('.slot-name').textContent = student.name;
+  row.appendChild(left);
+
+  if (isWinner) {
+    const mark = document.createElement('span');
+    mark.textContent = '✓';
+    row.appendChild(mark);
+  }
+
+  return row;
+}
+
+function applyBracketFilter() {
+  const w = document.getElementById('section-winners');
+  const l = document.getElementById('section-losers');
+  const f = document.getElementById('section-finals');
+
+  w.classList.toggle('hidden', currentBracketFilter !== 'all' && currentBracketFilter !== 'winners');
+  l.classList.toggle('hidden', currentBracketFilter !== 'all' && currentBracketFilter !== 'losers');
+  f.classList.toggle('hidden', currentBracketFilter !== 'all' && currentBracketFilter !== 'finals');
+}
+
+// ==================== Students & Setup Rendering ====================
+function renderSetup() {
+  renderRosterGrid();
+  renderCategoriesList();
+}
+
+function renderRosterGrid() {
+  const grid = document.getElementById('roster-grid');
+  const stats = getStudentStats(appData.tournament);
+  grid.innerHTML = '';
+
+  for (const s of appData.tournament.students) {
+    const st = stats[s.number];
+    const item = document.createElement('div');
+    item.className = 'roster-item';
+
+    const badge = document.createElement('div');
+    badge.className = 'roster-num';
+    badge.textContent = `#${s.number}`;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'roster-input-wrap';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'roster-input';
+    input.value = s.name;
+    input.placeholder = `Student ${s.number}`;
+    input.setAttribute('aria-label', `Name for Student #${s.number}`);
+    input.addEventListener('input', (e) => {
+      s.name = e.target.value;
+      saveState();
+      renderStage();
+      renderBracket();
+    });
+
+    const status = document.createElement('span');
+    status.className = `roster-status ${st.status}`;
+    status.textContent =
+      st.status === 'champion'
+        ? '🏆 Champion'
+        : st.status === 'eliminated'
+        ? `Out (${st.wins}W–${st.losses}L)`
+        : st.status === 'losers'
+        ? `Losers (${st.wins}W–1L)`
+        : `Winners (${st.wins}W–0L)`;
+
+    wrap.appendChild(input);
+    wrap.appendChild(status);
+    item.appendChild(badge);
+    item.appendChild(wrap);
+    grid.appendChild(item);
+  }
+}
+
+function renderCategoriesList() {
+  const list = document.getElementById('categories-list');
+  list.innerHTML = '';
+
+  appData.categories.forEach((cat, index) => {
+    const row = document.createElement('div');
+    row.className = 'cat-edit-row';
+
+    const dot = document.createElement('span');
+    dot.className = 'cat-color-dot';
+    dot.style.background = cat.color;
+
+    const icon = document.createElement('span');
+    icon.textContent = cat.icon || '🎄';
+    icon.style.fontSize = '1.2rem';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'cat-edit-input';
+    input.value = cat.name;
+    input.setAttribute('aria-label', `Category ${index + 1} name`);
+    input.addEventListener('input', (e) => {
+      const val = e.target.value;
+      cat.name = val || `Category ${index + 1}`;
+      cat.shortName = cat.name.length > 12 ? cat.name.slice(0, 11) + '…' : cat.name;
+      wheel.setCategories(appData.categories);
+      saveState();
+      renderCategoryDisplay();
+    });
+
+    row.appendChild(dot);
+    row.appendChild(icon);
+    row.appendChild(input);
+    list.appendChild(row);
+  });
+}
+
+// Start the app!
+document.addEventListener('DOMContentLoaded', init);

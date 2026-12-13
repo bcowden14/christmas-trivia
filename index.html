@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5th Grade Christmas Trivia Tournament</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <meta name="description" content="A festive 20-player double-elimination Christmas Trivia classroom game with an interactive spinning category wheel and automatic bracket tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle falling snow backdrop -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Festive String Lights Top Garland -->
+  <div class="garland-bar" aria-hidden="true">
+    <div class="garland-lights" id="garland-lights"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🎄</span>
+        <div>
+          <h1 class="brand-title">Christmas Trivia</h1>
+          <p class="brand-subtitle">5th Grade • 20-Student Double Elimination</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button id="nav-stage" class="nav-btn active" data-view="stage">
+          <span aria-hidden="true">🎡</span> Play Round
+        </button>
+        <button id="nav-bracket" class="nav-btn" data-view="bracket">
+          <span aria-hidden="true">🏆</span> Bracket
+        </button>
+        <button id="nav-roster" class="nav-btn" data-view="roster">
+          <span aria-hidden="true">🎅</span> Students (1–20)
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="progress-pill" id="header-progress" title="Tournament progress">
+          <span id="progress-text">0 / 38 Matches</span>
+        </div>
+        <button id="btn-sound-toggle" class="icon-btn" title="Toggle sound effects" aria-label="Toggle sound effects">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== VIEW 1: PLAY ROUND (GAME STAGE) ==================== -->
+    <section id="view-stage" class="view active" aria-label="Play Round Stage">
+      <!-- Champion Banner (shown when tournament is complete) -->
+      <div id="champion-banner" class="champion-banner hidden">
+        <div class="champion-inner">
+          <div class="champion-trophy" aria-hidden="true">🏆</div>
+          <p class="champion-kicker">5th Grade Christmas Trivia Champion!</p>
+          <h2 id="champion-name" class="champion-name">Student #1</h2>
+          <p id="runnerup-name" class="champion-sub">Runner-Up: Student #2</p>
+          <div class="champion-actions">
+            <button id="btn-champ-bracket" class="btn btn-gold">View Final Bracket</button>
+            <button id="btn-champ-reset" class="btn btn-outline-light">Start New Tournament</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Match Stage -->
+      <div id="active-stage" class="stage-layout">
+        <!-- Matchup Header Banner -->
+        <div class="match-banner">
+          <div class="match-meta">
+            <span id="stage-bracket-badge" class="bracket-tag winners">Winners Bracket</span>
+            <span id="stage-round-label" class="round-label">Play-In Round • Match W1-1</span>
+          </div>
+          <div class="match-meta-actions">
+            <span id="stage-rally-badge" class="rally-badge">Question #1</span>
+            <button id="btn-pick-another-match" class="btn btn-sm btn-ghost-light">Switch Match</button>
+          </div>
+        </div>
+
+        <!-- Two Contenders Face-Off -->
+        <div class="contenders-bar">
+          <article id="card-player-a" class="contender-card active-turn">
+            <div class="turn-indicator" id="turn-a">⭐ Answering Now</div>
+            <div class="contender-body">
+              <div class="ornament-num" id="num-player-a">#16</div>
+              <div class="contender-info">
+                <h2 class="contender-name" id="name-player-a">Student 16</h2>
+                <p class="contender-record" id="record-player-a">0W – 0L • Undefeated</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="vs-medallion" aria-hidden="true">VS</div>
+
+          <article id="card-player-b" class="contender-card">
+            <div class="turn-indicator" id="turn-b">Up Next</div>
+            <div class="contender-body">
+              <div class="ornament-num" id="num-player-b">#17</div>
+              <div class="contender-info">
+                <h2 class="contender-name" id="name-player-b">Student 17</h2>
+                <p class="contender-record" id="record-player-b">0W – 0L • Undefeated</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Main Workspace: Wheel + Question & Judging Panel -->
+        <div class="stage-grid">
+          <!-- Left: Spinning Category Wheel -->
+          <div class="wheel-panel card-parchment">
+            <div class="panel-header">
+              <h3 class="panel-title">🎡 Category Wheel</h3>
+              <span class="panel-hint">Spin to pick this round’s category</span>
+            </div>
+
+            <div class="wheel-container">
+              <div class="wheel-pointer" aria-hidden="true">▼</div>
+              <canvas id="wheel-canvas" width="380" height="380" aria-label="Christmas Trivia Category Wheel"></canvas>
+            </div>
+
+            <div class="wheel-controls">
+              <button id="btn-spin-wheel" class="btn btn-crimson btn-lg">
+                ✨ Spin the Wheel!
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Category Result, Question Card & Sudden-Death Judging -->
+          <div class="judge-panel card-parchment">
+            <div class="panel-header">
+              <h3 class="panel-title">❄️ Sudden-Death Round</h3>
+              <label class="mode-toggle" title="Toggle built-in starter questions">
+                <input type="checkbox" id="toggle-builtin-questions" checked />
+                <span>Show starter questions</span>
+              </label>
+            </div>
+
+            <!-- Spun Category Banner -->
+            <div id="category-display" class="category-display empty">
+              <span class="cat-icon" id="cat-icon">🎄</span>
+              <div>
+                <p class="cat-kicker">Current Category</p>
+                <p class="cat-name" id="cat-name">Spin the wheel to choose a category!</p>
+              </div>
+            </div>
+
+            <!-- Built-in Question Card -->
+            <div id="question-box" class="question-box hidden">
+              <div class="question-top">
+                <span class="question-label" id="question-for-label">Question for #16</span>
+                <button id="btn-next-question" class="btn btn-sm btn-subtle">↻ Different Question</button>
+              </div>
+              <p id="question-text" class="question-text"></p>
+              <div class="answer-row">
+                <button id="btn-toggle-answer" class="btn btn-sm btn-outline-dark">👁️ Show Answer</button>
+                <p id="answer-text" class="answer-text hidden"></p>
+              </div>
+            </div>
+
+            <!-- Custom Question Mode Hint -->
+            <div id="custom-question-box" class="custom-question-box hidden">
+              <p>Read your own <strong><span id="custom-cat-name">Christmas</span></strong> question aloud to <strong id="custom-player-label">#16</strong>, then mark their answer below!</p>
+            </div>
+
+            <!-- Rule Reminder & Judging Buttons -->
+            <div class="judge-area">
+              <p class="judge-prompt" id="judge-prompt">
+                Did <strong id="prompt-player-name">#16 (Student 16)</strong> answer correctly?
+              </p>
+              <p class="judge-rule">First student to miss a question loses the round.</p>
+
+              <div class="judge-buttons">
+                <button id="btn-mark-correct" class="btn btn-evergreen btn-xl">
+                  <span class="btn-big-icon">✓</span>
+                  <span>
+                    <strong>Correct!</strong>
+                    <small>Pass turn to opponent</small>
+                  </span>
+                </button>
+                <button id="btn-mark-missed" class="btn btn-crimson btn-xl">
+                  <span class="btn-big-icon">✗</span>
+                  <span>
+                    <strong>Missed</strong>
+                    <small>Opponent wins round</small>
+                  </span>
+                </button>
+              </div>
+
+              <div class="judge-footer">
+                <button id="btn-swap-starter" class="btn btn-sm btn-subtle">⇄ Switch Who Goes First</button>
+                <button id="btn-respin" class="btn btn-sm btn-subtle">🎡 Spin Again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Up Next Queue -->
+        <div class="queue-strip">
+          <div class="queue-label">Up Next:</div>
+          <div id="ready-queue" class="queue-items"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TOURNAMENT BRACKET ==================== -->
+    <section id="view-bracket" class="view" aria-label="Tournament Bracket">
+      <div class="bracket-toolbar card-parchment">
+        <div class="bracket-filters" role="tablist" aria-label="Bracket sections">
+          <button class="filter-btn active" data-filter="all">Full Bracket</button>
+          <button class="filter-btn" data-filter="winners">Winners Bracket</button>
+          <button class="filter-btn" data-filter="losers">Losers Bracket</button>
+          <button class="filter-btn" data-filter="finals">Grand Finals</button>
+        </div>
+
+        <div class="bracket-legend">
+          <span class="legend-item"><span class="dot ready"></span> Ready to Play</span>
+          <span class="legend-item"><span class="dot completed"></span> Completed</span>
+          <span class="legend-item"><span class="dot pending"></span> Waiting</span>
+          <button id="btn-bracket-next-match" class="btn btn-sm btn-crimson">▶ Play Next Ready Match</button>
+        </div>
+      </div>
+
+      <div id="bracket-container" class="bracket-container">
+        <!-- Winners Bracket Section -->
+        <div id="section-winners" class="bracket-section">
+          <div class="section-heading">
+            <h2>🌟 Winners Bracket</h2>
+            <p>Undefeated students • A loss here sends you to the Losers Bracket</p>
+          </div>
+          <div id="winners-rounds" class="rounds-grid"></div>
+        </div>
+
+        <!-- Grand Finals Section -->
+        <div id="section-finals" class="bracket-section finals-section">
+          <div class="section-heading">
+            <h2>🏆 Grand Finals</h2>
+            <p>Winners Champion vs. Losers Champion • If Losers Champion wins Match 1, a tiebreaker Reset Match is played!</p>
+          </div>
+          <div id="finals-rounds" class="rounds-grid finals-grid"></div>
+        </div>
+
+        <!-- Losers Bracket Section -->
+        <div id="section-losers" class="bracket-section">
+          <div class="section-heading">
+            <h2>❄️ Losers Bracket (Second Chance)</h2>
+            <p>One loss so far • Win to stay alive and fight back to the Grand Finals!</p>
+          </div>
+          <div id="losers-rounds" class="rounds-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: STUDENTS & SETUP ==================== -->
+    <section id="view-roster" class="view" aria-label="Students and Setup">
+      <div class="setup-grid">
+        <!-- 20 Students Panel -->
+        <div class="card-parchment roster-panel">
+          <div class="panel-header-row">
+            <div>
+              <h2>🎅 20 Student Numbers &amp; Roster</h2>
+              <p class="panel-sub">Each student has a bracket number (#1–#20). Names are optional and update everywhere live!</p>
+            </div>
+            <div class="roster-actions">
+              <button id="btn-shuffle-roster" class="btn btn-sm btn-gold">🎲 Shuffle Numbers</button>
+              <button id="btn-reset-tournament" class="btn btn-sm btn-outline-crimson">↺ Reset Bracket</button>
+            </div>
+          </div>
+
+          <div id="roster-grid" class="roster-grid"></div>
+        </div>
+
+        <!-- Right Column: Wheel Categories & Sound Effects -->
+        <div class="setup-side-col">
+          <div class="card-parchment categories-panel">
+            <div class="panel-header-row">
+              <div>
+                <h2>🎡 Wheel Categories</h2>
+                <p class="panel-sub">Customize the category names shown on the spinning wheel.</p>
+              </div>
+              <button id="btn-reset-categories" class="btn btn-sm btn-subtle">Reset Defaults</button>
+            </div>
+
+            <div id="categories-list" class="categories-list"></div>
+          </div>
+
+          <div class="card-parchment soundboard-panel">
+            <div class="panel-header-row">
+              <div>
+                <h2>🔊 Sound Effects &amp; Funny Misses</h2>
+                <p class="panel-sub">Choose what plays when a student misses a question, or test any sound!</p>
+              </div>
+            </div>
+
+            <label class="sound-select-label" for="select-miss-sound">Wrong-Answer Sound Effect</label>
+            <select id="select-miss-sound" class="sound-select"></select>
+
+            <div class="sound-test-grid">
+              <button id="btn-test-miss" class="btn btn-sm btn-crimson">🎺 Test Funny Miss</button>
+              <button id="btn-test-correct" class="btn btn-sm btn-evergreen">✨ Test Correct</button>
+              <button id="btn-test-wheel" class="btn btn-sm btn-gold">🔔 Test Wheel Land</button>
+              <button id="btn-test-fanfare" class="btn btn-sm btn-outline-dark">🏆 Test Holiday Fanfare</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ROUND RESULT MODAL ==================== -->
+  <div id="result-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="modal-card">
+      <div class="modal-ribbon" id="result-ribbon">🎉 Round Complete!</div>
+      <div class="modal-body">
+        <div class="result-winner-badge" id="result-winner-num">#16</div>
+        <h2 id="result-title" class="result-title">Student 16 Wins!</h2>
+        <p id="result-subtitle" class="result-subtitle">Student 17 missed a question in Holiday Songs.</p>
+
+        <div class="result-movements">
+          <div class="movement-row win">
+            <span class="move-icon">⬆️</span>
+            <span id="move-winner-text">#16 advances to Match W2-1</span>
+          </div>
+          <div class="movement-row loss">
+            <span class="move-icon">⬇️</span>
+            <span id="move-loser-text">#17 moves to Losers Bracket (Match L1-1)</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-result-undo" class="btn btn-subtle">↩ Undo Mistake</button>
+          <button id="btn-result-bracket" class="btn btn-outline-dark">View Bracket</button>
+          <button id="btn-result-next" class="btn btn-evergreen btn-lg">Next Match ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

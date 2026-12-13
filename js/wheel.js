@@ -1,0 +1,257 @@
+/**
+ * Interactive Christmas Category Wheel (High-DPI HTML5 Canvas)
+ *
+ * Features:
+ * - Crisp retina-scaled rendering
+ * - Gold outer bezel with twinkling holiday bulbs
+ * - Realistic smooth cubic ease-out spin animation
+ * - Peg tick sound on slice crossings
+ * - Accurate slice calculation matching top pointer (12 o'clock)
+ */
+
+import { sound } from './sound.js';
+
+export class CategoryWheel {
+  constructor(canvas, categories, onResult) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.categories = categories;
+    this.onResult = onResult;
+
+    this.angle = 0; // radians, 0 means slice 0 starts at 3 o'clock; pointer is at -PI/2 (12 o'clock)
+    this.isSpinning = false;
+    this.bulbPhase = 0;
+    this.lastSliceIndex = -1;
+    this.rafId = null;
+    this.idleTimer = null;
+
+    this.resize();
+    this.draw();
+    this.startBulbTwinkle();
+  }
+
+  setCategories(categories) {
+    this.categories = categories;
+    this.draw();
+  }
+
+  resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const displaySize = this.canvas.clientWidth || 380;
+    this.size = displaySize;
+    this.canvas.width = displaySize * dpr;
+    this.canvas.height = displaySize * dpr;
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.draw();
+  }
+
+  startBulbTwinkle() {
+    if (this.idleTimer) clearInterval(this.idleTimer);
+    this.idleTimer = setInterval(() => {
+      if (!this.isSpinning) {
+        this.bulbPhase = (this.bulbPhase + 1) % 2;
+        this.draw();
+      }
+    }, 650);
+  }
+
+  /** Determine which slice index is currently under the 12 o'clock pointer */
+  getSliceIndexAtAngle(angle) {
+    const count = this.categories.length;
+    if (count === 0) return -1;
+    const sliceArc = (Math.PI * 2) / count;
+    // Pointer is at -PI/2 (top). In wheel-local coordinates, that angle is (-PI/2 - angle).
+    let normalized = (-Math.PI / 2 - angle) % (Math.PI * 2);
+    if (normalized < 0) normalized += Math.PI * 2;
+    return Math.floor(normalized / sliceArc) % count;
+  }
+
+  spin() {
+    if (this.isSpinning || this.categories.length === 0) return;
+    this.isSpinning = true;
+
+    const startAngle = this.angle;
+    // Spin between 5 and 8 full rotations + random landing angle
+    const extraSpins = (5 + Math.random() * 3) * Math.PI * 2;
+    const randomOffset = Math.random() * Math.PI * 2;
+    const totalDelta = extraSpins + randomOffset;
+    const duration = 4200 + Math.random() * 800; // 4.2s - 5.0s
+    const startTime = performance.now();
+
+    this.lastSliceIndex = this.getSliceIndexAtAngle(this.angle);
+
+    const animate = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed / duration, 1);
+      // Quartic ease-out for thrilling slow-down at the end
+      const eased = 1 - Math.pow(1 - t, 4);
+
+      this.angle = startAngle + totalDelta * eased;
+
+      // Twinkle bulbs faster during spin
+      if (Math.floor(elapsed / 120) % 2 !== this.bulbPhase) {
+        this.bulbPhase = Math.floor(elapsed / 120) % 2;
+      }
+
+      const currentSlice = this.getSliceIndexAtAngle(this.angle);
+      if (currentSlice !== this.lastSliceIndex) {
+        this.lastSliceIndex = currentSlice;
+        sound.playTick();
+      }
+
+      this.draw();
+
+      if (t < 1) {
+        this.rafId = requestAnimationFrame(animate);
+      } else {
+        this.isSpinning = false;
+        this.angle = this.angle % (Math.PI * 2);
+        this.draw();
+        const winningIndex = this.getSliceIndexAtAngle(this.angle);
+        const category = this.categories[winningIndex];
+        sound.playWheelLand();
+        if (this.onResult && category) {
+          this.onResult(category);
+        }
+      }
+    };
+
+    this.rafId = requestAnimationFrame(animate);
+  }
+
+  draw() {
+    const ctx = this.ctx;
+    const size = this.size || 380;
+    const cx = size / 2;
+    const cy = size / 2;
+    const outerRadius = size / 2 - 8;
+    const wheelRadius = outerRadius - 18;
+    const count = this.categories.length;
+
+    ctx.clearRect(0, 0, size, size);
+
+    // Outer drop shadow & antique gold bezel
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerRadius, 0, Math.PI * 2);
+    const bezelGrad = ctx.createLinearGradient(0, 0, size, size);
+    bezelGrad.addColorStop(0, '#F5D061');
+    bezelGrad.addColorStop(0.5, '#C8962E');
+    bezelGrad.addColorStop(1, '#8C5F13');
+    ctx.fillStyle = bezelGrad;
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#5C3B09';
+    ctx.stroke();
+    ctx.restore();
+
+    // Inner dark ring behind slices
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, wheelRadius + 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#1E1B18';
+    ctx.fill();
+    ctx.restore();
+
+    // Draw slices
+    if (count > 0) {
+      const sliceArc = (Math.PI * 2) / count;
+      for (let i = 0; i < count; i++) {
+        const cat = this.categories[i];
+        const start = this.angle + i * sliceArc;
+        const end = start + sliceArc;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, wheelRadius, start, end);
+        ctx.closePath();
+
+        // Subtle radial shading on each wedge
+        const wedgeGrad = ctx.createRadialGradient(cx, cy, wheelRadius * 0.15, cx, cy, wheelRadius);
+        wedgeGrad.addColorStop(0, this.lightenHex(cat.color, 18));
+        wedgeGrad.addColorStop(1, cat.color);
+        ctx.fillStyle = wedgeGrad;
+        ctx.fill();
+
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#F5D061';
+        ctx.stroke();
+
+        // Category icon & label
+        const mid = start + sliceArc / 2;
+        ctx.translate(cx, cy);
+        ctx.rotate(mid);
+
+        // Icon near outer rim
+        ctx.font = `${Math.max(16, Math.round(size * 0.052))}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(cat.icon || '🎄', wheelRadius * 0.82, 0);
+
+        // Short category name
+        ctx.fillStyle = cat.textColor || '#FFFDF7';
+        ctx.font = `700 ${Math.max(10.5, Math.round(size * 0.032))}px "Plus Jakarta Sans", system-ui, sans-serif`;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+        ctx.shadowBlur = 3;
+        ctx.fillText(cat.shortName || cat.name, wheelRadius * 0.69, 0);
+        ctx.restore();
+      }
+    }
+
+    // Gold pegs on the bezel + twinkling holiday bulbs
+    const bulbCount = 16;
+    const bulbRingRadius = wheelRadius + 10;
+    for (let i = 0; i < bulbCount; i++) {
+      const a = (i / bulbCount) * Math.PI * 2 - Math.PI / 2;
+      const bx = cx + Math.cos(a) * bulbRingRadius;
+      const by = cy + Math.sin(a) * bulbRingRadius;
+      const isLit = (i + this.bulbPhase) % 2 === 0;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(bx, by, 4.2, 0, Math.PI * 2);
+      ctx.fillStyle = isLit ? '#FFF8DC' : '#9B6E1C';
+      if (isLit) {
+        ctx.shadowColor = '#FFE58F';
+        ctx.shadowBlur = 8;
+      }
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Center hub medallion
+    const hubRadius = size * 0.092;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, hubRadius, 0, Math.PI * 2);
+    const hubGrad = ctx.createRadialGradient(cx - 4, cy - 4, 2, cx, cy, hubRadius);
+    hubGrad.addColorStop(0, '#FFF6D1');
+    hubGrad.addColorStop(0.5, '#D9A438');
+    hubGrad.addColorStop(1, '#8C5F13');
+    ctx.fillStyle = hubGrad;
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#FFFDF7';
+    ctx.stroke();
+
+    // Inner star/snowflake emblem
+    ctx.fillStyle = '#7F1D1D';
+    ctx.font = `700 ${Math.round(hubRadius * 0.9)}px serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('★', cx, cy + 1);
+    ctx.restore();
+  }
+
+  lightenHex(hex, amount) {
+    const clean = hex.replace('#', '');
+    if (clean.length !== 6) return hex;
+    const r = Math.min(255, parseInt(clean.slice(0, 2), 16) + amount);
+    const g = Math.min(255, parseInt(clean.slice(2, 4), 16) + amount);
+    const b = Math.min(255, parseInt(clean.slice(4, 6), 16) + amount);
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+}
