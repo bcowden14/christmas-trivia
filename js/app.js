@@ -15,7 +15,7 @@ import {
   getTournamentProgress,
   recomputeStatuses,
 } from './bracket.js';
-import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js';
+import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=3';
 import { CategoryWheel } from './wheel.js';
 import { sound, FUNNY_MISS_MODES } from './sound.js?v=2';
 
@@ -34,7 +34,6 @@ let liveRound = {
   selectedCategory: null,
   currentQuestion: null,
   answerVisible: false,
-  usedQuestions: {}, // { [catId]: Set<number> }
   lastCompletedMatchId: null,
 };
 
@@ -49,6 +48,9 @@ function loadState() {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.tournament && parsed.categories) {
         recomputeStatuses(parsed.tournament);
+        if (!parsed.usedQuestions || typeof parsed.usedQuestions !== 'object') {
+          parsed.usedQuestions = {};
+        }
         return parsed;
       }
     }
@@ -61,6 +63,7 @@ function loadState() {
     showBuiltInQuestions: true,
     muted: false,
     missSoundMode: 'random',
+    usedQuestions: {},
   };
 }
 
@@ -387,18 +390,21 @@ function handleWheelLanded(category) {
 
 function pickQuestionForCategory(catId) {
   const pool = QUESTION_BANK[catId] || QUESTION_BANK.northpole;
-  if (!liveRound.usedQuestions[catId]) {
-    liveRound.usedQuestions[catId] = new Set();
+  if (!appData.usedQuestions) appData.usedQuestions = {};
+  if (!Array.isArray(appData.usedQuestions[catId])) {
+    appData.usedQuestions[catId] = [];
   }
-  const used = liveRound.usedQuestions[catId];
-  if (used.size >= pool.length) {
-    used.clear();
+  const used = appData.usedQuestions[catId];
+  if (used.length >= pool.length) {
+    used.length = 0;
   }
+  const usedSet = new Set(used);
   const availableIndices = pool
     .map((_, idx) => idx)
-    .filter((idx) => !used.has(idx));
+    .filter((idx) => !usedSet.has(idx));
   const pickIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
-  used.add(pickIdx);
+  used.push(pickIdx);
+  saveState();
   liveRound.currentQuestion = pool[pickIdx];
   liveRound.answerVisible = false;
 }
@@ -530,10 +536,11 @@ function confirmResetTournament() {
 
   const existingStudents = appData.tournament.students.map((s) => ({ ...s }));
   appData.tournament = createInitialTournamentState(existingStudents);
+  appData.usedQuestions = {};
   saveState();
   selectInitialMatch();
   renderAll();
-  showToast('🎄 Tournament reset! Ready for Match W1-1.');
+  showToast('🎄 Tournament reset! All 400 questions refreshed.');
 }
 
 // ==================== Rendering ====================
