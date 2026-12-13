@@ -51,6 +51,9 @@ function loadState() {
         if (!parsed.usedQuestions || typeof parsed.usedQuestions !== 'object') {
           parsed.usedQuestions = {};
         }
+        if (!parsed.removedQuestions || typeof parsed.removedQuestions !== 'object') {
+          parsed.removedQuestions = {};
+        }
         return parsed;
       }
     }
@@ -64,6 +67,7 @@ function loadState() {
     muted: false,
     missSoundMode: 'random',
     usedQuestions: {},
+    removedQuestions: {},
   };
 }
 
@@ -234,12 +238,26 @@ function bindEvents() {
     renderQuestionArea();
   });
 
-  // Question controls
+  // Question controls (Skip & Remove Forever)
   document.getElementById('btn-next-question').addEventListener('click', () => {
     if (liveRound.selectedCategory) {
       pickQuestionForCategory(liveRound.selectedCategory.id);
       renderQuestionArea();
+      showToast('⏭️ Skipped to a new question!');
     }
+  });
+
+  document.getElementById('btn-remove-question').addEventListener('click', handleRemoveCurrentQuestion);
+
+  document.getElementById('btn-restore-all-questions').addEventListener('click', () => {
+    appData.removedQuestions = {};
+    saveState();
+    renderSetup();
+    if (liveRound.selectedCategory && !liveRound.currentQuestion) {
+      pickQuestionForCategory(liveRound.selectedCategory.id);
+      renderQuestionArea();
+    }
+    showToast('↩ All removed questions restored!');
   });
 
   document.getElementById('btn-toggle-answer').addEventListener('click', openAnswerRevealModal);
@@ -391,22 +409,59 @@ function handleWheelLanded(category) {
 function pickQuestionForCategory(catId) {
   const pool = QUESTION_BANK[catId] || QUESTION_BANK.northpole;
   if (!appData.usedQuestions) appData.usedQuestions = {};
+  if (!appData.removedQuestions) appData.removedQuestions = {};
   if (!Array.isArray(appData.usedQuestions[catId])) {
     appData.usedQuestions[catId] = [];
   }
-  const used = appData.usedQuestions[catId];
-  if (used.length >= pool.length) {
-    used.length = 0;
+  const removedSet = new Set(appData.removedQuestions[catId] || []);
+
+  // Indices of questions that have NOT been permanently removed
+  const activeIndices = pool
+    .map((item, idx) => (removedSet.has(item.q) ? -1 : idx))
+    .filter((idx) => idx !== -1);
+
+  if (activeIndices.length === 0) {
+    liveRound.currentQuestion = null;
+    liveRound.answerVisible = false;
+    return;
   }
-  const usedSet = new Set(used);
-  const availableIndices = pool
-    .map((_, idx) => idx)
-    .filter((idx) => !usedSet.has(idx));
+
+  const used = appData.usedQuestions[catId];
+  let usedSet = new Set(used);
+  let availableIndices = activeIndices.filter((idx) => !usedSet.has(idx));
+
+  // If every non-removed question in this category has been asked, cycle through non-removed ones again
+  if (availableIndices.length === 0) {
+    used.length = 0;
+    usedSet = new Set();
+    availableIndices = activeIndices;
+  }
+
   const pickIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
   used.push(pickIdx);
   saveState();
   liveRound.currentQuestion = pool[pickIdx];
   liveRound.answerVisible = false;
+}
+
+function handleRemoveCurrentQuestion() {
+  if (!liveRound.selectedCategory || !liveRound.currentQuestion) return;
+  const catId = liveRound.selectedCategory.id;
+  const qText = liveRound.currentQuestion.q;
+
+  if (!appData.removedQuestions) appData.removedQuestions = {};
+  if (!Array.isArray(appData.removedQuestions[catId])) {
+    appData.removedQuestions[catId] = [];
+  }
+  if (!appData.removedQuestions[catId].includes(qText)) {
+    appData.removedQuestions[catId].push(qText);
+  }
+
+  saveState();
+  pickQuestionForCategory(catId);
+  renderQuestionArea();
+  renderSetup();
+  showToast('🗑️ Removed forever — this question won’t appear again!');
 }
 
 function handleCorrectAnswer() {
@@ -669,18 +724,33 @@ function renderQuestionArea() {
     return;
   }
 
-  if (appData.showBuiltInQuestions && liveRound.currentQuestion) {
+  if (appData.showBuiltInQuestions) {
     qBox.classList.remove('hidden');
     customBox.classList.add('hidden');
     document.getElementById('question-for-label').textContent =
       `Question #${liveRound.questionNumber} for ${formatStudent(activeNum)}`;
-    document.getElementById('question-text').textContent = liveRound.currentQuestion.q;
 
     const ansEl = document.getElementById('answer-text');
     const ansBtn = document.getElementById('btn-toggle-answer');
-    ansEl.textContent = liveRound.currentQuestion.a;
-    ansEl.classList.toggle('hidden', !liveRound.answerVisible);
-    ansBtn.textContent = liveRound.answerVisible ? '🎁 Reveal Answer Again' : '🎁 Reveal Answer!';
+    const skipBtn = document.getElementById('btn-next-question');
+    const removeBtn = document.getElementById('btn-remove-question');
+
+    if (liveRound.currentQuestion) {
+      document.getElementById('question-text').textContent = liveRound.currentQuestion.q;
+      ansEl.textContent = liveRound.currentQuestion.a;
+      ansEl.classList.toggle('hidden', !liveRound.answerVisible);
+      ansBtn.classList.remove('hidden');
+      ansBtn.textContent = liveRound.answerVisible ? '🎁 Reveal Answer Again' : '🎁 Reveal Answer!';
+      skipBtn.disabled = false;
+      removeBtn.disabled = false;
+    } else {
+      document.getElementById('question-text').textContent =
+        'All questions in this category have been removed! You can restore them in the Students (1–20) tab, spin again, or read your own question.';
+      ansEl.classList.add('hidden');
+      ansBtn.classList.add('hidden');
+      skipBtn.disabled = true;
+      removeBtn.disabled = true;
+    }
   } else {
     qBox.classList.add('hidden');
     customBox.classList.remove('hidden');
@@ -978,6 +1048,79 @@ function applyBracketFilter() {
 function renderSetup() {
   renderRosterGrid();
   renderCategoriesList();
+  renderRemovedQuestions();
+}
+
+function renderRemovedQuestions() {
+  const list = document.getElementById('removed-questions-list');
+  const countEl = document.getElementById('removed-count');
+  const restoreAllBtn = document.getElementById('btn-restore-all-questions');
+  if (!list || !countEl) return;
+
+  const removedMap = appData.removedQuestions || {};
+  const entries = [];
+  for (const [catId, questions] of Object.entries(removedMap)) {
+    if (!Array.isArray(questions)) continue;
+    const cat = appData.categories.find((c) => c.id === catId);
+    const catLabel = cat ? `${cat.icon || '🎄'} ${cat.name}` : catId;
+    for (const qText of questions) {
+      entries.push({ catId, catLabel, qText });
+    }
+  }
+
+  countEl.textContent = String(entries.length);
+  if (restoreAllBtn) {
+    restoreAllBtn.classList.toggle('hidden', entries.length === 0);
+  }
+
+  list.innerHTML = '';
+  if (entries.length === 0) {
+    const p = document.createElement('p');
+    p.className = 'removed-empty';
+    p.textContent = 'No questions removed yet.';
+    list.appendChild(p);
+    return;
+  }
+
+  for (const entry of entries) {
+    const row = document.createElement('div');
+    row.className = 'removed-item';
+
+    const left = document.createElement('div');
+    left.className = 'removed-item-text';
+
+    const catTag = document.createElement('div');
+    catTag.className = 'removed-item-cat';
+    catTag.textContent = entry.catLabel;
+
+    const text = document.createElement('div');
+    text.textContent = entry.qText;
+
+    left.appendChild(catTag);
+    left.appendChild(text);
+
+    const restoreBtn = document.createElement('button');
+    restoreBtn.className = 'btn btn-sm btn-subtle';
+    restoreBtn.textContent = '↩ Restore';
+    restoreBtn.style.flexShrink = '0';
+    restoreBtn.addEventListener('click', () => {
+      const arr = appData.removedQuestions[entry.catId];
+      if (Array.isArray(arr)) {
+        appData.removedQuestions[entry.catId] = arr.filter((q) => q !== entry.qText);
+        saveState();
+        renderSetup();
+        if (liveRound.selectedCategory?.id === entry.catId && !liveRound.currentQuestion) {
+          pickQuestionForCategory(entry.catId);
+          renderQuestionArea();
+        }
+        showToast('↩ Question restored to library!');
+      }
+    });
+
+    row.appendChild(left);
+    row.appendChild(restoreBtn);
+    list.appendChild(row);
+  }
 }
 
 function renderRosterGrid() {

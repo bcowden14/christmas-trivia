@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Subtle falling snow backdrop -->
@@ -156,7 +156,10 @@
             <div id="question-box" class="question-box hidden">
               <div class="question-top">
                 <span class="question-label" id="question-for-label">Question for #16</span>
-                <button id="btn-next-question" class="btn btn-sm btn-subtle">↻ Different Question</button>
+                <div class="question-actions">
+                  <button id="btn-next-question" class="btn btn-sm btn-subtle" title="Skip to a different question">⏭️ Skip</button>
+                  <button id="btn-remove-question" class="btn btn-sm btn-outline-crimson" title="Permanently remove this question so it is never asked again">🗑️ Remove Forever</button>
+                </div>
               </div>
               <p id="question-text" class="question-text"></p>
               <div class="answer-row">
@@ -309,6 +312,18 @@
               <button id="btn-test-fanfare" class="btn btn-sm btn-outline-dark">🏆 Test Holiday Fanfare</button>
             </div>
           </div>
+
+          <div class="card-parchment removed-panel">
+            <div class="panel-header-row">
+              <div>
+                <h2>🗑️ Removed Questions (<span id="removed-count">0</span>)</h2>
+                <p class="panel-sub">Questions you removed permanently will never appear again unless you restore them here.</p>
+              </div>
+              <button id="btn-restore-all-questions" class="btn btn-sm btn-subtle hidden">↩ Restore All</button>
+            </div>
+
+            <div id="removed-questions-list" class="removed-list"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -388,6 +403,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=3"></script>
+  <script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

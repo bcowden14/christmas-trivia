@@ -1740,3 +1740,53 @@ body {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* ==================== Question Skip / Remove Controls ==================== */
+.question-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.removed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.removed-empty {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-500);
+  font-style: italic;
+}
+
+.removed-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid var(--snow-300);
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+
+.removed-item-text {
+  font-size: 0.84rem;
+  color: var(--ink-900);
+  line-height: 1.35;
+}
+
+.removed-item-cat {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--crimson-700);
+  margin-bottom: 3px;
+}
