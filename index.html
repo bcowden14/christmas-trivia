@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Subtle falling snow backdrop -->
@@ -162,6 +162,16 @@
                 </div>
               </div>
               <p id="question-text" class="question-text"></p>
+
+              <!-- 4 Multiple-Choice Answers (A, B, C, D) -->
+              <div id="mc-choices" class="mc-choices" role="group" aria-label="Multiple choice answers"></div>
+
+              <!-- Animated Reveal Outcome Banner -->
+              <div id="mc-result-bar" class="mc-result-bar hidden">
+                <span id="mc-result-msg" class="mc-result-msg"></span>
+                <button id="btn-mc-continue" class="btn btn-sm btn-gold">Continue ▶</button>
+              </div>
+
               <div class="answer-row">
                 <button id="btn-toggle-answer" class="btn btn-sm btn-gold">🎁 Reveal Answer!</button>
                 <p id="answer-text" class="answer-text hidden"></p>
@@ -403,6 +413,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=4"></script>
+  <script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>

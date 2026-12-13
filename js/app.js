@@ -15,7 +15,7 @@ import {
   getTournamentProgress,
   recomputeStatuses,
 } from './bracket.js';
-import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=3';
+import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=5';
 import { CategoryWheel } from './wheel.js';
 import { sound, FUNNY_MISS_MODES } from './sound.js?v=2';
 
@@ -33,9 +33,15 @@ let liveRound = {
   questionNumber: 1,
   selectedCategory: null,
   currentQuestion: null,
+  shuffledChoices: [],
+  mcState: 'idle', // 'idle' | 'animating' | 'revealed'
+  selectedChoiceIndex: null,
   answerVisible: false,
   lastCompletedMatchId: null,
 };
+
+let mcScanInterval = null;
+let mcRevealTimeout = null;
 
 let wheel = null;
 let toastTimer = null;
@@ -278,9 +284,21 @@ function bindEvents() {
     if (e.target.id === 'answer-reveal-modal') closeAnswerRevealModal();
   });
 
+  // Multiple-choice continue button (after animated reveal)
+  document.getElementById('btn-mc-continue').addEventListener('click', () => {
+    if (!liveRound.currentQuestion || liveRound.selectedChoiceIndex == null) return;
+    const picked = liveRound.shuffledChoices[liveRound.selectedChoiceIndex];
+    const isCorrect = picked === liveRound.currentQuestion.a;
+    if (isCorrect) {
+      handleCorrectAnswer({ silent: true });
+    } else {
+      handleMissedAnswer({ silent: true });
+    }
+  });
+
   // Judging buttons (Sudden Death: First to miss loses!)
-  document.getElementById('btn-mark-correct').addEventListener('click', handleCorrectAnswer);
-  document.getElementById('btn-mark-missed').addEventListener('click', handleMissedAnswer);
+  document.getElementById('btn-mark-correct').addEventListener('click', () => handleCorrectAnswer());
+  document.getElementById('btn-mark-missed').addEventListener('click', () => handleMissedAnswer());
 
   document.getElementById('btn-swap-starter').addEventListener('click', () => {
     liveRound.activeTurn = liveRound.activeTurn === 'A' ? 'B' : 'A';
@@ -406,7 +424,28 @@ function handleWheelLanded(category) {
   showToast(`🎡 Category: ${category.name}!`);
 }
 
+function clearMcTimers() {
+  if (mcScanInterval) {
+    clearInterval(mcScanInterval);
+    mcScanInterval = null;
+  }
+  if (mcRevealTimeout) {
+    clearTimeout(mcRevealTimeout);
+    mcRevealTimeout = null;
+  }
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 function pickQuestionForCategory(catId) {
+  clearMcTimers();
   const pool = QUESTION_BANK[catId] || QUESTION_BANK.northpole;
   if (!appData.usedQuestions) appData.usedQuestions = {};
   if (!appData.removedQuestions) appData.removedQuestions = {};
@@ -422,6 +461,9 @@ function pickQuestionForCategory(catId) {
 
   if (activeIndices.length === 0) {
     liveRound.currentQuestion = null;
+    liveRound.shuffledChoices = [];
+    liveRound.mcState = 'idle';
+    liveRound.selectedChoiceIndex = null;
     liveRound.answerVisible = false;
     return;
   }
@@ -440,7 +482,12 @@ function pickQuestionForCategory(catId) {
   const pickIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
   used.push(pickIdx);
   saveState();
-  liveRound.currentQuestion = pool[pickIdx];
+
+  const picked = pool[pickIdx];
+  liveRound.currentQuestion = picked;
+  liveRound.shuffledChoices = Array.isArray(picked.choices) ? shuffleArray(picked.choices) : [];
+  liveRound.mcState = 'idle';
+  liveRound.selectedChoiceIndex = null;
   liveRound.answerVisible = false;
 }
 
@@ -464,11 +511,50 @@ function handleRemoveCurrentQuestion() {
   showToast('🗑️ Removed forever — this question won’t appear again!');
 }
 
-function handleCorrectAnswer() {
+function handleChoiceClick(index) {
+  if (!liveRound.currentQuestion || liveRound.mcState !== 'idle') return;
+  clearMcTimers();
+
+  liveRound.mcState = 'animating';
+  liveRound.selectedChoiceIndex = index;
+  renderMcChoices();
+
+  // Play suspense drumroll while spotlight scans across A -> B -> C -> D!
+  sound.playDrumroll(1050);
+
+  const buttons = Array.from(document.querySelectorAll('#mc-choices .mc-choice-btn'));
+  let scanIdx = index;
+  mcScanInterval = setInterval(() => {
+    buttons.forEach((b, i) => b.classList.toggle('mc-scanning', i === scanIdx));
+    scanIdx = (scanIdx + 1) % buttons.length;
+  }, 95);
+
+  mcRevealTimeout = setTimeout(() => {
+    clearMcTimers();
+    liveRound.mcState = 'revealed';
+    liveRound.answerVisible = true;
+
+    const picked = liveRound.shuffledChoices[index];
+    const isCorrect = picked === liveRound.currentQuestion.a;
+
+    if (isCorrect) {
+      sound.playRevealTaDa();
+    } else {
+      sound.playMiss();
+    }
+
+    renderQuestionArea();
+  }, 1150);
+}
+
+function handleCorrectAnswer(opts = {}) {
+  clearMcTimers();
   const match = appData.tournament.matches[liveRound.matchId];
   if (!match || match.status !== 'ready') return;
 
-  sound.playCorrect();
+  if (!opts.silent) {
+    sound.playCorrect();
+  }
   liveRound.activeTurn = liveRound.activeTurn === 'A' ? 'B' : 'A';
   liveRound.questionNumber += 1;
 
@@ -479,11 +565,14 @@ function handleCorrectAnswer() {
   renderStage();
 }
 
-function handleMissedAnswer() {
+function handleMissedAnswer(opts = {}) {
+  clearMcTimers();
   const match = appData.tournament.matches[liveRound.matchId];
   if (!match || match.status !== 'ready') return;
 
-  sound.playMiss();
+  if (!opts.silent) {
+    sound.playMiss();
+  }
 
   const loserNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
   const winnerNum = liveRound.activeTurn === 'A' ? match.playerB : match.playerA;
@@ -743,9 +832,12 @@ function renderQuestionArea() {
       ansBtn.textContent = liveRound.answerVisible ? '🎁 Reveal Answer Again' : '🎁 Reveal Answer!';
       skipBtn.disabled = false;
       removeBtn.disabled = false;
+      renderMcChoices(activeNum);
     } else {
       document.getElementById('question-text').textContent =
         'All questions in this category have been removed! You can restore them in the Students (1–20) tab, spin again, or read your own question.';
+      document.getElementById('mc-choices').innerHTML = '';
+      document.getElementById('mc-result-bar').classList.add('hidden');
       ansEl.classList.add('hidden');
       ansBtn.classList.add('hidden');
       skipBtn.disabled = true;
@@ -756,6 +848,91 @@ function renderQuestionArea() {
     customBox.classList.remove('hidden');
     document.getElementById('custom-cat-name').textContent = liveRound.selectedCategory.name;
     document.getElementById('custom-player-label').textContent = formatStudent(activeNum);
+  }
+}
+
+function renderMcChoices(activeNum) {
+  const container = document.getElementById('mc-choices');
+  const resultBar = document.getElementById('mc-result-bar');
+  const resultMsg = document.getElementById('mc-result-msg');
+  const continueBtn = document.getElementById('btn-mc-continue');
+  if (!container) return;
+
+  const choices = liveRound.shuffledChoices || [];
+  const letters = ['A', 'B', 'C', 'D'];
+  const correctText = liveRound.currentQuestion ? liveRound.currentQuestion.a : '';
+
+  container.innerHTML = '';
+  choices.forEach((choiceText, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mc-choice-btn';
+    btn.dataset.choiceIndex = String(idx);
+
+    const isSelected = liveRound.selectedChoiceIndex === idx;
+    const isCorrectChoice = choiceText === correctText;
+
+    let badgeText = '';
+    if (liveRound.mcState === 'animating') {
+      btn.disabled = true;
+      if (isSelected) btn.classList.add('mc-selected');
+    } else if (liveRound.mcState === 'revealed') {
+      btn.disabled = true;
+      if (isCorrectChoice) {
+        btn.classList.add('mc-correct');
+        badgeText = '✓';
+      } else if (isSelected) {
+        btn.classList.add('mc-wrong');
+        badgeText = '✗';
+      } else {
+        btn.classList.add('mc-dimmed');
+      }
+    }
+
+    const letterEl = document.createElement('span');
+    letterEl.className = 'mc-letter';
+    letterEl.textContent = letters[idx] || String(idx + 1);
+
+    const textEl = document.createElement('span');
+    textEl.className = 'mc-text';
+    textEl.textContent = choiceText;
+
+    btn.appendChild(letterEl);
+    btn.appendChild(textEl);
+
+    if (badgeText) {
+      const badgeEl = document.createElement('span');
+      badgeEl.className = 'mc-badge';
+      badgeEl.textContent = badgeText;
+      btn.appendChild(badgeEl);
+    }
+
+    btn.addEventListener('click', () => handleChoiceClick(idx));
+    container.appendChild(btn);
+  });
+
+  // Update the outcome bar right below the 4 choices
+  if (liveRound.mcState === 'revealed' && liveRound.selectedChoiceIndex != null) {
+    const picked = choices[liveRound.selectedChoiceIndex];
+    const isCorrect = picked === correctText;
+    const correctIdx = choices.indexOf(correctText);
+    const correctLetter = correctIdx >= 0 ? letters[correctIdx] : '';
+
+    resultBar.classList.remove('hidden', 'is-correct', 'is-wrong');
+    resultBar.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+
+    const playerLabel = activeNum != null ? formatStudent(activeNum) : 'Student';
+    if (isCorrect) {
+      resultMsg.textContent = `🎉 Correct! ${playerLabel} nailed it!`;
+      continueBtn.textContent = 'Next Turn ▶';
+      continueBtn.className = 'btn btn-sm btn-evergreen';
+    } else {
+      resultMsg.textContent = `😅 Missed! The correct answer was ${correctLetter}.`;
+      continueBtn.textContent = 'End Round & Update Bracket ▶';
+      continueBtn.className = 'btn btn-sm btn-crimson';
+    }
+  } else {
+    resultBar.classList.add('hidden');
   }
 }
 
@@ -819,6 +996,7 @@ function finishAnswerReveal() {
   answerStage.classList.remove('hidden');
   card.classList.add('revealed');
 
+  liveRound.mcState = 'revealed';
   liveRound.answerVisible = true;
   renderQuestionArea();
 
