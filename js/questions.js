@@ -1,10 +1,10 @@
 /**
- * 5th Grade Christmas Trivia — 8 Categories & 400 Multiple-Choice Questions (50 per category)
+ * 5th Grade Christmas Trivia — 8 Categories & 200 Hand-Crafted Multiple-Choice Questions (25 per category)
  *
- * Every question includes 4 multiple-choice answers:
- * - 1 correct answer (matches `a`)
- * - 2 plausible holiday distractors
- * - 1 funny, 5th-grade-appropriate pop-culture answer
+ * Every question is custom-written for 5th graders with:
+ * - 1 accurate correct answer (matches `a`)
+ * - 2 genuinely plausible, context-matched distractors
+ * - 1 one-of-a-kind, never-repeated funny pop-culture answer
  *
  * Choices are shuffled into A, B, C, D automatically when displayed.
  */
@@ -83,4013 +83,2013 @@ export const QUESTION_BANK = {
       "a": "Candy, candy canes, candy corns, and syrup",
       "choices": [
         "Candy, candy canes, candy corns, and syrup",
-        "It falls through a hole in his robe pocket (but Santa returns it!)",
-        "A string of tinsel",
-        "A Roblox gift card with 0 Robux"
+        "Gingerbread, hot cocoa, marshmallows, and frosting",
+        "Peppermints, fudge, sugar cookies, and eggnog",
+        "Golden apples, suspicious stew, cooked porkchops, and Minecraft cake"
       ]
     },
     {
-      "q": "What is the name of the boy left behind in the movie \"Home Alone\"?",
-      "a": "Kevin McCallister",
-      "choices": [
-        "Kevin McCallister",
-        "Uncle Drosselmeyer",
-        "Old Man Marley",
-        "Minions yelling \"BANANA!\""
-      ]
-    },
-    {
-      "q": "In \"The Polar Express,\" what is the first gift of Christmas that the boy receives?",
-      "a": "A silver sleigh bell from Santa’s sleigh",
-      "choices": [
-        "A silver sleigh bell from Santa’s sleigh",
-        "It crashes in Chicago",
-        "A snow globe",
-        "A Squidward clarinet solo"
-      ]
-    },
-    {
-      "q": "What is the name of the Grinch’s loyal dog?",
-      "a": "Max",
-      "choices": [
-        "Max",
-        "Old Man Marley",
-        "The Wet Bandits",
-        "Baby Yoda (Grogu)"
-      ]
-    },
-    {
-      "q": "In \"Frosty the Snowman,\" what magical item brings Frosty to life?",
-      "a": "An old silk top hat",
-      "choices": [
-        "An old silk top hat",
-        "A red stocking",
-        "A pair of mittens",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "In \"Rudolph the Red-Nosed Reindeer,\" what does Hermey the Elf want to be instead of a toymaker?",
-      "a": "A dentist",
-      "choices": [
-        "A dentist",
-        "Wooden toys",
-        "A red stocking",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "In \"The Santa Clause,\" what is the name of the head elf at the North Pole?",
-      "a": "Bernard",
-      "choices": [
-        "Bernard",
-        "Old Man Marley",
-        "The Wet Bandits",
-        "Luigi hiding behind the tree"
-      ]
-    },
-    {
-      "q": "In \"A Charlie Brown Christmas,\" who explains the true meaning of Christmas?",
-      "a": "Linus",
-      "choices": [
-        "Linus",
-        "Yukon Cornelius",
-        "\"Singing loud for all to hear!\"",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "What town does the Grinch live right above on Mount Crumpit?",
-      "a": "Whoville",
-      "choices": [
-        "Whoville",
-        "Paris, France",
-        "Iceland",
-        "The Nether in Minecraft"
-      ]
-    },
-    {
-      "q": "In \"Home Alone,\" where is Kevin’s family traveling for Christmas?",
-      "a": "Paris, France",
-      "choices": [
-        "Paris, France",
-        "Iceland",
-        "Spain",
-        "Bikini Bottom"
-      ]
-    },
-    {
-      "q": "In \"Elf,\" what big city does Buddy travel to in order to find his dad?",
-      "a": "New York City",
-      "choices": [
-        "New York City",
-        "Germany",
-        "Japan",
-        "A Roblox Adopt Me server"
-      ]
-    },
-    {
-      "q": "In \"Elf,\" what sweet condiment does Buddy pour all over his spaghetti?",
-      "a": "Maple syrup",
-      "choices": [
-        "Maple syrup",
-        "Roasted chestnuts",
-        "Yule log cake",
-        "Ninja Turtles’ anchovy-and-marshmallow pizza"
-      ]
-    },
-    {
-      "q": "In \"Home Alone 2,\" what famous city does Kevin accidentally fly to?",
-      "a": "New York City",
-      "choices": [
-        "New York City",
-        "Alaska",
-        "The Island of Misfit Toys",
-        "Green Hill Zone from Sonic"
-      ]
-    },
-    {
-      "q": "In \"Home Alone,\" what nickname do the two burglars give themselves?",
-      "a": "The Wet Bandits",
-      "choices": [
-        "The Wet Bandits",
-        "Scott Calvin",
-        "Jack Frost",
-        "Pikachu wearing a Santa hat"
-      ]
-    },
-    {
-      "q": "In \"The Polar Express,\" what hot drink do the singing waiters serve on the train?",
-      "a": "Hot chocolate!",
-      "choices": [
-        "Hot chocolate!",
-        "Sandy Claws",
-        "Using a giant high-tech spaceship (the S-1)",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "In \"The Polar Express,\" what word does the Conductor punch into the main boy’s ticket at the end?",
-      "a": "BELIEVE",
-      "choices": [
-        "BELIEVE",
-        "Hot chocolate!",
-        "Sandy Claws",
-        "A Poké Ball"
-      ]
-    },
-    {
-      "q": "In \"Rudolph the Red-Nosed Reindeer,\" who is the bearded prospector looking for silver and gold?",
-      "a": "Yukon Cornelius",
-      "choices": [
-        "Yukon Cornelius",
-        "An old silk top hat",
-        "A Red Ryder BB gun",
-        "A lightsaber from Star Wars"
-      ]
-    },
-    {
-      "q": "In \"Rudolph the Red-Nosed Reindeer,\" what is the name of the scary snow monster?",
-      "a": "The Abominable Snowmonster (Bumble)",
-      "choices": [
-        "The Abominable Snowmonster (Bumble)",
-        "Mrs. Claus",
-        "Hermey the Elf",
-        "A Roblox noob doing an emote"
-      ]
-    },
-    {
-      "q": "In \"Rudolph the Red-Nosed Reindeer,\" what island do unwanted toys live on?",
-      "a": "The Island of Misfit Toys",
-      "choices": [
-        "The Island of Misfit Toys",
-        "Finland",
-        "The Arctic Circle",
-        "Tilted Towers in Fortnite"
-      ]
-    },
-    {
-      "q": "In \"How the Grinch Stole Christmas,\" who is the little Who girl who catches the Grinch taking her tree?",
-      "a": "Cindy Lou Who",
-      "choices": [
-        "Cindy Lou Who",
-        "Tom Hanks",
-        "It falls through a hole in his robe pocket (but Santa returns it!)",
-        "A Mario Kart Blue Shell"
-      ]
-    },
-    {
-      "q": "In \"A Christmas Story,\" what gift does Ralphie want more than anything else?",
-      "a": "A Red Ryder BB gun",
-      "choices": [
-        "A Red Ryder BB gun",
-        "It crashes in Chicago",
-        "A snow globe",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "In \"A Christmas Story,\" what happens to Flick’s tongue on the school playground?",
-      "a": "It gets stuck to a frozen flagpole",
-      "choices": [
-        "It gets stuck to a frozen flagpole",
-        "A pink bunny suit",
-        "Wooden toys",
-        "A Squidward clarinet solo"
-      ]
-    },
-    {
-      "q": "In \"A Christmas Story,\" what pink outfit does Ralphie’s aunt send him for Christmas?",
-      "a": "A pink bunny suit",
-      "choices": [
-        "A pink bunny suit",
-        "A silver sleigh bell",
-        "A star tree topper",
-        "A Diamond Pickaxe from Minecraft"
-      ]
-    },
-    {
-      "q": "In \"The Nightmare Before Christmas,\" what is the name of the Pumpkin King?",
-      "a": "Jack Skellington",
-      "choices": [
-        "Jack Skellington",
-        "Frosty the Snowman",
-        "Father Christmas",
-        "Steve from Minecraft"
-      ]
-    },
-    {
-      "q": "In \"The Nightmare Before Christmas,\" what does Jack call Santa Claus?",
-      "a": "Sandy Claws",
-      "choices": [
-        "Sandy Claws",
-        "It gets stuck to a frozen flagpole",
-        "A postman (mail carrier)",
-        "A Diamond Pickaxe from Minecraft"
-      ]
-    },
-    {
-      "q": "In \"The Santa Clause,\" what is the name of the dad who accidentally becomes Santa?",
-      "a": "Scott Calvin",
-      "choices": [
-        "Scott Calvin",
-        "Clara Stahlbaum",
-        "Bernard",
-        "Steve from Minecraft"
-      ]
-    },
-    {
-      "q": "In \"The Santa Clause,\" what is Scott Calvin’s son’s name?",
-      "a": "Charlie",
-      "choices": [
-        "Charlie",
-        "\"Singing loud for all to hear!\"",
-        "It crashes in Chicago",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "In \"A Charlie Brown Christmas,\" what kind of dog decorates his doghouse to win a contest?",
-      "a": "Snoopy (a beagle)",
-      "choices": [
-        "Snoopy (a beagle)",
-        "A polar bear",
-        "A narwhal",
-        "Donkey from Shrek"
-      ]
-    },
-    {
-      "q": "In \"A Charlie Brown Christmas,\" what color is the single ornament Charlie Brown puts on his tiny tree?",
-      "a": "Red",
-      "choices": [
-        "Red",
-        "Midnight blue",
-        "Silver",
-        "Minecraft Creeper Green"
-      ]
-    },
-    {
-      "q": "In \"Frosty the Snowman,\" what is the name of the magician who wants his hat back?",
-      "a": "Professor Hinkle",
-      "choices": [
-        "Professor Hinkle",
-        "Clara Stahlbaum",
-        "Scott Calvin",
-        "Darth Vader with a candy-cane lightsaber"
-      ]
-    },
-    {
-      "q": "In \"Frosty the Snowman,\" what is the first word Frosty says when he comes to life?",
-      "a": "\"Happy Birthday!\"",
-      "choices": [
-        "\"Happy Birthday!\"",
-        "\"Fa la la la la!\"",
-        "Joyeux Noël!",
-        "\"Banana!\" (Minions)"
-      ]
-    },
-    {
-      "q": "In \"Frosty the Snowman,\" where does Karen try to take Frosty so he won’t melt?",
-      "a": "The North Pole",
-      "choices": [
-        "The North Pole",
-        "Japan",
-        "Alaska",
-        "Green Hill Zone from Sonic"
-      ]
-    },
-    {
-      "q": "In \"Elf,\" what is the name of the department store where Buddy gets a job?",
+      "q": "In \"Elf,\" what is the name of the New York department store where Buddy works in the North Pole display?",
       "a": "Gimbels",
       "choices": [
         "Gimbels",
-        "Norway",
-        "Finland",
-        "The Nether in Minecraft"
+        "Macy's",
+        "Bloomingdale's",
+        "The Roblox Dress to Impress VIP Boutique"
       ]
     },
     {
-      "q": "In \"Elf,\" according to Buddy, what is the best way to spread Christmas cheer?",
-      "a": "\"Singing loud for all to hear!\"",
+      "q": "In \"Home Alone,\" where is the McCallister family flying for Christmas vacation when they accidentally leave Kevin behind?",
+      "a": "Paris, France",
       "choices": [
-        "\"Singing loud for all to hear!\"",
-        "A silver sleigh bell from Santa’s sleigh",
-        "Cindy Lou Who",
-        "A SpongeBob bubble wand"
+        "Paris, France",
+        "London, England",
+        "Miami, Florida",
+        "Tilted Towers on the Fortnite Battle Bus"
       ]
     },
     {
-      "q": "In \"Home Alone,\" what kind of pizza does Kevin order for himself?",
-      "a": "A lovely cheese pizza (just for him)",
+      "q": "In \"Home Alone 2: Lost in New York,\" what is the name of the giant toy store Kevin visits?",
+      "a": "Duncan's Toy Chest",
       "choices": [
-        "A lovely cheese pizza (just for him)",
-        "A wooden sled",
-        "Candy, candy canes, candy corns, and syrup",
-        "A Squidward clarinet solo"
+        "Duncan's Toy Chest",
+        "FAO Schwarz",
+        "Henson's Holiday Emporium",
+        "A giant LEGO brick warehouse with no shoes allowed"
       ]
     },
     {
-      "q": "In \"Home Alone,\" what is the name of the old neighbor Kevin is afraid of at first?",
-      "a": "Old Man Marley",
+      "q": "What nickname do burglars Harry and Marv give themselves in the first \"Home Alone\" movie?",
+      "a": "The Wet Bandits",
       "choices": [
-        "Old Man Marley",
-        "The Sugar Plum Fairy",
-        "Jack Skellington",
-        "Pikachu wearing a Santa hat"
+        "The Wet Bandits",
+        "The Sticky Bandits",
+        "The Midnight Burglars",
+        "The Sussy Impostors Who Forgot to Vent"
       ]
     },
     {
-      "q": "In \"The Polar Express,\" who voices the Conductor, the boy, the father, and Santa Claus?",
-      "a": "Tom Hanks",
+      "q": "In \"The Polar Express,\" what is the \"first gift of Christmas\" that Santa gives to the Hero Boy?",
+      "a": "A silver sleigh bell from Santa's sleigh",
       "choices": [
-        "Tom Hanks",
-        "An Advent calendar",
-        "An old silk top hat",
-        "A Squidward clarinet solo"
+        "A silver sleigh bell from Santa's sleigh",
+        "A golden pocket watch from the Conductor",
+        "A brass train whistle carved at the North Pole",
+        "A Master Ball with a sleepy Snorlax inside"
       ]
     },
     {
-      "q": "In \"Klaus,\" what is the job of the main character Jesper?",
-      "a": "A postman (mail carrier)",
+      "q": "In \"The Polar Express,\" what word does the Conductor punch into the Hero Boy's golden train ticket?",
+      "a": "BELIEVE",
       "choices": [
-        "A postman (mail carrier)",
-        "A pink bunny suit",
-        "Wooden toys",
-        "A Nintendo Switch with 1% battery"
+        "BELIEVE",
+        "LEADER",
+        "FRIEND",
+        "ERAS TOUR"
       ]
     },
     {
-      "q": "In \"Klaus,\" what does Klaus make in his cabin in the woods?",
-      "a": "Wooden toys",
+      "q": "In \"How the Grinch Stole Christmas,\" by how many sizes does the Grinch's heart grow on Christmas morning?",
+      "a": "Three sizes",
       "choices": [
-        "Wooden toys",
-        "A peppermint stick",
-        "Hot chocolate!",
-        "A MrBeast Feastables bar"
+        "Three sizes",
+        "Two sizes",
+        "Five sizes",
+        "Big enough to inhale a whole Kirby warp star"
       ]
     },
     {
-      "q": "In \"Arthur Christmas,\" how does Arthur’s older brother Steve deliver presents?",
-      "a": "Using a giant high-tech spaceship (the S-1)",
+      "q": "What is the name of the mountain overlooking Whoville where the Grinch lives with his dog Max?",
+      "a": "Mount Crumpit",
       "choices": [
-        "Using a giant high-tech spaceship (the S-1)",
-        "An evergreen wreath",
-        "A wooden sled",
-        "A Poké Ball"
+        "Mount Crumpit",
+        "Mount Frostbite",
+        "Mount Whoberry",
+        "Shrek's swamp right next to Lord Farquaad's castle"
       ]
     },
     {
-      "q": "In \"The Muppet Christmas Carol,\" which Muppet plays Bob Cratchit?",
+      "q": "In the classic 1964 \"Rudolph the Red-Nosed Reindeer,\" what job does Hermey the Elf dream of having instead of making toys?",
+      "a": "Being a dentist",
+      "choices": [
+        "Being a dentist",
+        "Being a baker",
+        "Being a sleigh mechanic",
+        "Flipping Krabby Patties alongside SpongeBob"
+      ]
+    },
+    {
+      "q": "In \"Rudolph the Red-Nosed Reindeer,\" who is the prospector searching for silver and gold who helps Rudolph?",
+      "a": "Yukon Cornelius",
+      "choices": [
+        "Yukon Cornelius",
+        "King Moonracer",
+        "Sam the Snowman",
+        "Wario hunting for floating gold Mario coins"
+      ]
+    },
+    {
+      "q": "In the 1969 animated \"Frosty the Snowman,\" what is the name of the magician who owns the magic silk hat?",
+      "a": "Professor Hinkle",
+      "choices": [
+        "Professor Hinkle",
+        "Professor Twinkle",
+        "Captain Winter",
+        "Doctor Strange opening a portal to gym class"
+      ]
+    },
+    {
+      "q": "In \"A Charlie Brown Christmas,\" which Peanuts character explains the true meaning of Christmas onstage under a spotlight?",
+      "a": "Linus",
+      "choices": [
+        "Linus",
+        "Schroeder",
+        "Lucy",
+        "Bluey's dad Bandit doing a dramatic puppet show"
+      ]
+    },
+    {
+      "q": "In \"The Santa Clause,\" what is the name of Scott Calvin's young son who convinces him to put on the Santa suit?",
+      "a": "Charlie",
+      "choices": [
+        "Charlie",
+        "Bernard",
+        "Curtis",
+        "Greg Heffley trying to dodge the Cheese Touch"
+      ]
+    },
+    {
+      "q": "In the animated movie \"Klaus,\" what is the name of the spoiled postman sent to the frozen island town of Smeerensburg?",
+      "a": "Jesper",
+      "choices": [
+        "Jesper",
+        "Mogens",
+        "Alva",
+        "Sonic the Hedgehog delivering mail at Mach 5"
+      ]
+    },
+    {
+      "q": "In \"Arthur Christmas,\" what is the name of Santa's high-tech, mile-wide stealth spaceship sleigh?",
+      "a": "The S-1",
+      "choices": [
+        "The S-1",
+        "The North Star Express",
+        "The Turbo Sleigh 3000",
+        "The Millennium Falcon piloted by Chewbacca"
+      ]
+    },
+    {
+      "q": "In \"A Christmas Story,\" what specific gift does nine-year-old Ralphie Parker desperately want for Christmas?",
+      "a": "A Red Ryder BB gun",
+      "choices": [
+        "A Red Ryder BB gun",
+        "A silver Lionel electric train set",
+        "A Little Orphan Annie secret decoder ring",
+        "A MrBeast challenge where the last kid holding a fruitcake wins $10,000"
+      ]
+    },
+    {
+      "q": "In \"The Nightmare Before Christmas,\" what is Jack Skellington's official title in Halloween Town?",
+      "a": "The Pumpkin King",
+      "choices": [
+        "The Pumpkin King",
+        "The Shadow Mayor",
+        "The Skeleton Prince",
+        "Chief of Police right next to Dog Man and Lil' Petey"
+      ]
+    },
+    {
+      "q": "In \"The Muppet Christmas Carol,\" which Muppet plays Bob Cratchit, the kind-hearted clerk who works for Ebenezer Scrooge?",
       "a": "Kermit the Frog",
       "choices": [
         "Kermit the Frog",
-        "Fred",
-        "Cindy Lou Who",
-        "Luigi hiding behind the tree"
+        "Fozzie Bear",
+        "The Great Gonzo",
+        "Kevin the Minion wearing a tiny top hat and yelling \"BANANA!\""
       ]
     },
     {
-      "q": "In \"The Muppet Christmas Carol,\" which Muppet narrates the story as Charles Dickens?",
-      "a": "Gonzo (with Rizzo the Rat)",
+      "q": "In \"Rise of the Guardians,\" which winter spirit is chosen by the Man in the Moon to join Santa and the other Guardians?",
+      "a": "Jack Frost",
       "choices": [
-        "Gonzo (with Rizzo the Rat)",
-        "Saint Nicholas",
-        "The Sugar Plum Fairy",
-        "Minions yelling \"BANANA!\""
+        "Jack Frost",
+        "Father Time",
+        "The Nutcracker Prince",
+        "Buzz Lightyear insisting he can fly to the North Pole"
       ]
     },
     {
-      "q": "In \"Mickey’s Christmas Carol,\" which Disney duck plays Ebenezer Scrooge?",
-      "a": "Scrooge McDuck",
+      "q": "In \"The Christmas Chronicles,\" what are the names of the brother and sister who accidentally crash Santa's sleigh in Chicago?",
+      "a": "Teddy and Kate Pierce",
       "choices": [
-        "Scrooge McDuck",
-        "Bernard",
-        "Kermit the Frog",
-        "Shrek in a Christmas sweater"
+        "Teddy and Kate Pierce",
+        "Kevin and Megan McCallister",
+        "Max and Holly Bennett",
+        "Mike Wazowski and Sulley on a Scare Floor field trip"
       ]
     },
     {
-      "q": "In \"Rise of the Guardians,\" what does Santa Claus (North) have tattooed on his arms?",
-      "a": "\"Naughty\" and \"Nice.\"",
-      "choices": [
-        "\"Naughty\" and \"Nice.\"",
-        "\"Singing loud for all to hear!\"",
-        "It crashes in Chicago",
-        "A Mario Kart Blue Shell"
-      ]
-    },
-    {
-      "q": "In \"The Christmas Chronicles,\" what happens to Santa’s sleigh after the kids sneak into it?",
-      "a": "It crashes in Chicago",
-      "choices": [
-        "It crashes in Chicago",
-        "A red stocking",
-        "A pair of mittens",
-        "A Fortnite Battle Bus"
-      ]
-    },
-    {
-      "q": "In \"The Grinch\" (2018 animated movie), what is the name of the giant reindeer the Grinch tries to use?",
+      "q": "In Illumination's 2018 movie \"The Grinch,\" what is the name of the oversized reindeer the Grinch recruits to pull his sleigh?",
       "a": "Fred",
       "choices": [
         "Fred",
-        "Yukon Cornelius",
-        "Jacob Marley",
-        "Taylor Swift on the Eras Tour"
+        "Buster",
+        "Barnaby",
+        "A shiny Pikachu charging the sleigh with Thunderbolt"
       ]
     },
     {
-      "q": "In \"Elf,\" what animal attacks Buddy in the woods when he tries to hug it?",
-      "a": "A raccoon",
+      "q": "In \"Elf,\" what bottle of topping does Buddy pour generously all over his spaghetti at the Hobbs family breakfast table?",
+      "a": "Maple syrup",
       "choices": [
-        "A raccoon",
-        "A polar bear",
-        "A narwhal",
-        "Scooby-Doo"
+        "Maple syrup",
+        "Melted butterscotch",
+        "Warm vanilla icing",
+        "Patrick Star's secret mayonnaise-and-jellyfish-jam sauce"
       ]
     },
     {
-      "q": "In \"Home Alone 2,\" what bird-loving lady helps Kevin in Central Park?",
-      "a": "The Pigeon Lady",
+      "q": "In \"The Polar Express,\" what warm drink do the dancing waiters serve to all the children on the train?",
+      "a": "Hot chocolate",
       "choices": [
-        "The Pigeon Lady",
-        "An Emperor penguin",
-        "A harp seal",
-        "A Fortnite Llama Piñata"
+        "Hot chocolate",
+        "Warm apple cider",
+        "Peppermint eggnog",
+        "Yoshi's Super Starfruit Smoothie"
       ]
     },
     {
-      "q": "In \"Rudolph the Red-Nosed Reindeer,\" who narrates the special as a snowman?",
-      "a": "Sam the Snowman",
+      "q": "In \"Santa Claus Is Comin' to Town\" (1970), what is the name of the grumpy mayor of Sombertown who outlaws all toys?",
+      "a": "Burgermeister Meisterburger",
       "choices": [
-        "Sam the Snowman",
-        "Tom Hanks",
-        "It falls through a hole in his robe pocket (but Santa returns it!)",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "In \"The Polar Express,\" what happens to the boy’s silver sleigh bell when he gets back on the train?",
-      "a": "It falls through a hole in his robe pocket (but Santa returns it!)",
-      "choices": [
-        "It falls through a hole in his robe pocket (but Santa returns it!)",
-        "A holly branch",
-        "A dentist",
-        "A Minion’s pair of goggles"
+        "Burgermeister Meisterburger",
+        "Winter Warlock",
+        "Governor Grump",
+        "A Minecraft Villager who only trades emeralds for dirt"
       ]
     }
   ],
   "songs": [
     {
-      "q": "In \"Jingle Bells,\" what kind of sleigh are they riding in?",
-      "a": "A one-horse open sleigh",
-      "choices": [
-        "A one-horse open sleigh",
-        "A partridge in a pear tree",
-        "Parson Brown",
-        "A Squidward clarinet solo"
-      ]
-    },
-    {
-      "q": "In \"The Twelve Days of Christmas,\" what gift is given on the 5th day?",
-      "a": "Five golden rings",
-      "choices": [
-        "Five golden rings",
-        "A rock-and-roll electric guitar!",
-        "A silver sleigh bell",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "Finish this lyric: \"You better watch out, you better not cry...\"",
-      "a": "\"You better not pout, I’m telling you why — Santa Claus is coming to town!\"",
-      "choices": [
-        "\"You better not pout, I’m telling you why — Santa Claus is coming to town!\"",
-        "\"The Lord is come.\"",
-        "\"Happy Holidays!\"",
-        "\"It’s-a me, Santa!\" (Mario)"
-      ]
-    },
-    {
-      "q": "In \"Frosty the Snowman,\" what were Frosty’s eyes made out of?",
-      "a": "Two eyes made out of coal",
-      "choices": [
-        "Two eyes made out of coal",
-        "Parson Brown",
-        "Their two front teeth",
-        "A Squidward clarinet solo"
-      ]
-    },
-    {
-      "q": "What famous song begins with the words \"Chestnuts roasting on an open fire\"?",
-      "a": "\"The Christmas Song.\"",
-      "choices": [
-        "\"The Christmas Song.\"",
-        "\"White Christmas\"",
-        "\"Deck the Halls\"",
-        "\"Baby Shark\" (North Pole Remix)"
-      ]
-    },
-    {
-      "q": "In \"We Wish You a Merry Christmas,\" what kind of pudding do the singers ask for?",
-      "a": "Figgy pudding",
-      "choices": [
-        "Figgy pudding",
-        "Hot chocolate",
-        "Pumpkin pie",
-        "Ninja Turtles’ anchovy-and-marshmallow pizza"
-      ]
-    },
-    {
-      "q": "Which song tells the story of a boy who plays a musical instrument for baby Jesus?",
-      "a": "\"The Little Drummer Boy.\"",
-      "choices": [
-        "\"The Little Drummer Boy.\"",
-        "\"Joy to the World\"",
-        "\"Silent Night\"",
-        "\"Baby Shark\" (North Pole Remix)"
-      ]
-    },
-    {
-      "q": "In \"Deck the Halls,\" what are we supposed to deck the halls with?",
-      "a": "Boughs of holly",
-      "choices": [
-        "Boughs of holly",
-        "Bells",
-        "A string of tinsel",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "In \"Silent Night,\" what are the next two words after \"Silent night\"?",
-      "a": "\"Holy night.\"",
-      "choices": [
-        "\"Holy night.\"",
-        "\"Jingle all the way!\"",
-        "\"The Lord is come.\"",
-        "\"I choose you, Rudolph!\" (Pokémon)"
-      ]
-    },
-    {
-      "q": "In \"Up on the Housetop,\" whose feet go \"click, click, click\"?",
-      "a": "The reindeer paws",
-      "choices": [
-        "The reindeer paws",
-        "A red stocking",
-        "A pair of mittens",
-        "A lightsaber from Star Wars"
-      ]
-    },
-    {
-      "q": "In \"The Twelve Days of Christmas,\" what gift is given on the very first day?",
-      "a": "A partridge in a pear tree",
-      "choices": [
-        "A partridge in a pear tree",
-        "An evergreen wreath",
-        "A wooden sled",
-        "A Roblox gift card with 0 Robux"
-      ]
-    },
-    {
-      "q": "In \"The Twelve Days of Christmas,\" what are the 8 maids doing?",
+      "q": "In \"The Twelve Days of Christmas,\" what gift is given on the eighth day?",
       "a": "Eight maids a-milking",
       "choices": [
         "Eight maids a-milking",
-        "Little Will",
-        "A manger (no crib for a bed)",
-        "A Spider-Man web shooter"
+        "Eight swans a-swimming",
+        "Eight ladies dancing",
+        "Eight Creepers a-hissing outside your wooden house"
       ]
     },
     {
-      "q": "In \"The Twelve Days of Christmas,\" how many French hens are given?",
-      "a": "Three French hens",
+      "q": "How many French hens are given on the third day in \"The Twelve Days of Christmas\"?",
+      "a": "Three",
       "choices": [
-        "Three French hens",
-        "12",
-        "Twelve drummers drumming",
-        "1,000,000 (if MrBeast is counting)"
+        "Three",
+        "Two",
+        "Four",
+        "Zero, because they cost 10,000 Robux each"
       ]
     },
     {
-      "q": "In \"The Twelve Days of Christmas,\" what kind of birds are given on the 2nd day?",
-      "a": "Two turtle doves",
+      "q": "According to \"Jingle Bells,\" what kind of sleigh are we dashing through the snow in?",
+      "a": "A one-horse open sleigh",
       "choices": [
-        "Two turtle doves",
         "A one-horse open sleigh",
-        "Santa Claus Lane",
-        "A Roblox gift card with 0 Robux"
+        "A two-horse silver sleigh",
+        "A reindeer-pulled royal sleigh",
+        "A Rainbow Road Mario Kart with three red shells"
       ]
     },
     {
-      "q": "In \"The Twelve Days of Christmas,\" how many drummers are drumming?",
-      "a": "Twelve drummers drumming",
+      "q": "Originally published in 1857 by James Lord Pierpont, what holiday was \"Jingle Bells\" written for first?",
+      "a": "Thanksgiving",
       "choices": [
-        "Twelve drummers drumming",
-        "25",
-        "3",
-        "Zero — the Grinch ate the numbers"
+        "Thanksgiving",
+        "New Year's Eve",
+        "Valentine's Day",
+        "The grand finale of a Fortnite Live Event"
       ]
     },
     {
-      "q": "In \"Rudolph the Red-Nosed Reindeer,\" what would the other reindeer never let Rudolph join in?",
-      "a": "Any reindeer games",
+      "q": "In the song \"Rudolph the Red-Nosed Reindeer,\" what does Santa ask Rudolph to do on one foggy Christmas Eve?",
+      "a": "Guide his sleigh tonight",
       "choices": [
-        "Any reindeer games",
-        "Boughs of holly",
-        "A button nose",
-        "A Poké Ball"
+        "Guide his sleigh tonight",
+        "Ring the silver bells tonight",
+        "Deliver the first gift tonight",
+        "Use Flash to light up a dark Pokémon cave"
       ]
     },
     {
-      "q": "In \"Rudolph the Red-Nosed Reindeer,\" what kind of Christmas Eve was it when Santa asked Rudolph for help?",
-      "a": "A foggy Christmas Eve",
+      "q": "According to the song \"Frosty the Snowman,\" what are Frosty's eyes made out of?",
+      "a": "Two eyes made out of coal",
       "choices": [
-        "A foggy Christmas Eve",
-        "The holly that will be on your own front door",
-        "A nutcracker soldier",
-        "A Minecraft Enchanted Golden Apple"
+        "Two eyes made out of coal",
+        "Two shiny black buttons",
+        "Two polished river pebbles",
+        "Two round black LEGO studs stuck on sideways"
       ]
     },
     {
-      "q": "In \"Frosty the Snowman,\" what was Frosty’s nose made of?",
-      "a": "A button nose",
+      "q": "In the song \"Frosty the Snowman,\" who yells \"Stop!\" as Frosty runs right down the village square?",
+      "a": "A traffic cop",
       "choices": [
-        "A button nose",
-        "A poinsettia",
-        "The reindeer paws",
-        "A SpongeBob bubble wand"
+        "A traffic cop",
+        "A school crossing guard",
+        "The town mayor",
+        "A crewmate calling an Emergency Meeting in Cafeteria"
       ]
     },
     {
-      "q": "In \"Frosty the Snowman,\" what did the traffic cop yell at Frosty?",
-      "a": "\"Stop!\"",
-      "choices": [
-        "\"Stop!\"",
-        "O Tannenbaum",
-        "A white Christmas",
-        "A Diamond Pickaxe from Minecraft"
-      ]
-    },
-    {
-      "q": "In \"Winter Wonderland,\" who do we pretend the snowman is?",
+      "q": "In \"Winter Wonderland,\" who do the singers pretend the snowman in the meadow is?",
       "a": "Parson Brown",
       "choices": [
         "Parson Brown",
-        "A golden ornament",
-        "Five golden rings",
-        "A Fortnite Battle Bus"
+        "Old Saint Nick",
+        "Jack Frost",
+        "Donkey making waffles in the morning"
       ]
     },
     {
-      "q": "In \"Winter Wonderland,\" what are the birds doing in the song? \"Gone away is the bluebird, here to stay is a...\"",
-      "a": "New bird!",
+      "q": "According to \"Jingle Bell Rock,\" what is the right time to \"rock the night away\"?",
+      "a": "Jingle bell time",
       "choices": [
-        "New bird!",
-        "A star tree topper",
-        "A peppermint stick",
-        "A Squidward clarinet solo"
+        "Jingle bell time",
+        "Mistletoe time",
+        "Snowfall time",
+        "Midnight when a surprise Taylor Swift album drops"
       ]
     },
     {
-      "q": "In \"Jingle Bell Rock,\" where are people dancing and prancing?",
-      "a": "In Jingle Bell Square",
-      "choices": [
-        "In Jingle Bell Square",
-        "Italy",
-        "The Netherlands",
-        "Hogwarts School of Witchcraft"
-      ]
-    },
-    {
-      "q": "In \"Rockin’ Around the Christmas Tree,\" what kind of pie will they have later?",
+      "q": "In \"Rockin' Around the Christmas Tree,\" what classic holiday dessert do singers plan to have later on?",
       "a": "Pumpkin pie",
       "choices": [
         "Pumpkin pie",
-        "Sugar cookies",
+        "Gingerbread cake",
         "Peppermint bark",
-        "Scooby Snacks and pizza"
+        "Plankton's chum-on-a-stick from the Chum Bucket"
       ]
     },
     {
-      "q": "In \"Let It Snow! Let It Snow! Let It Snow!,\" what snack did the singer bring for popping?",
-      "a": "Corn (popcorn)",
+      "q": "In what European country was the famous Christmas carol \"Silent Night\" first performed in 1818?",
+      "a": "Austria",
       "choices": [
-        "Corn (popcorn)",
-        "Figgy pudding",
-        "Chocolate fudge",
-        "Shrek’s swamp onion soup"
+        "Austria",
+        "Germany",
+        "Switzerland",
+        "A galaxy far, far away on the snow planet Hoth"
       ]
     },
     {
-      "q": "In \"Silver Bells,\" where is it Christmas time?",
+      "q": "In the traditional carol \"Deck the Halls,\" what are you supposed to deck the halls with?",
+      "a": "Boughs of holly",
+      "choices": [
+        "Boughs of holly",
+        "Strings of tinsel",
+        "Garlands of pine",
+        "100,000 glowing neon signs from a MrBeast studio"
+      ]
+    },
+    {
+      "q": "According to the classic song \"Silver Bells,\" where is it Christmas time?",
       "a": "In the city",
       "choices": [
         "In the city",
-        "Chicago, Illinois",
-        "Italy",
-        "A Minecraft Woodland Mansion"
+        "In the meadow",
+        "On the mountain",
+        "Inside Avengers Tower after Thor breaks the chimney"
       ]
     },
     {
-      "q": "In \"Here Comes Santa Claus,\" what lane is Santa coming right down?",
-      "a": "Santa Claus Lane",
+      "q": "In \"Let It Snow! Let It Snow! Let It Snow!,\" what snack does the singer say they have brought?",
+      "a": "Some corn for popping",
       "choices": [
-        "Santa Claus Lane",
-        "A hula hoop",
-        "He sees you when you’re sleeping and knows when you’re awake!",
-        "A lightsaber from Star Wars"
+        "Some corn for popping",
+        "Chestnuts for roasting",
+        "Marshmallows for toasting",
+        "A Maxim Tomato that Kirby already swallowed whole"
       ]
     },
     {
-      "q": "In \"Sleigh Ride,\" what sound does the horse make at the end of the song?",
-      "a": "A whinny (neigh)!",
+      "q": "What traditional British dessert do carolers playfully ask for in \"We Wish You a Merry Christmas\"?",
+      "a": "Figgy pudding",
       "choices": [
-        "A whinny (neigh)!",
-        "A pair of ice skates",
-        "Eight maids a-milking",
-        "A Nintendo Switch with 1% battery"
+        "Figgy pudding",
+        "Plum cake",
+        "Mince pie",
+        "A duck cake that Bandit accidentally dropped on the floor"
       ]
     },
     {
-      "q": "In \"Up on the Housetop,\" who gets a hammer and lots of tacks?",
+      "q": "In \"Up on the Housetop,\" who receives a hammer and lots of tacks, plus a ball and a whip that cracks?",
       "a": "Little Will",
       "choices": [
         "Little Will",
-        "A poinsettia",
-        "The reindeer paws",
-        "A glowing LEGO brick you accidentally step on"
+        "Little Tim",
+        "Little Nell",
+        "Rodrick Heffley for his band Löded Diper"
       ]
     },
     {
-      "q": "In \"Up on the Housetop,\" what does little Nell ask Santa for?",
-      "a": "A dolly that laughs and cries",
+      "q": "What percussion instrument creates the famous \"clip-clop\" horse-hoof sound in \"Sleigh Ride\"?",
+      "a": "Temple blocks (or woodblocks)",
       "choices": [
-        "A dolly that laughs and cries",
-        "A peppermint stick",
-        "A partridge in a pear tree",
-        "A MrBeast Feastables bar"
+        "Temple blocks (or woodblocks)",
+        "Castanets",
+        "Maracas",
+        "Two Minions clapping coconuts together off-beat"
       ]
     },
     {
-      "q": "In \"Feliz Navidad,\" what two languages are sung in the song?",
-      "a": "Spanish and English",
+      "q": "What does the Spanish holiday song title \"Feliz Navidad\" mean in English?",
+      "a": "Merry Christmas",
       "choices": [
-        "Spanish and English",
-        "A partridge in a pear tree",
-        "Parson Brown",
-        "A MrBeast Feastables bar"
+        "Merry Christmas",
+        "Happy New Year",
+        "Joyful Winter",
+        "Gotta Go Fast to the Chili Dog Stand"
       ]
     },
     {
-      "q": "In \"All I Want for Christmas Is My Two Front Teeth,\" what is the singer missing?",
-      "a": "Their two front teeth",
+      "q": "According to \"Santa Claus Is Comin' to Town,\" how many times is Santa checking his list?",
+      "a": "Twice",
       "choices": [
-        "Their two front teeth",
-        "The reindeer paws",
-        "\"Stop!\"",
-        "A SpongeBob bubble wand"
+        "Twice",
+        "Three times",
+        "Once before takeoff",
+        "Every five minutes because Petey the Cat stole the clipboard"
       ]
     },
     {
-      "q": "In \"I Want a Hippopotamus for Christmas,\" what animal does the singer say is the only thing that will do?",
-      "a": "A hippopotamus",
+      "q": "In \"The Christmas Song\" (\"Chestnuts Roasting on an Open Fire\"), who is \"nipping at your nose\"?",
+      "a": "Jack Frost",
       "choices": [
-        "A hippopotamus",
-        "A snowshoe hare",
-        "A caribou",
-        "Snorlax blocking the chimney"
+        "Jack Frost",
+        "Old Man Winter",
+        "The North Wind",
+        "Olaf trying to figure out what a nose-nip feels like"
       ]
     },
     {
-      "q": "In \"The Chipmunk Song,\" what does Alvin want for Christmas?",
-      "a": "A hula hoop",
+      "q": "According to \"Here Comes Santa Claus,\" what is the name of the street Santa is riding right down?",
+      "a": "Santa Claus Lane",
       "choices": [
-        "A hula hoop",
-        "A pair of mittens",
-        "A pair of ice skates",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "In \"O Christmas Tree,\" what German words are the original title of the song?",
-      "a": "O Tannenbaum",
-      "choices": [
-        "O Tannenbaum",
-        "A string of tinsel",
-        "A poinsettia",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "In \"Deck the Halls,\" what cheerful syllable is repeated over and over?",
-      "a": "\"Fa la la la la, la la la la!\"",
-      "choices": [
-        "\"Fa la la la la, la la la la!\"",
-        "\"Merry Christmas to all!\"",
-        "\"You better not pout, I’m telling you why — Santa Claus is coming to town!\"",
-        "\"Bazinga!\""
-      ]
-    },
-    {
-      "q": "In \"Jingle Bells,\" what do the bells on bobtail make bright?",
-      "a": "Spirits (\"making spirits bright\")!",
-      "choices": [
-        "Spirits (\"making spirits bright\")!",
-        "A manger (no crib for a bed)",
-        "Spiders!",
-        "A Mario Kart Blue Shell"
-      ]
-    },
-    {
-      "q": "In \"Joy to the World,\" what is the very next line after \"Joy to the world\"?",
-      "a": "\"The Lord is come.\"",
-      "choices": [
-        "\"The Lord is come.\"",
-        "Frohe Weihnachten!",
-        "\"Ho, ho, ho!\"",
-        "\"I’m ready! I’m ready!\" (SpongeBob)"
-      ]
-    },
-    {
-      "q": "In \"Away in a Manger,\" what did baby Jesus lay down his sweet head on?",
-      "a": "A manger (no crib for a bed)",
-      "choices": [
-        "A manger (no crib for a bed)",
-        "\"Stop!\"",
-        "Spanish and English",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "In \"We Three Kings,\" what direction is the star leading the kings?",
-      "a": "Westward (\"Westward leading, still proceeding\")",
-      "choices": [
-        "Westward (\"Westward leading, still proceeding\")",
-        "A nutcracker soldier",
-        "A golden ornament",
-        "A Fortnite Battle Bus"
-      ]
-    },
-    {
-      "q": "In \"Hark! The Herald Angels Sing,\" who are the angels singing glory to?",
-      "a": "The newborn King",
-      "choices": [
-        "The newborn King",
-        "A hula hoop",
-        "He sees you when you’re sleeping and knows when you’re awake!",
-        "A lightsaber from Star Wars"
-      ]
-    },
-    {
-      "q": "In \"Run Rudolph Run,\" what musical instrument does the little boy ask Santa for?",
-      "a": "A rock-and-roll electric guitar!",
-      "choices": [
-        "A rock-and-roll electric guitar!",
-        "A nutcracker soldier",
-        "A golden ornament",
-        "A Fortnite Battle Bus"
-      ]
-    },
-    {
-      "q": "In \"Santa Claus Is Coming to Town,\" what does Santa know about you right now?",
-      "a": "He sees you when you’re sleeping and knows when you’re awake!",
-      "choices": [
-        "He sees you when you’re sleeping and knows when you’re awake!",
-        "A poinsettia",
-        "The reindeer paws",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "In \"White Christmas,\" what is the singer dreaming of?",
-      "a": "A white Christmas",
-      "choices": [
-        "A white Christmas",
-        "A dolly that laughs and cries",
-        "Westward (\"Westward leading, still proceeding\")",
-        "A Poké Ball"
-      ]
-    },
-    {
-      "q": "In \"It’s Beginning to Look a Lot Like Christmas,\" what is the prettiest sight to see?",
-      "a": "The holly that will be on your own front door",
-      "choices": [
-        "The holly that will be on your own front door",
-        "A manger (no crib for a bed)",
-        "Spiders!",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "In \"You’re a Mean One, Mr. Grinch,\" what is his brain full of?",
-      "a": "Spiders!",
-      "choices": [
-        "Spiders!",
-        "Two turtle doves",
         "Santa Claus Lane",
-        "A Diamond Pickaxe from Minecraft"
+        "Candy Cane Way",
+        "Mistletoe Avenue",
+        "Bowser's Lava Boulevard without a Fire Flower"
       ]
     },
     {
-      "q": "In \"You’re a Mean One, Mr. Grinch,\" what wouldn’t the singer touch him with?",
-      "a": "A thirty-nine-and-a-half foot pole",
+      "q": "In \"You're a Mean One, Mr. Grinch,\" what part of the Grinch is said to be \"full of unwashed socks\"?",
+      "a": "His heart",
       "choices": [
-        "A thirty-nine-and-a-half foot pole",
-        "A dolly that laughs and cries",
-        "Westward (\"Westward leading, still proceeding\")",
-        "A Poké Ball"
+        "His heart",
+        "His stocking",
+        "His sled bag",
+        "His Minecraft Ender Chest after a three-hour mining trip"
       ]
     },
     {
-      "q": "In \"Must Be Santa,\" what color is Santa’s beard in the song?",
-      "a": "White",
+      "q": "Which pop superstar co-wrote and sang the 1994 holiday hit \"All I Want for Christmas Is You\"?",
+      "a": "Mariah Carey",
       "choices": [
-        "White",
-        "Black",
-        "Gold",
-        "Pikachu Electric Yellow"
+        "Mariah Carey",
+        "Whitney Houston",
+        "Celine Dion",
+        "Squidward Tentacles performing a solo clarinet concert"
       ]
     },
     {
-      "q": "In \"Carol of the Bells,\" what musical instruments are the song named after?",
-      "a": "Bells",
+      "q": "In the carol \"Good King Wenceslas,\" on which holiday feast does the king look out over the deep, crisp snow?",
+      "a": "The Feast of Stephen",
       "choices": [
-        "Bells",
-        "A partridge in a pear tree",
-        "Parson Brown",
-        "A MrBeast Feastables bar"
+        "The Feast of Stephen",
+        "Christmas Eve",
+        "Twelfth Night",
+        "The Grand Opening of Adopt Me Winter Island"
       ]
     },
     {
-      "q": "In \"The Twelve Days of Christmas,\" how many swans are a-swimming?",
-      "a": "Seven swans a-swimming",
+      "q": "If you add up every single gift given across all 12 verses of \"The Twelve Days of Christmas,\" how many total gifts is it?",
+      "a": "364",
       "choices": [
-        "Seven swans a-swimming",
-        "Ten lords a-leaping",
-        "9",
-        "Over 9,000!"
-      ]
-    },
-    {
-      "q": "In \"The Twelve Days of Christmas,\" how many lords are a-leaping?",
-      "a": "Ten lords a-leaping",
-      "choices": [
-        "Ten lords a-leaping",
-        "Twelve drummers drumming",
-        "7",
-        "151 (the original Pokémon count)"
+        "364",
+        "78",
+        "144",
+        "More droids than the entire Rebel Alliance can fit on Yavin 4"
       ]
     }
   ],
   "santa": [
     {
-      "q": "How many reindeer pull Santa’s sleigh when Rudolph leads the way?",
-      "a": "9 reindeer",
+      "q": "Two of Santa's reindeer, Donner and Blitzen, have German names. What do their names mean in English?",
+      "a": "Thunder and Lightning",
       "choices": [
-        "9 reindeer",
-        "25",
-        "4",
-        "151 (the original Pokémon count)"
+        "Thunder and Lightning",
+        "Snow and Ice",
+        "Wind and Frost",
+        "Lasagna and Monday Naps (Garfield's translation)"
       ]
     },
     {
-      "q": "Name two of Santa’s reindeer whose names start with the letter \"D\".",
-      "a": "Dasher, Dancer, or Donner",
+      "q": "What makes real reindeer unique among all other members of the deer family?",
+      "a": "Both males and females grow antlers",
       "choices": [
-        "Dasher, Dancer, or Donner",
-        "Laying a finger aside of his nose and giving a nod!",
-        "H0H 0H0 (\"Ho Ho Ho!\")",
-        "A Squidward clarinet solo"
+        "Both males and females grow antlers",
+        "They shed their hooves every spring",
+        "They hibernate underground all winter",
+        "They secretly take flying lessons from Appa the Sky Bison"
       ]
     },
     {
-      "q": "Which reindeer shares a name with the Roman god of love?",
-      "a": "Cupid",
+      "q": "How did the NORAD Tracks Santa tradition accidentally begin in 1955?",
+      "a": "A newspaper ad misprinted Santa's phone number as a military hotline",
       "choices": [
-        "Cupid",
-        "Ralphie Parker",
-        "Comet",
-        "Garfield complaining about Mondays"
+        "A newspaper ad misprinted Santa's phone number as a military hotline",
+        "A weather satellite spotted an unidentified sleigh over Alaska",
+        "A radio host made up a fake radar broadcast as an April Fools' joke",
+        "Dr. Doofenshmirtz accidentally aimed his Track-Santa-Inator at the North Pole"
       ]
     },
     {
-      "q": "What is Santa’s famous three-word laugh?",
-      "a": "\"Ho, ho, ho!\"",
+      "q": "Canada Post assigns a special, real postal code to letters addressed to Santa Claus. What is it?",
+      "a": "H0H 0H0",
       "choices": [
-        "\"Ho, ho, ho!\"",
-        "\"Merry Christmas to all!\"",
-        "\"Happy Holidays!\"",
-        "\"Gotta go fast!\" (Sonic)"
+        "H0H 0H0",
+        "N0P 0L3",
+        "S4N 7A0",
+        "MY5 73RY (Dipper Pines's secret journal code)"
       ]
     },
     {
-      "q": "What does Santa check twice before Christmas Eve?",
-      "a": "His Naughty and Nice list",
+      "q": "Before Rudolph became a famous song and TV special, why was he originally created in 1939?",
+      "a": "As a free coloring-book story for Montgomery Ward department store",
       "choices": [
-        "His Naughty and Nice list",
-        "A golden ornament",
-        "Kris Kringle",
-        "A Minion’s pair of goggles"
+        "As a free coloring-book story for Montgomery Ward department store",
+        "As a mascot for a New York City Thanksgiving parade float",
+        "As a character in a newspaper comic strip about the North Pole",
+        "As a marketing stunt by Tom Nook to charge extra bells"
       ]
     },
     {
-      "q": "Which reindeer’s name means \"lightning\" in German?",
-      "a": "Blitzen",
-      "choices": [
-        "Blitzen",
-        "Bob Cratchit",
-        "Bernard the Elf",
-        "MrBeast giving away 10,000 sleds"
-      ]
-    },
-    {
-      "q": "What is the name of Santa’s wife?",
-      "a": "Mrs. Claus",
-      "choices": [
-        "Mrs. Claus",
-        "Old Man Marley",
-        "Vixen",
-        "SpongeBob SquarePants"
-      ]
-    },
-    {
-      "q": "How does Santa usually enter a house on Christmas Eve?",
-      "a": "Down the chimney",
-      "choices": [
-        "Down the chimney",
-        "A poinsettia",
-        "A lump of coal",
-        "A Squidward clarinet solo"
-      ]
-    },
-    {
-      "q": "What color is Santa’s belt?",
-      "a": "Black (with a gold buckle)",
-      "choices": [
-        "Black (with a gold buckle)",
-        "Red with white fur trim and a white pom-pom",
-        "Midnight blue",
-        "Fortnite Storm Purple"
-      ]
-    },
-    {
-      "q": "Which reindeer’s name starts with the letter \"V\"?",
-      "a": "Vixen",
-      "choices": [
-        "Vixen",
-        "Jack Frost",
-        "Yukon Cornelius",
-        "Spider-Man swinging down the chimney"
-      ]
-    },
-    {
-      "q": "Which reindeer’s name means \"thunder\" in German?",
-      "a": "Donner",
-      "choices": [
-        "Donner",
-        "Blitzen",
-        "Father Christmas",
-        "Sonic the Hedgehog"
-      ]
-    },
-    {
-      "q": "Which reindeer is named after a streak of light in outer space?",
-      "a": "Comet",
-      "choices": [
-        "Comet",
-        "Sinterklaas",
-        "Kevin McCallister",
-        "A Minecraft Villager saying \"Hrmmm\""
-      ]
-    },
-    {
-      "q": "Which reindeer’s name starts with the letter \"P\"?",
-      "a": "Prancer",
-      "choices": [
-        "Prancer",
-        "Bernard the Elf",
-        "Blitzen",
-        "Darth Vader with a candy-cane lightsaber"
-      ]
-    },
-    {
-      "q": "Which reindeer’s name starts with the letter \"C\" besides Cupid?",
-      "a": "Comet",
-      "choices": [
-        "Comet",
-        "Mrs. Claus",
-        "Both males and females",
-        "Taylor Swift on the Eras Tour"
-      ]
-    },
-    {
-      "q": "How many original reindeer did Santa have before Rudolph was added?",
-      "a": "8 reindeer",
-      "choices": [
-        "8 reindeer",
-        "32",
-        "5",
-        "64 (one full Minecraft stack)"
-      ]
-    },
-    {
-      "q": "Where are Santa’s home and toy workshop located?",
-      "a": "The North Pole",
-      "choices": [
-        "The North Pole",
-        "Australia",
-        "Antarctica",
-        "Shrek’s swamp"
-      ]
-    },
-    {
-      "q": "What does Santa carry all the children’s presents in?",
-      "a": "A big sack (or magic toy bag)",
-      "choices": [
-        "A big sack (or magic toy bag)",
-        "North",
-        "A snow globe",
-        "A Poké Ball"
-      ]
-    },
-    {
-      "q": "What color is the fluffy trim on Santa’s red suit and hat?",
-      "a": "White",
-      "choices": [
-        "White",
-        "Emerald green",
-        "Gold",
-        "Mario Mushroom Red-and-Polka-Dot"
-      ]
-    },
-    {
-      "q": "What do naughty kids supposedly get in their stockings instead of toys?",
-      "a": "A lump of coal",
-      "choices": [
-        "A lump of coal",
-        "Down the chimney",
-        "His bright red nose",
-        "A Minion’s pair of goggles"
-      ]
-    },
-    {
-      "q": "What historic figure is Santa Claus partly inspired by?",
-      "a": "Saint Nicholas",
-      "choices": [
-        "Saint Nicholas",
-        "An evergreen wreath",
-        "A wooden sled",
-        "A Minion’s pair of goggles"
-      ]
-    },
-    {
-      "q": "In the United Kingdom, what name do many children call Santa Claus?",
-      "a": "Father Christmas",
-      "choices": [
-        "Father Christmas",
-        "Mrs. Claus",
-        "Hermey the Elf",
-        "Shrek in a Christmas sweater"
-      ]
-    },
-    {
-      "q": "In France, what is Santa Claus called?",
+      "q": "What is Santa Claus called in France?",
       "a": "Père Noël",
       "choices": [
         "Père Noël",
-        "Dasher, Dancer, or Donner",
-        "St. Nick (Saint Nicholas)",
-        "A Mario Kart Blue Shell"
+        "Monsieur Hiver",
+        "Roi des Neiges",
+        "Monsieur Gru and His Festive Minions"
       ]
     },
     {
-      "q": "What is Santa’s famous nickname that starts with \"St.\"?",
-      "a": "St. Nick (Saint Nicholas)",
+      "q": "How do real Arctic reindeer eyes adapt to the extreme darkness of winter?",
+      "a": "They change color from golden in summer to blue in winter",
       "choices": [
-        "St. Nick (Saint Nicholas)",
-        "Jingle!",
-        "Christmas magic (or magic reindeer dust/food)",
-        "A Mario Kart Blue Shell"
+        "They change color from golden in summer to blue in winter",
+        "They grow a second set of clear eyelids to block snow glare",
+        "They glow bright red at night to help the herd stay together",
+        "They flip down tiny night-vision goggles built by Batman"
       ]
     },
     {
-      "q": "What other famous nickname for Santa sounds like a crispy snack? (Hint: Kris ___)",
-      "a": "Kris Kringle",
+      "q": "In the famous 1823 poem 'A Visit from St. Nicholas,' how many reindeer originally pulled Santa's sleigh?",
+      "a": "Eight",
       "choices": [
-        "Kris Kringle",
-        "His bright red nose",
-        "A flying sleigh",
-        "A Poké Ball"
+        "Eight",
+        "Six",
+        "Nine",
+        "To infinity and beyond, according to Buzz Lightyear"
       ]
     },
     {
-      "q": "What special glowing feature helps Rudolph guide Santa’s sleigh in fog?",
-      "a": "His bright red nose",
+      "q": "Which of Santa's original eight reindeer has a name that is also the English word for a female fox?",
+      "a": "Vixen",
       "choices": [
-        "His bright red nose",
-        "Letters to Santa (wish lists)",
-        "Curled toes (often with little bells!)",
-        "A Spider-Man web shooter"
+        "Vixen",
+        "Prancer",
+        "Dancer",
+        "Scooby-Doo wearing a reindeer antler headband"
       ]
     },
     {
-      "q": "What sound do the bells on Santa’s sleigh make?",
-      "a": "Jingle!",
+      "q": "The historical Saint Nicholas, who inspired the legend of Santa Claus, lived in the 4th century in what modern-day country?",
+      "a": "Turkey",
       "choices": [
-        "Jingle!",
-        "His bright red nose",
-        "A flying sleigh",
-        "A Poké Ball"
+        "Turkey",
+        "Norway",
+        "Germany",
+        "Hyrule, right next door to Link's house"
       ]
     },
     {
-      "q": "What do children mail to the North Pole in December to tell Santa what they want?",
-      "a": "Letters to Santa (wish lists)",
-      "choices": [
-        "Letters to Santa (wish lists)",
-        "A string of tinsel",
-        "A poinsettia",
-        "A Minion’s pair of goggles"
-      ]
-    },
-    {
-      "q": "What type of boots does Santa wear?",
-      "a": "Black boots",
-      "choices": [
-        "Black boots",
-        "A poinsettia",
-        "A lump of coal",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "In \"The Night Before Christmas,\" what does Santa’s belly shake like when he laughs?",
-      "a": "A bowl full of jelly",
-      "choices": [
-        "A bowl full of jelly",
-        "\"Bah! Humbug!\"",
-        "Buon Natale!",
-        "\"I’m ready! I’m ready!\" (SpongeBob)"
-      ]
-    },
-    {
-      "q": "In \"The Night Before Christmas,\" how does Santa go back up the chimney?",
-      "a": "Laying a finger aside of his nose and giving a nod!",
-      "choices": [
-        "Laying a finger aside of his nose and giving a nod!",
-        "Christmas magic (or magic reindeer dust/food)",
-        "A silver sleigh bell",
-        "A Poké Ball"
-      ]
-    },
-    {
-      "q": "What real-life animal is another name for a reindeer in North America?",
+      "q": "In North America, wild reindeer are known by what other name?",
       "a": "Caribou",
       "choices": [
         "Caribou",
-        "A walrus",
-        "A snowshoe hare",
-        "Pikachu"
+        "Elk",
+        "Moose",
+        "Blast-Ended Skrewts, if you ask Hagrid"
       ]
     },
     {
-      "q": "In real life, which reindeer grow antlers?",
-      "a": "Both males and females",
+      "q": "Which Arctic region of Finland is home to Rovaniemi, the official hometown of Santa Claus?",
+      "a": "Lapland",
       "choices": [
-        "Both males and females",
-        "Frosty the Snowman",
-        "Father Christmas",
-        "MrBeast giving away 10,000 sleds"
+        "Lapland",
+        "Greenland",
+        "Svalbard",
+        "Arendelle, right across the fjord from Elsa's ice palace"
       ]
     },
     {
-      "q": "What do real reindeer love to eat in the snowy tundra?",
-      "a": "Lichen (reindeer moss) and plants",
+      "q": "Real reindeer make a loud clicking sound when they walk in the snow. What causes it?",
+      "a": "Tendons snapping over bones in their feet",
       "choices": [
-        "Lichen (reindeer moss) and plants",
-        "A flying sleigh",
-        "Santa’s Magic Key",
-        "A lightsaber from Star Wars"
+        "Tendons snapping over bones in their feet",
+        "Hollow ice crystals rattling inside their antlers",
+        "Special air sacs popping in their noses",
+        "Tiny ninja flip-flops gifted by Master Wu"
       ]
     },
     {
-      "q": "What organization famously tracks Santa’s sleigh on radar every Christmas Eve?",
-      "a": "NORAD (NORAD Tracks Santa)",
+      "q": "Which of Santa's reindeer shares a name with the Roman god of love?",
+      "a": "Cupid",
       "choices": [
-        "NORAD (NORAD Tracks Santa)",
-        "A red stocking",
-        "A pair of mittens",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "What color is Santa’s hat?",
-      "a": "Red with white fur trim and a white pom-pom",
-      "choices": [
-        "Red with white fur trim and a white pom-pom",
-        "Roses (and his nose like a cherry!)",
-        "Black",
-        "SpongeBob SquarePants Yellow"
-      ]
-    },
-    {
-      "q": "What does Santa ride in to travel around the world?",
-      "a": "A flying sleigh",
-      "choices": [
-        "A flying sleigh",
-        "Saint Nicholas",
-        "Black boots",
-        "A Poké Ball"
-      ]
-    },
-    {
-      "q": "Which reindeer’s name sounds like someone who loves to dance?",
-      "a": "Dancer",
-      "choices": [
-        "Dancer",
-        "Jacob Marley",
-        "Jack Skellington",
-        "Patrick Star"
-      ]
-    },
-    {
-      "q": "Which reindeer’s name means to run very fast?",
-      "a": "Dasher",
-      "choices": [
-        "Dasher",
+        "Cupid",
         "Comet",
-        "Jack Frost",
-        "Kirby inhaling all the presents"
+        "Dasher",
+        "Grover Underwood, protector of the wild and tin cans"
       ]
     },
     {
-      "q": "What night of the year does Santa deliver presents?",
-      "a": "Christmas Eve (December 24th)",
+      "q": "The American name 'Santa Claus' evolved from 'Sinterklaas,' a holiday figure from which country?",
+      "a": "The Netherlands",
       "choices": [
-        "Christmas Eve (December 24th)",
-        "November",
-        "February",
-        "Whenever Taylor Swift drops a surprise album"
+        "The Netherlands",
+        "Switzerland",
+        "Denmark",
+        "The Mystery Shack, trademarked by Grunkle Stan"
       ]
     },
     {
-      "q": "What kind of magic helps Santa’s reindeer fly?",
-      "a": "Christmas magic (or magic reindeer dust/food)",
+      "q": "Why do real reindeer have densely packed blood vessels in their noses, sometimes making them look pinkish-red?",
+      "a": "To warm up freezing Arctic air before it reaches their lungs",
       "choices": [
-        "Christmas magic (or magic reindeer dust/food)",
-        "A nutcracker soldier",
-        "A golden ornament",
-        "A Nintendo Switch with 1% battery"
+        "To warm up freezing Arctic air before it reaches their lungs",
+        "To help them smell buried berries through six feet of ice",
+        "To signal the leader of the herd during blizzards",
+        "To let Anger from Inside Out steam up their noses"
       ]
     },
     {
-      "q": "In the Netherlands, what is the name of the traditional gift-bringer who inspired Santa Claus?",
-      "a": "Sinterklaas",
+      "q": "Instead of milk and cookies, what traditional baked treat do many children in the United Kingdom leave out for Father Christmas?",
+      "a": "Mince pies",
       "choices": [
-        "Sinterklaas",
-        "La Befana",
-        "Prancer",
-        "Squidward Tentacles"
+        "Mince pies",
+        "Scones with clotted cream",
+        "Gingerbread muffins",
+        "A triple-decker Scooby Snack sandwich made by Shaggy"
       ]
     },
     {
-      "q": "What color are Santa’s rosy cheeks often compared to in poems?",
-      "a": "Roses (and his nose like a cherry!)",
+      "q": "What is Santa Claus called in Italy?",
+      "a": "Babbo Natale",
       "choices": [
-        "Roses (and his nose like a cherry!)",
-        "Midnight blue",
-        "Crimson red",
-        "SpongeBob SquarePants Yellow"
+        "Babbo Natale",
+        "Signor Neve",
+        "Papa Festa",
+        "Bowser in a red velvet racing suit"
       ]
     },
     {
-      "q": "What do Santa’s elves wear on the tips of their shoes in classic cartoons?",
-      "a": "Curled toes (often with little bells!)",
-      "choices": [
-        "Curled toes (often with little bells!)",
-        "Montgomery Ward",
-        "A candy cane",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "Who usually bakes cookies and helps keep the North Pole running smoothly alongside Santa?",
-      "a": "Mrs. Claus",
-      "choices": [
-        "Mrs. Claus",
-        "Tiny Tim",
-        "Linus Van Pelt",
-        "MrBeast giving away 10,000 sleds"
-      ]
-    },
-    {
-      "q": "What company’s 1930s advertisements helped make Santa’s red-and-white look super famous?",
+      "q": "Which company's 1930s magazine ads by artist Haddon Sundblom helped cement the modern image of a rosy-cheeked Santa in a red suit?",
       "a": "Coca-Cola",
       "choices": [
         "Coca-Cola",
-        "Santa’s Magic Key",
-        "A string of tinsel",
-        "A Fortnite Battle Bus"
+        "Hershey's",
+        "Campbell's Soup",
+        "Dude Perfect's North Pole Trick Shot Studios"
       ]
     },
     {
-      "q": "In Canada, what special postal code can kids use to send mail to Santa?",
-      "a": "H0H 0H0 (\"Ho Ho Ho!\")",
+      "q": "Which American professor is most famously credited with writing the 1823 poem ''Twas the Night Before Christmas'?",
+      "a": "Clement Clarke Moore",
       "choices": [
-        "H0H 0H0 (\"Ho Ho Ho!\")",
-        "Lichen (reindeer moss) and plants",
-        "North",
-        "A MrBeast Feastables bar"
+        "Clement Clarke Moore",
+        "Washington Irving",
+        "Charles Dickens",
+        "Snoopy typing furiously on top of his doghouse"
       ]
     },
     {
-      "q": "What direction would you travel from the United States to reach the North Pole?",
-      "a": "North",
+      "q": "Santa's nickname 'Kris Kringle' comes from the German word 'Christkindl.' What does 'Christkindl' mean?",
+      "a": "Christ Child",
       "choices": [
-        "North",
-        "Père Noël",
-        "Laying a finger aside of his nose and giving a nod!",
-        "A MrBeast Feastables bar"
+        "Christ Child",
+        "Christmas Bell",
+        "Winter King",
+        "What's Up, Doc, according to Bugs Bunny"
       ]
     },
     {
-      "q": "What department store created the story of Rudolph the Red-Nosed Reindeer in 1939?",
-      "a": "Montgomery Ward",
+      "q": "Which of Santa's reindeer shares a name with a ball of ice and dust that orbits the Sun?",
+      "a": "Comet",
       "choices": [
-        "Montgomery Ward",
-        "North",
-        "A snow globe",
-        "A Poké Ball"
+        "Comet",
+        "Blitzen",
+        "Dasher",
+        "Yahaha, the hidden Korok under a rock"
       ]
     },
     {
-      "q": "How many total legs do Santa’s 9 reindeer have combined?",
-      "a": "36 legs (9 × 4 = 36)",
+      "q": "Real reindeer are surprisingly speedy! About how fast can an adult reindeer sprint when escaping predators?",
+      "a": "Up to 50 miles per hour",
       "choices": [
-        "36 legs (9 × 4 = 36)",
-        "24",
-        "3",
-        "Zero — the Grinch ate the numbers"
+        "Up to 50 miles per hour",
+        "Up to 15 miles per hour",
+        "Up to 95 miles per hour",
+        "Up to the speed of a Mario Kart Blue Shell on lap three"
       ]
     },
     {
-      "q": "If Santa visits a house with no chimney, what magical item do some families hang on the doorknob for him?",
-      "a": "Santa’s Magic Key",
+      "q": "Because male reindeer shed their antlers in late autumn while females keep theirs through winter, what do scientists joke about Santa's antlered sleigh team?",
+      "a": "All of Santa's reindeer are probably female",
       "choices": [
-        "Santa’s Magic Key",
-        "A snow globe",
-        "An Advent calendar",
-        "A glowing LEGO brick you accidentally step on"
+        "All of Santa's reindeer are probably female",
+        "Santa glues wooden antlers onto his reindeer in December",
+        "Santa only recruits baby reindeer under one year old",
+        "Dumbledore uses a Transfiguration spell to keep their antlers on"
+      ]
+    },
+    {
+      "q": "According to the classic legend of Saint Nicholas, what did he toss down a poor family's chimney that landed inside drying stockings?",
+      "a": "Bags of gold coins",
+      "choices": [
+        "Bags of gold coins",
+        "Sweet oranges and walnuts",
+        "Silver bells and wool mittens",
+        "Tiny fedoras left behind by Perry the Platypus"
       ]
     }
   ],
   "traditions": [
     {
-      "q": "Which country started the tradition of putting up and decorating a Christmas tree?",
+      "q": "Thanks to a famous 1974 marketing campaign, millions of families in Japan order what fast-food meal for Christmas dinner?",
+      "a": "KFC fried chicken",
+      "choices": [
+        "KFC fried chicken",
+        "McDonald's cheeseburgers",
+        "Domino's pepperoni pizza",
+        "A giant bucket of Mr. Ping's secret-ingredient noodle soup"
+      ]
+    },
+    {
+      "q": "Which European country is widely credited with starting the modern tradition of bringing an evergreen Christmas tree indoors in the 1500s?",
       "a": "Germany",
       "choices": [
         "Germany",
-        "Mexico",
-        "Greece",
-        "The Nether in Minecraft"
+        "Scotland",
+        "Ireland",
+        "The Fire Nation, right after Uncle Iroh finishes his jasmine tea"
       ]
     },
     {
-      "q": "What plant do people traditionally hang in doorways during Christmas?",
-      "a": "Mistletoe",
-      "choices": [
-        "Mistletoe",
-        "Christmas markets (Christkindlmarkt)",
-        "The King (or Queen) of the United Kingdom",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "In Mexico, what is the popular star-shaped party object filled with candy at Christmas?",
-      "a": "A piñata",
-      "choices": [
-        "A piñata",
-        "The King (or Queen) of the United Kingdom",
-        "On roller skates!",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "What is the day after Christmas (December 26) called in the UK and Canada?",
-      "a": "Boxing Day",
-      "choices": [
-        "Boxing Day",
-        "December 26th",
-        "March",
-        "The 32nd of Nevuary"
-      ]
-    },
-    {
-      "q": "In Spain and Latin America, how do you say \"Merry Christmas\"?",
-      "a": "¡Feliz Navidad!",
-      "choices": [
-        "¡Feliz Navidad!",
-        "Frohe Weihnachten!",
-        "\"Ho, ho, ho!\"",
-        "\"I’m ready! I’m ready!\" (SpongeBob)"
-      ]
-    },
-    {
-      "q": "What do children in the Netherlands leave by the fireplace instead of stockings?",
-      "a": "Their shoes (or wooden clogs)",
-      "choices": [
-        "Their shoes (or wooden clogs)",
-        "A string of tinsel",
-        "A poinsettia",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "What season is it during Christmas in Australia?",
-      "a": "Summer!",
-      "choices": [
-        "Summer!",
-        "On roller skates!",
-        "A string of tinsel",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "What calendar has 24 little doors to count down the days to Christmas?",
-      "a": "An Advent calendar",
-      "choices": [
-        "An Advent calendar",
-        "A Nutcracker",
-        "A golden ornament",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "What red-and-green flower is most closely associated with Christmas?",
-      "a": "The poinsettia",
-      "choices": [
-        "The poinsettia",
-        "A star tree topper",
-        "A peppermint stick",
-        "A Squidward clarinet solo"
-      ]
-    },
-    {
-      "q": "Where do people traditionally hang stockings on Christmas Eve?",
-      "a": "By the fireplace (or chimney)",
-      "choices": [
-        "By the fireplace (or chimney)",
-        "Paris, France",
-        "Iceland",
-        "Tilted Towers in Fortnite"
-      ]
-    },
-    {
-      "q": "In Japan, what surprising fast-food restaurant is a super popular Christmas dinner tradition?",
-      "a": "KFC (Kentucky Fried Chicken)!",
-      "choices": [
-        "KFC (Kentucky Fried Chicken)!",
-        "The National Christmas Tree (at the White House)",
-        "An extra empty seat (place setting) at the dinner table",
-        "A Mario Kart Blue Shell"
-      ]
-    },
-    {
-      "q": "In the United Kingdom, what colorful paper tubes do people pull open at Christmas dinner for a pop, paper crown, and joke?",
-      "a": "Christmas crackers",
-      "choices": [
-        "Christmas crackers",
-        "Snow white",
-        "Parols",
-        "Minecraft Creeper Green"
-      ]
-    },
-    {
-      "q": "In Italy, who is the friendly old woman who delivers candy and gifts to children on January 5th?",
-      "a": "La Befana",
-      "choices": [
-        "La Befana",
-        "KFC (Kentucky Fried Chicken)!",
-        "Christmas markets (Christkindlmarkt)",
-        "A Mario Kart Blue Shell"
-      ]
-    },
-    {
-      "q": "In France, how do you say \"Merry Christmas\"?",
-      "a": "Joyeux Noël!",
-      "choices": [
-        "Joyeux Noël!",
-        "\"God bless us, every one!\"",
-        "\"Jingle all the way!\"",
-        "\"Bazinga!\""
-      ]
-    },
-    {
-      "q": "In Germany, what fun ornament is sometimes hidden on the Christmas tree for the first kid who spots it to win a prize?",
-      "a": "A Christmas pickle ornament!",
-      "choices": [
-        "A Christmas pickle ornament!",
-        "An extra empty seat (place setting) at the dinner table",
-        "A silver sleigh bell",
-        "A Fortnite Battle Bus"
-      ]
-    },
-    {
-      "q": "In Hawaii, how do you say \"Merry Christmas\"?",
-      "a": "Mele Kalikimaka!",
-      "choices": [
-        "Mele Kalikimaka!",
-        "\"Merry Christmas to all!\"",
-        "¡Feliz Navidad!",
-        "\"Let’s-a go!\" (Super Mario)"
-      ]
-    },
-    {
-      "q": "In Mexico, what nine-night celebration with processions and songs leads up to Christmas Eve?",
+      "q": "In Mexico, what is the nine-night December celebration that re-enacts Mary and Joseph's search for shelter and ends with breaking a star-shaped piñata?",
       "a": "Las Posadas",
       "choices": [
         "Las Posadas",
-        "An extra empty seat (place setting) at the dinner table",
-        "A silver sleigh bell",
-        "A Spider-Man web shooter"
+        "Cinco de Mayo",
+        "Día de los Muertos",
+        "The Tournament of Elements hosted by Kai the Red Ninja"
       ]
     },
     {
-      "q": "In Sweden, what day on December 13th honors a saint with girls wearing glowing candle crowns?",
-      "a": "Saint Lucia Day",
+      "q": "In Iceland, 'Jólabókaflóð' translates to 'Christmas Book Flood.' What do people traditionally do on Christmas Eve during this cozy custom?",
+      "a": "Exchange books and spend the night reading with hot chocolate",
       "choices": [
-        "Saint Lucia Day",
-        "Las Posadas",
-        "The Yule Log",
-        "A Squidward clarinet solo"
+        "Exchange books and spend the night reading with hot chocolate",
+        "Donate old encyclopedias to build a giant library tree",
+        "Write holiday stories and float them down icy rivers",
+        "Give Dobby a single mismatched sock and watch him celebrate"
       ]
     },
     {
-      "q": "In Iceland, how many mischievous \"Yule Lads\" visit children in the 13 days before Christmas?",
-      "a": "13 Yule Lads",
+      "q": "According to an old Norwegian folklore tradition, what household item do people hide on Christmas Eve so mischievous spirits and witches can't steal it?",
+      "a": "Brooms",
       "choices": [
-        "13 Yule Lads",
-        "24",
-        "4",
-        "1,000,000 (if MrBeast is counting)"
+        "Brooms",
+        "Silver spoons",
+        "Teapots",
+        "Mabel Pines's grappling hook and glitter cannon"
       ]
     },
     {
-      "q": "In Australia, where do many families go to celebrate Christmas Day because it’s warm?",
-      "a": "The beach (for a Christmas barbecue!)",
+      "q": "In Italy, children wait for gifts on January 6 (Epiphany) from La Befana. Who is La Befana?",
+      "a": "A kind old witch who flies on a broomstick",
       "choices": [
-        "The beach (for a Christmas barbecue!)",
-        "Secret Santa",
-        "New York City",
-        "Pallet Town from Pokémon"
+        "A kind old witch who flies on a broomstick",
+        "A cheerful baker who rides a white donkey",
+        "A snow queen who sails a glass gondola",
+        "Kevin the Minion wearing a fake white beard and shouting \"Banana\""
       ]
     },
     {
-      "q": "In Norway, what household cleaning tool do some people playfully hide on Christmas Eve based on old folklore?",
-      "a": "Brooms!",
+      "q": "On December 13 in Sweden, children celebrate St. Lucia Day by wearing white robes and what iconic headpiece?",
+      "a": "A crown of candles",
       "choices": [
-        "Brooms!",
-        "The Pōhutukawa tree",
-        "A red stocking",
-        "A Mario Kart Blue Shell"
+        "A crown of candles",
+        "A wreath of holly berries",
+        "A tall red wool cone hat",
+        "Sheriff Woody's cowboy hat with a snake in the boot"
       ]
     },
     {
-      "q": "In Spain, what lucky fruit do people eat 12 of at midnight on New Year’s Eve?",
-      "a": "12 grapes",
+      "q": "At British Christmas dinners, guests pull apart cardboard tubes called Christmas crackers that pop open to reveal a joke, a tiny toy, and what wearable item?",
+      "a": "A colorful paper crown",
       "choices": [
-        "12 grapes",
-        "9",
-        "36",
-        "Over 9,000!"
+        "A colorful paper crown",
+        "A clip-on bow tie",
+        "A felt elf hat",
+        "Percy Jackson's bronze sword disguised as a ballpoint pen"
       ]
     },
     {
-      "q": "In Ukraine, what sparkling, unexpected decoration is sometimes placed on Christmas trees for good luck?",
-      "a": "A spider web ornament",
+      "q": "In Caracas, Venezuela, streets are closed to cars on Christmas mornings so families can travel to church in what unusual way?",
+      "a": "On roller skates",
       "choices": [
-        "A spider web ornament",
-        "A piñata",
-        "A Christmas pickle ornament!",
-        "A Poké Ball"
+        "On roller skates",
+        "On pogo sticks",
+        "In horse-drawn canoes",
+        "On Yoshi's back while dodging red shells"
       ]
     },
     {
-      "q": "In the Philippines, what colorful star-shaped lanterns are hung in windows at Christmas?",
+      "q": "Because Australia is in the Southern Hemisphere, what season is it there on December 25?",
+      "a": "Summer",
+      "choices": [
+        "Summer",
+        "Spring",
+        "Autumn",
+        "Olaf's favorite season, \"Puddle Time\""
+      ]
+    },
+    {
+      "q": "The city of San Fernando in the Philippines is famous for its dazzling December festival celebrating massive, colorful star-shaped lanterns called what?",
       "a": "Parols",
       "choices": [
         "Parols",
-        "Midnight blue",
-        "Snow white",
-        "SpongeBob SquarePants Yellow"
+        "Origami stars",
+        "Pinwheels",
+        "Core Memory Orbs straight from Joy's headquarters"
       ]
     },
     {
-      "q": "In Germany, what outdoor holiday street markets sell ornaments, crafts, and warm treats?",
-      "a": "Christmas markets (Christkindlmarkt)",
+      "q": "Based on a folktale about a poor family whose tree was magically turned to silver and gold, what surprising ornament is considered good luck on Ukrainian Christmas trees?",
+      "a": "A spider web",
       "choices": [
-        "Christmas markets (Christkindlmarkt)",
-        "A golden ornament",
-        "A piñata",
-        "A lightsaber from Star Wars"
+        "A spider web",
+        "A tiny wooden shoe",
+        "A glass pickle",
+        "An ACME giant magnet ordered by Wile E. Coyote"
       ]
     },
     {
-      "q": "Which country sends a giant Christmas tree to London’s Trafalgar Square every year as a thank-you gift?",
-      "a": "Norway",
+      "q": "In New Zealand, the coastal Pōhutukawa tree is known as the 'New Zealand Christmas tree' because of what feature it shows every December?",
+      "a": "Bright crimson-red blossoms",
       "choices": [
-        "Norway",
-        "Alaska",
-        "Rockefeller Center",
-        "Bowser’s Castle"
+        "Bright crimson-red blossoms",
+        "Snow-white pinecones",
+        "Peppermint-scented bark",
+        "Five-star island ratings personally stamped by Isabelle"
       ]
     },
     {
-      "q": "In the United States, what famous plaza in New York City hosts a gigantic Christmas tree lighting every year?",
-      "a": "Rockefeller Center",
+      "q": "Reflecting its long seafaring history, Greece has a traditional Christmas custom of decorating model wooden what with lights?",
+      "a": "Boats",
       "choices": [
-        "Rockefeller Center",
-        "White Elephant (or Yankee Swap)",
-        "Chicago, Illinois",
-        "Tatooine in Star Wars"
+        "Boats",
+        "Windmills",
+        "Chariots",
+        "Mystery Machines parked right next to the fireplace"
       ]
     },
     {
-      "q": "What famous U.S. Christmas tree stands outside the President’s home in Washington, D.C.?",
-      "a": "The National Christmas Tree (at the White House)",
+      "q": "During Poland's Wigilia (Christmas Eve) dinner, why do families traditionally set one extra empty place at the table?",
+      "a": "To welcome an unexpected guest or remember loved ones",
       "choices": [
-        "The National Christmas Tree (at the White House)",
-        "Papai Noel",
-        "Hogmanay",
-        "A Fortnite Battle Bus"
+        "To welcome an unexpected guest or remember loved ones",
+        "To leave room for the family cat to eat fish",
+        "To hold a bowl of melting snow for good weather",
+        "To give Odie a spot after he knocks over the gravy boat"
       ]
     },
     {
-      "q": "What is the traditional gift-exchange game where everyone draws a name and keeps it a secret?",
-      "a": "Secret Santa",
+      "q": "In the Netherlands, how does Sinterklaas traditionally arrive in mid-November to kick off the holiday season?",
+      "a": "By steamboat from Spain",
       "choices": [
-        "Secret Santa",
-        "Paris, France",
-        "Iceland",
-        "Bowser’s Castle"
+        "By steamboat from Spain",
+        "By hot-air balloon from Belgium",
+        "By express train from Switzerland",
+        "By backyard roller coaster built by Phineas and Ferb"
       ]
     },
     {
-      "q": "What is the silly gift-exchange game where players can steal unwrapped presents from each other?",
-      "a": "White Elephant (or Yankee Swap)",
+      "q": "In France, families traditionally finish their Christmas Eve feast with a 'Bûche de Noël.' What is this famous dessert shaped to look like?",
+      "a": "A wooden Yule log",
       "choices": [
-        "White Elephant (or Yankee Swap)",
-        "Finland",
-        "The Arctic Circle",
-        "A Roblox Adopt Me server"
+        "A wooden Yule log",
+        "The Eiffel Tower",
+        "A giant snow globe",
+        "Rex the Dinosaur trying not to knock over the Christmas tree"
       ]
     },
     {
-      "q": "In Germany, how do you say \"Merry Christmas\"?",
-      "a": "Frohe Weihnachten!",
+      "q": "In the United Kingdom, Canada, and Australia, what is December 26 traditionally called?",
+      "a": "Boxing Day",
       "choices": [
-        "Frohe Weihnachten!",
-        "Joyeux Noël!",
-        "Buon Natale!",
-        "\"Hrmmm!\" (Minecraft Villager)"
+        "Boxing Day",
+        "Wrapping Day",
+        "Leftovers Day",
+        "Rabbit Season, according to Daffy Duck"
       ]
     },
     {
-      "q": "In Italy, how do you say \"Merry Christmas\"?",
-      "a": "Buon Natale!",
+      "q": "In Spain, while some gifts are opened on Christmas, which January 6 holiday is traditionally the biggest day for children to receive presents?",
+      "a": "Three Kings Day",
       "choices": [
-        "Buon Natale!",
-        "\"Ho, ho, ho!\"",
-        "\"Happy Holidays!\"",
-        "\"It’s-a me, Santa!\" (Mario)"
+        "Three Kings Day",
+        "Twelfth Night Eve",
+        "Winter Solstice Day",
+        "Hyrule Castle Day, declared by Princess Zelda"
       ]
     },
     {
-      "q": "Which country did the poinsettia plant originally come from?",
-      "a": "Mexico",
+      "q": "Instead of just one Santa Claus, Icelandic folklore features 13 mischievous holiday pranksters who visit children one by one before Christmas. What are they called?",
+      "a": "The Yule Lads",
       "choices": [
-        "Mexico",
-        "Rockefeller Center",
-        "Paris, France",
-        "The Krusty Krab"
+        "The Yule Lads",
+        "The Frost Trolls",
+        "The Snow Sprites",
+        "Vector and twelve clones committing crimes with direction and magnitude"
       ]
     },
     {
-      "q": "What holiday tradition involves driving around neighborhoods at night to look at decorated houses?",
-      "a": "Looking at Christmas lights!",
+      "q": "The bright red holiday plant known in English as the poinsettia is native to Mexico, where it is called 'Flor de Nochebuena.' What does that name mean?",
+      "a": "Christmas Eve Flower",
       "choices": [
-        "Looking at Christmas lights!",
-        "A Christmas pickle ornament!",
-        "The Pōhutukawa tree",
-        "A lightsaber from Star Wars"
+        "Christmas Eve Flower",
+        "Star of the Desert",
+        "Winter Flame Leaf",
+        "Sokka's Boomerang Blossom, because it always comes back"
       ]
     },
     {
-      "q": "What is the tradition of burning a special decorated log in the fireplace at Christmas called?",
-      "a": "The Yule Log",
+      "q": "Which country invented the printed Advent calendar with little numbered doors to count down the days until Christmas?",
+      "a": "Germany",
       "choices": [
-        "The Yule Log",
-        "The poinsettia",
-        "A spider web ornament",
-        "A Squidward clarinet solo"
+        "Germany",
+        "France",
+        "Austria",
+        "The Nightmare Realm, designed by Bill Cipher"
       ]
     },
     {
-      "q": "In Finland, what snowy northern region is famous for being \"Santa Claus Village\"?",
-      "a": "Lapland (Rovaniemi)",
+      "q": "In the famous Australian Christmas song 'Six White Boomers,' what native Australian animals pull Santa's sleigh in the summer heat?",
+      "a": "Kangaroos",
       "choices": [
-        "Lapland (Rovaniemi)",
-        "Iceland",
-        "Spain",
-        "Shrek’s swamp"
+        "Kangaroos",
+        "Koalas",
+        "Emus",
+        "Charlie Brown's beagle squad in tiny sunglasses"
       ]
     },
     {
-      "q": "In Canada and the U.S., what tiny toy scout sits on shelves in December to \"report\" back to Santa?",
-      "a": "Elf on the Shelf",
+      "q": "Every December since 1966, the Swedish town of Gävle builds a giant 42-foot-tall holiday statue made of straw. What animal is it?",
+      "a": "A goat",
       "choices": [
-        "Elf on the Shelf",
-        "Christmas markets (Christkindlmarkt)",
-        "The King (or Queen) of the United Kingdom",
-        "A Nintendo Switch with 1% battery"
+        "A goat",
+        "A reindeer",
+        "A polar bear",
+        "A giant Bat-Signal polished daily by Alfred Pennyworth"
       ]
     },
     {
-      "q": "In Greece, what decorated object was traditionally lit up at Christmas before Christmas trees became popular?",
-      "a": "Wooden boats (karavaki)",
+      "q": "In a quirky holiday game popular in the American Midwest, what green ornament is hidden in the Christmas tree for the first finder to win a prize?",
+      "a": "A pickle",
       "choices": [
-        "Wooden boats (karavaki)",
-        "A star tree topper",
-        "A peppermint stick",
-        "A Roblox gift card with 0 Robux"
-      ]
-    },
-    {
-      "q": "In Brazil, what is Santa Claus called? (Hint: Father Christmas in Portuguese)",
-      "a": "Papai Noel",
-      "choices": [
-        "Papai Noel",
-        "Summer!",
-        "Saint Lucia Day",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "In England, who gives a traditional Christmas Day speech on TV every year?",
-      "a": "The King (or Queen) of the United Kingdom",
-      "choices": [
-        "The King (or Queen) of the United Kingdom",
-        "A peppermint stick",
-        "The poinsettia",
-        "A Diamond Pickaxe from Minecraft"
-      ]
-    },
-    {
-      "q": "What day of the year is known as \"Three Kings’ Day\" (Epiphany) in many countries?",
-      "a": "January 6th",
-      "choices": [
-        "January 6th",
-        "March",
-        "December 25th",
-        "The 32nd of Nevuary"
-      ]
-    },
-    {
-      "q": "In Poland, what is traditionally left empty at the Christmas Eve dinner table for an unexpected guest?",
-      "a": "An extra empty seat (place setting) at the dinner table",
-      "choices": [
-        "An extra empty seat (place setting) at the dinner table",
-        "A holly branch",
-        "Summer!",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "In New Zealand, what bright red-blooming coastal tree is known as the \"New Zealand Christmas Tree\"?",
-      "a": "The Pōhutukawa tree",
-      "choices": [
-        "The Pōhutukawa tree",
-        "A red stocking",
-        "A pair of mittens",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "What green plant with spiky leaves and bright red berries is used to decorate halls at Christmas?",
-      "a": "Holly",
-      "choices": [
-        "Holly",
-        "A snow globe",
-        "An Advent calendar",
-        "A Diamond Pickaxe from Minecraft"
-      ]
-    },
-    {
-      "q": "What traditional wooden German soldier figurine is displayed at Christmas?",
-      "a": "A Nutcracker",
-      "choices": [
-        "A Nutcracker",
-        "A piñata",
-        "A Christmas pickle ornament!",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "What is a small scene showing baby Jesus in a stable with Mary, Joseph, and animals called?",
-      "a": "A Nativity scene (or crèche)",
-      "choices": [
-        "A Nativity scene (or crèche)",
-        "La Befana",
-        "The National Christmas Tree (at the White House)",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "What country is famous for \"Christmas Eve Book Flood\" (Jólabókaflóð), where people give books and read while drinking hot chocolate?",
-      "a": "Iceland!",
-      "choices": [
-        "Iceland!",
-        "Norway",
-        "London, England",
-        "Bowser’s Castle"
-      ]
-    },
-    {
-      "q": "In Scotland, what is New Year’s Eve called?",
-      "a": "Hogmanay",
-      "choices": [
-        "Hogmanay",
-        "Las Posadas",
-        "The Yule Log",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "In Venezuela’s capital Caracas, how do some people famously travel to morning Christmas church services?",
-      "a": "On roller skates!",
-      "choices": [
-        "On roller skates!",
-        "A Nativity scene (or crèche)",
-        "A snow globe",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "What traditional holiday song is sung at midnight on New Year’s Eve around the world?",
-      "a": "\"Auld Lang Syne.\"",
-      "choices": [
-        "\"Auld Lang Syne.\"",
-        "\"The Little Drummer Boy\"",
-        "\"Jingle Bells\"",
-        "\"Peaches\" sung by Bowser"
+        "A pickle",
+        "A frog",
+        "A pear",
+        "Lloyd Garmadon, the Green Ninja, hiding in plain sight"
       ]
     }
   ],
   "treats": [
     {
-      "q": "What two snacks are most commonly left out for Santa on Christmas Eve?",
-      "a": "Milk and cookies",
+      "q": "In France, the traditional Christmas cake called Bûche de Noël is shaped and decorated to look like what?",
+      "a": "A frosted Yule log",
       "choices": [
-        "Milk and cookies",
-        "Pumpkin pie",
-        "Hot apple cider",
-        "Bluey’s Pavlova"
+        "A frosted Yule log",
+        "A snowy mountain chalet",
+        "A golden holiday sleigh",
+        "A giant slice of Remy’s ratatouille"
       ]
     },
     {
-      "q": "What flavor is a classic red-and-white striped candy cane?",
-      "a": "Peppermint",
+      "q": "Panettone, a tall, dome-shaped Christmas sweet bread studded with raisins and candied citrus peel, comes from which country?",
+      "a": "Italy",
       "choices": [
-        "Peppermint",
-        "Roasted chestnuts",
-        "Yule log cake",
-        "Garfield’s triple-cheese lasagna"
+        "Italy",
+        "Spain",
+        "Austria",
+        "The Candy Kingdom from Adventure Time"
       ]
     },
     {
-      "q": "What kind of spiced cookie is used to build edible Christmas houses?",
-      "a": "Gingerbread",
-      "choices": [
-        "Gingerbread",
-        "Sugarplums",
-        "Hot apple cider",
-        "Shrek’s swamp onion soup"
-      ]
-    },
-    {
-      "q": "What sweet, creamy holiday drink is often sprinkled with nutmeg?",
-      "a": "Eggnog",
-      "choices": [
-        "Eggnog",
-        "Fruitcake",
-        "Snowball cookies",
-        "Minecraft Golden Apples and Suspicious Stew"
-      ]
-    },
-    {
-      "q": "What snack is often left out for Santa’s reindeer?",
-      "a": "Carrots",
-      "choices": [
-        "Carrots",
-        "Sugar cookies",
-        "Cinnamon (or ginger/nutmeg/cloves)",
-        "Pikachu’s favorite ketchup bottle"
-      ]
-    },
-    {
-      "q": "What warm chocolate drink is often topped with mini marshmallows in winter?",
-      "a": "Hot cocoa (hot chocolate)",
-      "choices": [
-        "Hot cocoa (hot chocolate)",
-        "Chocolate-covered pretzels",
-        "Chocolate turtles",
-        "Shrek’s swamp onion soup"
-      ]
-    },
-    {
-      "q": "In \"The Night Before Christmas,\" what sweet treat danced in the children’s heads?",
-      "a": "Sugarplums",
-      "choices": [
-        "Sugarplums",
-        "Peppermint bark",
-        "Latkes",
-        "Garfield’s triple-cheese lasagna"
-      ]
-    },
-    {
-      "q": "What dense holiday cake is famous for being packed with candied fruit and nuts?",
-      "a": "Fruitcake",
-      "choices": [
-        "Fruitcake",
-        "Eggnog",
-        "Royal icing (frosting)",
-        "A Roblox Bloxy Cola"
-      ]
-    },
-    {
-      "q": "What nut is famously \"roasting on an open fire\" during Christmas?",
-      "a": "Chestnuts",
-      "choices": [
-        "Chestnuts",
-        "Hot chocolate",
-        "Pumpkin pie",
-        "Shrek’s swamp onion soup"
-      ]
-    },
-    {
-      "q": "What letter does a candy cane look like when you turn it upside down?",
-      "a": "The letter \"J\"",
-      "choices": [
-        "The letter \"J\"",
-        "Mince pies",
-        "Carrots",
-        "Bluey’s Pavlova"
-      ]
-    },
-    {
-      "q": "What sticky, sweet frosting is used like glue to hold a gingerbread house together?",
-      "a": "Royal icing (frosting)",
-      "choices": [
-        "Royal icing (frosting)",
-        "Hot cocoa (hot chocolate)",
-        "Panettone",
-        "Ninja Turtles’ anchovy-and-marshmallow pizza"
-      ]
-    },
-    {
-      "q": "What French Christmas cake is rolled up and frosted to look like a real wooden log?",
-      "a": "A Yule Log cake (Bûche de Noël)",
-      "choices": [
-        "A Yule Log cake (Bûche de Noël)",
-        "Snowball cookies",
-        "Sugarplums",
-        "Pikachu’s favorite ketchup bottle"
-      ]
-    },
-    {
-      "q": "What tall, sweet Italian holiday bread is studded with raisins and candied orange peel?",
-      "a": "Panettone",
-      "choices": [
-        "Panettone",
-        "Cinnamon rolls",
-        "Peppermint bark",
-        "Pikachu’s favorite ketchup bottle"
-      ]
-    },
-    {
-      "q": "What warm spiced apple drink is popular at Christmas markets and winter parties?",
-      "a": "Hot apple cider",
-      "choices": [
-        "Hot apple cider",
-        "Sugarplums",
-        "Sugar cookies",
-        "A Roblox Bloxy Cola"
-      ]
-    },
-    {
-      "q": "What crunchy red-and-white layered chocolate-and-candy treat is popular in December?",
-      "a": "Peppermint bark",
-      "choices": [
-        "Peppermint bark",
-        "Cinnamon rolls",
-        "Latkes",
-        "Super Mario Fire Flowers"
-      ]
-    },
-    {
-      "q": "What chewy, colorful candies are often used as \"roof tiles\" or \"buttons\" on gingerbread men?",
-      "a": "Gumdrops (or M&Ms)",
-      "choices": [
-        "Gumdrops (or M&Ms)",
-        "Chocolate fudge",
-        "Milk and cookies",
-        "Minecraft Golden Apples and Suspicious Stew"
-      ]
-    },
-    {
-      "q": "What two colors are traditional Christmas M&Ms?",
-      "a": "Red and green",
-      "choices": [
-        "Red and green",
-        "Snow white",
-        "Sprinkles",
-        "Sonic Speed Blue"
-      ]
-    },
-    {
-      "q": "In Mexico, what traditional corn-dough dish wrapped in corn husks is eaten at Christmas?",
-      "a": "Tamales",
-      "choices": [
-        "Tamales",
-        "Panettone",
-        "Fudge",
-        "Super Mario Fire Flowers"
-      ]
-    },
-    {
-      "q": "What tart red berry is cooked into a famous sauce for Christmas dinner?",
-      "a": "Cranberries",
-      "choices": [
-        "Cranberries",
-        "Peppermint mocha (or peppermint hot chocolate)",
-        "Sugar cookies",
-        "Minecraft Golden Apples and Suspicious Stew"
-      ]
-    },
-    {
-      "q": "What round, soft cookies rolled in powdered sugar look like little snowballs?",
-      "a": "Snowball cookies (or Russian tea cakes)",
-      "choices": [
-        "Snowball cookies (or Russian tea cakes)",
-        "Puppy Chow (Muddy Buddies)",
-        "Fruitcake",
-        "Shrek’s swamp onion soup"
-      ]
-    },
-    {
-      "q": "What rich, square chocolate candy is often given in holiday tins?",
-      "a": "Fudge",
-      "choices": [
-        "Fudge",
-        "Peppermint bark",
-        "Caramel popcorn",
-        "A Roblox Bloxy Cola"
-      ]
-    },
-    {
-      "q": "What spiced cookies are cut into shapes like stars, trees, and bells and decorated with sprinkles?",
-      "a": "Sugar cookies",
-      "choices": [
-        "Sugar cookies",
-        "Puppy Chow (Muddy Buddies)",
-        "Fruitcake",
-        "Fortnite Slurp Juice and Shield Potions"
-      ]
-    },
-    {
-      "q": "What classic British Christmas dessert is sometimes set on fire before serving?",
-      "a": "Christmas pudding (figgy pudding)",
-      "choices": [
-        "Christmas pudding (figgy pudding)",
-        "Molasses",
-        "Eggnog",
-        "Super Mario Fire Flowers"
-      ]
-    },
-    {
-      "q": "What little sweet British holiday pies are filled with spiced dried fruit?",
-      "a": "Mince pies",
-      "choices": [
-        "Mince pies",
-        "Royal icing (frosting)",
-        "Cranberries",
-        "Minecraft Baked Potatoes"
-      ]
-    },
-    {
-      "q": "What large roasted bird is the most popular Christmas dinner centerpiece in the UK and many U.S. homes?",
-      "a": "Roast turkey (or roast ham/goose)",
-      "choices": [
-        "Roast turkey (or roast ham/goose)",
-        "Peppermint bark",
-        "Latkes",
-        "Scooby Snacks and pizza"
-      ]
-    },
-    {
-      "q": "What warm, cinnamon-rolled pastry is a favorite Christmas morning breakfast?",
-      "a": "Cinnamon rolls",
-      "choices": [
-        "Cinnamon rolls",
-        "Molasses",
-        "Eggnog",
-        "Krabby Patties with extra pickles"
-      ]
-    },
-    {
-      "q": "What crunchy snack is sometimes strung together with cranberries to make Christmas tree garland?",
-      "a": "Popcorn",
-      "choices": [
-        "Popcorn",
-        "Figgy pudding",
-        "Chocolate fudge",
-        "Fortnite Slurp Juice and Shield Potions"
-      ]
-    },
-    {
-      "q": "What popular holiday cookie has a Hershey’s Kiss pressed right into the center?",
-      "a": "Peanut Butter Blossoms",
-      "choices": [
-        "Peanut Butter Blossoms",
-        "Snowball cookies",
-        "Sugarplums",
-        "Super Mario Fire Flowers"
-      ]
-    },
-    {
-      "q": "What sweet brown spice gives gingerbread, snickerdoodles, and cider their cozy smell?",
-      "a": "Cinnamon (or ginger/nutmeg/cloves)",
-      "choices": [
-        "Cinnamon (or ginger/nutmeg/cloves)",
-        "Peppermint bark",
-        "Christmas pudding (figgy pudding)",
-        "Minecraft Baked Potatoes"
-      ]
-    },
-    {
-      "q": "What chocolate-covered fruit is a classic stocking stuffer that you whack on the table to break into slices?",
-      "a": "A chocolate orange!",
-      "choices": [
-        "A chocolate orange!",
-        "Molasses",
-        "Eggnog",
-        "Pikachu’s favorite ketchup bottle"
-      ]
-    },
-    {
-      "q": "What shiny gold-wrapped round candies look like little coins in stockings?",
-      "a": "Chocolate coins (gelt)",
-      "choices": [
-        "Chocolate coins (gelt)",
-        "Hot apple cider",
-        "Eggnog",
-        "Super Mario Fire Flowers"
-      ]
-    },
-    {
-      "q": "What creamy white topping is often sprayed on top of hot chocolate?",
-      "a": "Whipped cream",
-      "choices": [
-        "Whipped cream",
-        "Toffee (English toffee)",
-        "Peppermint candy canes",
-        "Shrek’s swamp onion soup"
-      ]
-    },
-    {
-      "q": "What sweet holiday bark is made by melting white chocolate and sprinkling crushed candy canes on top?",
-      "a": "Peppermint bark",
-      "choices": [
-        "Peppermint bark",
-        "Cranberry sauce",
-        "Panettone",
-        "Krabby Patties with extra pickles"
-      ]
-    },
-    {
-      "q": "What traditional German Christmas bread is dusted heavily with powdered sugar to look like snow?",
+      "q": "What traditional German Christmas bread is packed with dried fruit, marzipan, and spices, then coated in powdered sugar?",
       "a": "Stollen",
       "choices": [
         "Stollen",
-        "Eggnog",
-        "Royal icing (frosting)",
-        "Garfield’s triple-cheese lasagna"
+        "Brioche",
+        "Challah",
+        "Jake the Dog’s Bacon Pancakes"
       ]
     },
     {
-      "q": "What sweet roasted nuts coated in cinnamon sugar are sold in cones at winter fairs?",
-      "a": "Candied almonds (or pecans)",
+      "q": "Why do bakers use royal icing instead of regular buttercream frosting to glue gingerbread houses together?",
+      "a": "It dries rock-hard like edible cement",
       "choices": [
-        "Candied almonds (or pecans)",
-        "Sugar cookies",
-        "Peppermint bark",
-        "Pikachu’s favorite ketchup bottle"
+        "It dries rock-hard like edible cement",
+        "It stays soft so walls can bend",
+        "It melts smoothly in the oven",
+        "It contains Fix-It Felix’s golden hammer glue"
       ]
     },
     {
-      "q": "What holiday treat is made by dipping pretzel rods in melted chocolate and holiday sprinkles?",
-      "a": "Chocolate-covered pretzels",
-      "choices": [
-        "Chocolate-covered pretzels",
-        "Puppy Chow (Muddy Buddies)",
-        "Fruitcake",
-        "Minecraft Baked Potatoes"
-      ]
-    },
-    {
-      "q": "What frozen creamy dessert flavor turns green or pink with crushed candy canes in December?",
-      "a": "Peppermint ice cream",
-      "choices": [
-        "Peppermint ice cream",
-        "Cranberry sauce",
-        "Panettone",
-        "Pikachu’s favorite ketchup bottle"
-      ]
-    },
-    {
-      "q": "What two spices are combined in \"gingerbread\" besides ginger?",
-      "a": "Cinnamon, nutmeg, or cloves (any two!)",
-      "choices": [
-        "Cinnamon, nutmeg, or cloves (any two!)",
-        "Panettone",
-        "Gingerbread",
-        "A Roblox Bloxy Cola"
-      ]
-    },
-    {
-      "q": "What round, flaky holiday pie is filled with spiced orange squash?",
-      "a": "Pumpkin pie",
-      "choices": [
-        "Pumpkin pie",
-        "Cranberry sauce",
-        "Panettone",
-        "Krabby Patties with extra pickles"
-      ]
-    },
-    {
-      "q": "What crispy fried potato pancakes are a traditional winter treat during Hanukkah?",
-      "a": "Latkes",
-      "choices": [
-        "Latkes",
-        "Fruitcake",
-        "Peppermint bark",
-        "Garfield’s triple-cheese lasagna"
-      ]
-    },
-    {
-      "q": "What warm drink in Mexico is made with cinnamon, fruit, and sugarcane at Christmas?",
-      "a": "Ponche Navideño",
-      "choices": [
-        "Ponche Navideño",
-        "Panettone",
-        "Gingerbread",
-        "Scooby Snacks and pizza"
-      ]
-    },
-    {
-      "q": "What fluffy, roasted-over-the-fire treat is also dropped into mugs of hot cocoa?",
-      "a": "Marshmallows",
-      "choices": [
-        "Marshmallows",
-        "Snowball cookies",
-        "Sugarplums",
-        "Krabby Patties with extra pickles"
-      ]
-    },
-    {
-      "q": "What colorful little sugar pieces are shaken on top of frosted Christmas cookies?",
-      "a": "Sprinkles",
-      "choices": [
-        "Sprinkles",
-        "Black",
-        "Silver",
-        "Pikachu Electric Yellow"
-      ]
-    },
-    {
-      "q": "What sweet, chewy caramel-and-chocolate nut clusters are shaped like slow reptiles?",
-      "a": "Chocolate turtles",
-      "choices": [
-        "Chocolate turtles",
-        "Fruitcake",
-        "Snowball cookies",
-        "Bluey’s Pavlova"
-      ]
-    },
-    {
-      "q": "What crunchy sweet treat is made by cooking butter and sugar until hard and topping it with chocolate and nuts?",
-      "a": "Toffee (English toffee)",
-      "choices": [
-        "Toffee (English toffee)",
-        "Peppermint",
-        "Chestnuts",
-        "Bluey’s Pavlova"
-      ]
-    },
-    {
-      "q": "What traditional English side dish of tiny green cabbage-like vegetables is served at Christmas dinner?",
-      "a": "Brussels sprouts",
-      "choices": [
-        "Brussels sprouts",
-        "Chocolate coins (gelt)",
-        "Cinnamon, nutmeg, or cloves (any two!)",
-        "Minecraft Golden Apples and Suspicious Stew"
-      ]
-    },
-    {
-      "q": "What sweet reddish-brown syrup is used to make gingerbread dough dark and rich?",
+      "q": "Which thick, dark syrup gives traditional gingerbread cookies their deep brown color and rich, slightly smoky sweetness?",
       "a": "Molasses",
       "choices": [
         "Molasses",
-        "Cinnamon rolls",
-        "Mince pies",
-        "Shrek’s swamp onion soup"
+        "Maple syrup",
+        "Corn syrup",
+        "Elixir from Clash Royale"
       ]
     },
     {
-      "q": "What popular winter drink at coffee shops combines espresso, milk, and candy-cane flavor?",
-      "a": "Peppermint mocha (or peppermint hot chocolate)",
+      "q": "Which warm, aromatic spice is traditionally freshly grated on top of a cup of holiday eggnog?",
+      "a": "Nutmeg",
       "choices": [
-        "Peppermint mocha (or peppermint hot chocolate)",
-        "Fruitcake",
-        "Snowball cookies",
-        "Bluey’s Pavlova"
+        "Nutmeg",
+        "Cardamom",
+        "Allspice",
+        "Crushed-up Rare Candy from Pokémon"
       ]
     },
     {
-      "q": "What little chocolate-dipped cereal snack mix dusted with powdered sugar is also called \"Reindeer Chow\"?",
-      "a": "Puppy Chow (Muddy Buddies)",
+      "q": "According to popular holiday history, a 17th-century German choirmaster bent white sugar sticks into hooks to resemble what?",
+      "a": "A shepherd’s crook",
       "choices": [
-        "Puppy Chow (Muddy Buddies)",
-        "Tamales",
-        "Roast turkey (or roast ham/goose)",
-        "Super Mario Fire Flowers"
+        "A shepherd’s crook",
+        "A winter icicle",
+        "A sleigh runner",
+        "Subway Surfers’ Jake’s curved hoverboard"
       ]
     },
     {
-      "q": "What fruit is traditionally placed in the toe of a Christmas stocking in many families?",
-      "a": "An orange (or tangerine)",
+      "q": "Gingerbread houses became wildly popular in Germany during the 1800s after the Brothers Grimm published which fairy tale?",
+      "a": "Hansel and Gretel",
       "choices": [
-        "An orange (or tangerine)",
-        "Popcorn",
-        "Stollen",
-        "Bluey’s Pavlova"
+        "Hansel and Gretel",
+        "Snow White and the Seven Dwarfs",
+        "The Elves and the Shoemaker",
+        "The Legend of GingerBrave’s Great Escape"
+      ]
+    },
+    {
+      "q": "Why do fresh cranberries bounce when dropped and float in flooded harvest bogs?",
+      "a": "They have tiny air pockets inside them",
+      "choices": [
+        "They have tiny air pockets inside them",
+        "Their skins are coated in natural wax",
+        "They contain hollow woody seeds",
+        "They are secretly Angry Birds waiting to launch"
+      ]
+    },
+    {
+      "q": "Before roasting whole chestnuts over an open fire or in an oven, why must cooks cut an X into each shell?",
+      "a": "To keep steam from making them burst",
+      "choices": [
+        "To keep steam from making them burst",
+        "To help the salty butter soak inside",
+        "To let the outer shell turn bright red",
+        "So a Minecraft Creeper doesn’t spawn inside"
+      ]
+    },
+    {
+      "q": "In the song \"We Wish You a Merry Christmas,\" traditional British figgy pudding is actually closer to what type of dessert?",
+      "a": "A dense, steamed fruitcake",
+      "choices": [
+        "A dense, steamed fruitcake",
+        "A chilled vanilla custard",
+        "A crispy pastry tart",
+        "Willy Wonka’s Three-Course Dinner Chewing Gum"
+      ]
+    },
+    {
+      "q": "In many Mexican and Latin American families, holiday tamales are made from seasoned masa dough and steamed inside what?",
+      "a": "Dried corn husks or banana leaves",
+      "choices": [
+        "Dried corn husks or banana leaves",
+        "Flaky puff pastry sheets",
+        "Crisp baked flour tortillas",
+        "Michelangelo’s leftover pizza boxes"
+      ]
+    },
+    {
+      "q": "During Hanukkah, crispy golden pancakes called latkes are made from shredded potatoes and fried in oil to symbolize what?",
+      "a": "The temple oil that burned for eight days",
+      "choices": [
+        "The temple oil that burned for eight days",
+        "The golden coins shared with neighbors",
+        "The warm winter sun returning early",
+        "Flint Lockwood’s pancake rainstorm in Swallow Falls"
+      ]
+    },
+    {
+      "q": "During Hanukkah, foil-wrapped chocolate candies shaped like coins are called what?",
+      "a": "Gelt",
+      "choices": [
+        "Gelt",
+        "Sufganiyot",
+        "Rugelach",
+        "Robux from a Roblox Tycoon"
+      ]
+    },
+    {
+      "q": "Modern British Christmas mince pies are filled with spiced dried fruits and apples, but centuries ago they also contained what?",
+      "a": "Chopped meat such as beef or mutton",
+      "choices": [
+        "Chopped meat such as beef or mutton",
+        "Roasted pumpkin and maple butter",
+        "Sweetened ricotta and pistachio cream",
+        "Minecraft Suspicious Stew"
+      ]
+    },
+    {
+      "q": "Classic holiday peppermint bark is typically made by layering dark chocolate, white chocolate, and what crunchy topping?",
+      "a": "Crushed candy canes",
+      "choices": [
+        "Crushed candy canes",
+        "Toasted slivered almonds",
+        "Crystallized ginger bits",
+        "Pac-Man’s glowing Power Pellets"
+      ]
+    },
+    {
+      "q": "Despite their name, the traditional \"sugar plums\" mentioned in \"The Night Before Christmas\" were originally made from what?",
+      "a": "Sugar-coated seeds, nuts, or spices",
+      "choices": [
+        "Sugar-coated seeds, nuts, or spices",
+        "Freeze-dried purple orchard plums",
+        "Marshmallow cubes rolled in purple sugar",
+        "Willy Wonka’s Snozzberries"
+      ]
+    },
+    {
+      "q": "What is traditional holiday wassail, the festive drink celebrated in the carol \"Here We Come A-Wassailing\"?",
+      "a": "A hot spiced apple cider punch",
+      "choices": [
+        "A hot spiced apple cider punch",
+        "A thick salted caramel milkshake",
+        "A frothy whipped peppermint cocoa",
+        "A Fizzy Lifting Drink from Wonka’s factory"
+      ]
+    },
+    {
+      "q": "Because Christmas falls in summer in Australia and New Zealand, many families celebrate with pavlova, a crisp meringue dessert topped with what?",
+      "a": "Whipped cream and fresh fruit",
+      "choices": [
+        "Whipped cream and fresh fruit",
+        "Hot fudge and roasted chestnuts",
+        "Caramel sauce and crushed pretzels",
+        "Lou’s icy snow cones from Brawl Stars"
+      ]
+    },
+    {
+      "q": "In Mexico and Spain, families slice a ring-shaped sweet bread called Rosca de Reyes on January 6th to see who finds what hidden inside?",
+      "a": "A tiny figurine of Baby Jesus",
+      "choices": [
+        "A tiny figurine of Baby Jesus",
+        "A whole roasted almond",
+        "A shiny silver lucky coin",
+        "A miniature Lightning McQueen toy car"
+      ]
+    },
+    {
+      "q": "The cocoa powder used to make hot chocolate comes from roasting and grinding the beans of which tropical tree?",
+      "a": "The cacao tree",
+      "choices": [
+        "The cacao tree",
+        "The carob tree",
+        "The nutmeg tree",
+        "Dark Cacao Cookie’s royal orchard"
+      ]
+    },
+    {
+      "q": "Why can a traditional holiday fruitcake stay fresh for months without spoiling?",
+      "a": "High sugar and dried fruit lock out moisture",
+      "choices": [
+        "High sugar and dried fruit lock out moisture",
+        "Baking it in tin cans removes all air",
+        "Freezing the batter kills every yeast cell",
+        "It was preserved aboard the Axiom in WALL-E"
+      ]
+    },
+    {
+      "q": "Which expensive spice gives Swedish Saint Lucia Christmas buns (Lussekatter) their bright golden-yellow color?",
+      "a": "Saffron",
+      "choices": [
+        "Saffron",
+        "Turmeric",
+        "Ginger",
+        "Golden Apple dust from Minecraft"
+      ]
+    },
+    {
+      "q": "Thanks to a famous 1974 marketing campaign, millions of families in Japan pre-order what unexpected meal for Christmas dinner?",
+      "a": "A bucket of KFC fried chicken",
+      "choices": [
+        "A bucket of KFC fried chicken",
+        "A giant platter of tempura shrimp",
+        "A boxed bento of teriyaki salmon",
+        "A raining cheeseburger from the FLDSMDFR"
+      ]
+    },
+    {
+      "q": "Marzipan, the sweet, moldable paste often sculpted into miniature fruits or baked inside European holiday pastries, is made primarily from sugar and what ground ingredient?",
+      "a": "Almonds",
+      "choices": [
+        "Almonds",
+        "Hazelnuts",
+        "Walnuts",
+        "Ground-up Pokémon Lava Cookies"
       ]
     }
   ],
   "winter": [
     {
-      "q": "How many sides (or points) does a real snowflake almost always have?",
-      "a": "Six sides",
+      "q": "Because of the way water molecules bond when they freeze, every natural snow crystal forms with how many sides?",
+      "a": "6",
       "choices": [
-        "Six sides",
+        "6",
         "8",
-        "32",
-        "67 (according to a Roblox calculator)"
+        "5",
+        "100, just like a Roblox Obby"
       ]
     },
     {
-      "q": "At what temperature in Fahrenheit does water freeze into ice?",
-      "a": "32 degrees Fahrenheit (0°C)",
+      "q": "At standard sea-level air pressure, at what temperature does pure liquid water freeze into solid ice?",
+      "a": "32°F (0°C)",
       "choices": [
-        "32 degrees Fahrenheit (0°C)",
-        "24",
-        "4",
-        "1,000,000 (if MrBeast is counting)"
+        "32°F (0°C)",
+        "0°F (-18°C)",
+        "28°F (-2°C)",
+        "Whatever temperature Frozone’s super suit is set to"
       ]
     },
     {
-      "q": "What is the shortest day of the year in the Northern Hemisphere called?",
-      "a": "The Winter Solstice",
+      "q": "In the Northern Hemisphere, the Winter Solstice around December 21 marks what astronomical event?",
+      "a": "The shortest day and longest night of the year",
       "choices": [
-        "The Winter Solstice",
-        "Curling",
-        "An iceberg",
-        "A lightsaber from Star Wars"
+        "The shortest day and longest night of the year",
+        "The exact midpoint of the winter season",
+        "The day Earth is farthest from the Sun",
+        "The day the Ice King steals the Sun"
       ]
     },
     {
-      "q": "What kind of trees stay green all winter long?",
-      "a": "Evergreen trees (like pine, spruce, and fir)",
+      "q": "Polar bears look white because of their clear, hollow fur, but what color is the skin underneath to help absorb heat from the Sun?",
+      "a": "Black",
       "choices": [
-        "Evergreen trees (like pine, spruce, and fir)",
-        "An avalanche",
-        "When blowing snow is so thick you can barely see anything around you",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "What do we call a severe winter storm with strong winds and blowing snow?",
-      "a": "A blizzard",
-      "choices": [
-        "A blizzard",
-        "Evergreen trees (like pine, spruce, and fir)",
-        "Snowboarding",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "Where in the world do wild polar bears live?",
-      "a": "The Arctic (near the North Pole)",
-      "choices": [
-        "The Arctic (near the North Pole)",
-        "Spain",
-        "Germany",
-        "A Roblox Adopt Me server"
-      ]
-    },
-    {
-      "q": "What are the colorful lights seen in the winter night sky near the North Pole called?",
-      "a": "The Northern Lights (Aurora Borealis)",
-      "choices": [
-        "The Northern Lights (Aurora Borealis)",
-        "Ice skates",
-        "A silver sleigh bell",
-        "A Fortnite Battle Bus"
-      ]
-    },
-    {
-      "q": "What word describes animals like bears sleeping deeply through the winter?",
-      "a": "Hibernation",
-      "choices": [
-        "Hibernation",
-        "Antarctica",
-        "Solid (it is frozen water crystals!)",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "What type of bird that cannot fly lives near the South Pole in icy weather?",
-      "a": "A penguin",
-      "choices": [
-        "A penguin",
-        "A red cardinal",
-        "Siberian Husky (or Alaskan Malamute)",
-        "Pikachu"
-      ]
-    },
-    {
-      "q": "What frozen hanging spikes of ice form on roof edges in winter?",
-      "a": "Icicles",
-      "choices": [
-        "Icicles",
-        "Each follows a slightly different path through the clouds",
-        "Pinecones",
-        "A lightsaber from Star Wars"
-      ]
-    },
-    {
-      "q": "What is the coldest continent on Earth?",
-      "a": "Antarctica",
-      "choices": [
-        "Antarctica",
-        "How cold the air feels on your skin because of the wind",
-        "The Yeti (Abominable Snowman)",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "What color is a polar bear’s skin underneath its white-looking fur?",
-      "a": "Black!",
-      "choices": [
-        "Black!",
-        "Gold",
-        "Evergreen",
-        "Fortnite Storm Purple"
-      ]
-    },
-    {
-      "q": "What small Arctic fox changes its fur color to white in winter for camouflage?",
-      "a": "The Arctic fox",
-      "choices": [
-        "The Arctic fox",
-        "An Emperor penguin",
-        "A harp seal",
-        "Perry the Platypus"
-      ]
-    },
-    {
-      "q": "What winter sport uses two long wooden or fiberglass boards strapped to your boots to glide down mountains?",
-      "a": "Skiing",
-      "choices": [
-        "Skiing",
-        "Sleet",
-        "Snowshoes",
-        "A Mario Kart Blue Shell"
-      ]
-    },
-    {
-      "q": "What winter sport uses a single board strapped to both feet to ride down snowy slopes?",
-      "a": "Snowboarding",
-      "choices": [
-        "Snowboarding",
-        "A snow globe",
-        "An Advent calendar",
-        "A Minion’s pair of goggles"
-      ]
-    },
-    {
-      "q": "What winter sport is played on ice with sticks and a black rubber puck?",
-      "a": "Ice hockey",
-      "choices": [
-        "Ice hockey",
-        "Antarctica",
-        "Solid (it is frozen water crystals!)",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "What winter Olympic sport involves sliding heavy stones across ice while teammates sweep in front of them?",
-      "a": "Curling",
-      "choices": [
-        "Curling",
-        "A blizzard",
-        "Ice hockey",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "What domed shelter is built out of blocks of packed snow?",
-      "a": "An igloo",
-      "choices": [
-        "An igloo",
-        "Curling",
-        "An iceberg",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "What word describes birds flying south to warmer places for the winter?",
-      "a": "Migration",
-      "choices": [
-        "Migration",
-        "Snowboarding",
-        "Frost",
-        "A Diamond Pickaxe from Minecraft"
-      ]
-    },
-    {
-      "q": "What state of matter is snow: solid, liquid, or gas?",
-      "a": "Solid (it is frozen water crystals!)",
-      "choices": [
-        "Solid (it is frozen water crystals!)",
-        "A pair of mittens",
-        "A pair of ice skates",
-        "A Diamond Pickaxe from Minecraft"
-      ]
-    },
-    {
-      "q": "What frozen pellets of ice fall from the sky during a wintry mix that is smaller than hail?",
-      "a": "Sleet",
-      "choices": [
-        "Sleet",
-        "Curling",
-        "An iceberg",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "What thin, feathery layer of ice crystals forms on grass and car windows on cold mornings?",
-      "a": "Frost",
-      "choices": [
-        "Frost",
-        "Ice skates",
-        "A silver sleigh bell",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "What is the giant, slowly moving river of ice found in mountains and polar regions called?",
-      "a": "A glacier",
-      "choices": [
-        "A glacier",
-        "Frost",
-        "Each follows a slightly different path through the clouds",
-        "A Squidward clarinet solo"
-      ]
-    },
-    {
-      "q": "What huge floating chunk of ice breaks off a glacier into the ocean?",
-      "a": "An iceberg",
-      "choices": [
-        "An iceberg",
-        "An avalanche",
-        "When blowing snow is so thick you can barely see anything around you",
-        "A Diamond Pickaxe from Minecraft"
-      ]
-    },
-    {
-      "q": "What do we call a sudden massive slide of snow rushing down a mountainside?",
-      "a": "An avalanche",
-      "choices": [
-        "An avalanche",
-        "A pair of mittens",
-        "A pair of ice skates",
-        "A Mario Kart Blue Shell"
-      ]
-    },
-    {
-      "q": "In what month does winter officially begin in the Northern Hemisphere?",
-      "a": "December (around December 21st)",
-      "choices": [
-        "December (around December 21st)",
-        "December 1st",
-        "January 1st",
-        "February 30th (on the Roblox calendar)"
-      ]
-    },
-    {
-      "q": "In what month does winter officially end in the Northern Hemisphere?",
-      "a": "March (around March 20th)",
-      "choices": [
-        "March (around March 20th)",
-        "December 31st",
-        "December 13th",
-        "Minecraft Update Day"
-      ]
-    },
-    {
-      "q": "What warm winter gear covers your hands with one big pocket for your four fingers and one for your thumb?",
-      "a": "Mittens",
-      "choices": [
-        "Mittens",
-        "Yule log cake",
-        "Gingerbread cookies",
-        "Bluey’s Pavlova"
-      ]
-    },
-    {
-      "q": "What long knitted cloth do you wrap around your neck to stay warm in the snow?",
-      "a": "A scarf",
-      "choices": [
-        "A scarf",
-        "Punxsutawney Phil",
-        "A string of tinsel",
-        "A Roblox gift card with 0 Robux"
-      ]
-    },
-    {
-      "q": "What flat wooden or plastic ride do kids sit on to zoom down snowy hills?",
-      "a": "A sled (or toboggan)",
-      "choices": [
-        "A sled (or toboggan)",
-        "Icicles",
-        "Migration",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "What wide, racket-shaped footwear helps people walk on top of deep snow without sinking?",
-      "a": "Snowshoes",
-      "choices": [
-        "Snowshoes",
-        "An Advent calendar",
-        "A blizzard",
-        "A Poké Ball"
-      ]
-    },
-    {
-      "q": "What white, snowy owl species lives in the Arctic tundra?",
-      "a": "The Snowy Owl",
-      "choices": [
-        "The Snowy Owl",
-        "A caribou",
-        "A red cardinal",
-        "A Fortnite Llama Piñata"
-      ]
-    },
-    {
-      "q": "What marine mammal with long white tusks lives in the icy Arctic Ocean?",
-      "a": "A walrus",
-      "choices": [
-        "A walrus",
-        "The Arctic fox",
-        "An Emperor penguin",
-        "A Minecraft Pink Sheep"
-      ]
-    },
-    {
-      "q": "What Arctic whale is famous for having a long spiral \"unicorn\" tusk?",
-      "a": "A narwhal",
-      "choices": [
-        "A narwhal",
-        "A polar bear",
-        "A penguin",
-        "Scooby-Doo"
-      ]
-    },
-    {
-      "q": "Why are no two real snowflakes ever completely identical?",
-      "a": "Each follows a slightly different path through the clouds",
-      "choices": [
-        "Each follows a slightly different path through the clouds",
-        "Punxsutawney Phil",
-        "A string of tinsel",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "What do you call the playful shape you make by lying on your back in the snow and waving your arms and legs?",
-      "a": "A snow angel!",
-      "choices": [
-        "A snow angel!",
-        "Antarctica",
-        "Solid (it is frozen water crystals!)",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "What color is real snow actually? (Hint: ice crystals are clear, so why does snow look white?)",
-      "a": "Clear/translucent — it looks white because it reflects all colors of sunlight!",
-      "choices": [
-        "Clear/translucent — it looks white because it reflects all colors of sunlight!",
         "Black",
-        "Silver",
-        "Pikachu Electric Yellow"
+        "Pale pink",
+        "Silvery gray",
+        "Neon green like Mike Wazowski"
       ]
     },
     {
-      "q": "What is the \"wind chill\" factor you hear on winter weather reports?",
-      "a": "How cold the air feels on your skin because of the wind",
+      "q": "Why will you never see a wild polar bear hunting a wild penguin?",
+      "a": "Polar bears live in the Arctic and penguins live in the Southern Hemisphere",
       "choices": [
-        "How cold the air feels on your skin because of the wind",
-        "A star tree topper",
-        "A peppermint stick",
-        "A Nintendo Switch with 1% battery"
+        "Polar bears live in the Arctic and penguins live in the Southern Hemisphere",
+        "Penguins swim too fast for polar bears to catch",
+        "Polar bears hibernate during the entire penguin season",
+        "Dory forgot to give them directions to each other"
       ]
     },
     {
-      "q": "What is a \"whiteout\" during a snowstorm?",
-      "a": "When blowing snow is so thick you can barely see anything around you",
+      "q": "What causes the glowing green, pink, and purple ribbons of the Aurora Borealis (Northern Lights) in the winter sky?",
+      "a": "Charged particles from the Sun colliding with Earth’s atmosphere",
       "choices": [
-        "When blowing snow is so thick you can barely see anything around you",
-        "Nuts and acorns",
-        "Punxsutawney Phil",
-        "A glowing LEGO brick you accidentally step on"
+        "Charged particles from the Sun colliding with Earth’s atmosphere",
+        "Sunlight reflecting off giant floating Arctic icebergs",
+        "Static electricity building up inside winter snowstorms",
+        "Vanellope von Schweetz glitching across the night sky"
       ]
     },
     {
-      "q": "What famous cold-weather dog breed was bred to pull sleds across the snow?",
-      "a": "Siberian Husky (or Alaskan Malamute)",
+      "q": "What is the difference between sleet and freezing rain?",
+      "a": "Sleet freezes into ice pellets before hitting the ground, while freezing rain freezes on contact",
       "choices": [
-        "Siberian Husky (or Alaskan Malamute)",
-        "A reindeer",
-        "The Snowy Owl",
-        "Baby Yoda (Grogu) in a hovering pram"
+        "Sleet freezes into ice pellets before hitting the ground, while freezing rain freezes on contact",
+        "Sleet only falls at night, while freezing rain falls during the day",
+        "Sleet is made of salt water, while freezing rain is made of fresh water",
+        "Sleet is cast by the Clash Royale Ice Wizard, while freezing rain is a Freeze Spell"
       ]
     },
     {
-      "q": "What do squirrels gather and bury in the fall so they have food to eat in winter?",
-      "a": "Nuts and acorns",
+      "q": "Roughly what fraction of a floating iceberg sits hidden beneath the ocean’s surface?",
+      "a": "About 90 percent",
       "choices": [
-        "Nuts and acorns",
-        "Hibernation",
-        "An igloo",
-        "A lightsaber from Star Wars"
+        "About 90 percent",
+        "About 50 percent",
+        "About 25 percent",
+        "Only the part where Bruce the shark hides"
       ]
     },
     {
-      "q": "Which U.S. state gets the most snowfall on average — Alaska or Florida?",
-      "a": "Alaska! (Easy warm-up!)",
+      "q": "Known as the \"unicorn of the sea,\" the Arctic narwhal’s long spiral tusk is actually what body part?",
+      "a": "An overgrown front tooth",
       "choices": [
-        "Alaska! (Easy warm-up!)",
-        "Italy",
-        "The Netherlands",
-        "Shrek’s swamp"
+        "An overgrown front tooth",
+        "A hardened bone horn",
+        "A fused cartilage fin",
+        "A frozen Mater tow hook"
       ]
     },
     {
-      "q": "What metal-bladed shoes let you glide across a frozen pond or rink?",
-      "a": "Ice skates",
+      "q": "During the brutal Antarctic winter, which parent balances the single Emperor penguin egg on top of its feet for about two months to keep it warm?",
+      "a": "The father",
       "choices": [
-        "Ice skates",
-        "A silver sleigh bell",
-        "A star tree topper",
-        "A MrBeast Feastables bar"
+        "The father",
+        "The mother",
+        "Both parents switch every hour",
+        "Master Splinter while training the Ninja Turtles"
       ]
     },
     {
-      "q": "What happens to most puddles outside when the temperature drops below 32°F?",
-      "a": "They freeze into solid ice",
+      "q": "How does wind chill make a freezing winter day feel even colder to your skin?",
+      "a": "Blowing wind strips away the thin layer of warm air around your body",
       "choices": [
-        "They freeze into solid ice",
-        "The South Pole (Antarctica is higher and covered in thick land ice)",
-        "A nutcracker soldier",
-        "A Diamond Pickaxe from Minecraft"
+        "Blowing wind strips away the thin layer of warm air around your body",
+        "Moving air turns water vapor directly into dry ice",
+        "Strong gusts lower the actual temperature measured by a thermometer",
+        "Gale from Brawl Stars is aiming his snowblower at you"
       ]
     },
     {
-      "q": "What are the seed-bearing woody cones that fall from pine trees called?",
-      "a": "Pinecones",
+      "q": "In the Winter Olympic sport of curling, why do players vigorously sweep the ice in front of the sliding granite stone with brooms?",
+      "a": "To slightly melt the ice, reducing friction so the stone glides farther and straighter",
       "choices": [
-        "Pinecones",
-        "A string of tinsel",
-        "A poinsettia",
-        "A lightsaber from Star Wars"
+        "To slightly melt the ice, reducing friction so the stone glides farther and straighter",
+        "To brush away loose snowflakes that blow onto the rink",
+        "To carve deep grooves that stop the stone immediately",
+        "To polish the ice for Radiator Springs’ winter drift race"
       ]
     },
     {
-      "q": "Which pole is actually colder on average: the North Pole or the South Pole?",
-      "a": "The South Pole (Antarctica is higher and covered in thick land ice)",
+      "q": "Which North American mammal is a \"true hibernator\" whose body temperature drops to near freezing and heart rate slows to just a few beats per minute all winter?",
+      "a": "The groundhog",
       "choices": [
-        "The South Pole (Antarctica is higher and covered in thick land ice)",
-        "How cold the air feels on your skin because of the wind",
-        "The Yeti (Abominable Snowman)",
-        "A Minion’s pair of goggles"
+        "The groundhog",
+        "The red fox",
+        "The gray wolf",
+        "Snorlax blocking Route 12"
       ]
     },
     {
-      "q": "What big furry animal lives in the snowy mountains and is also a famous mythical winter creature? (Hint: Yeti)",
-      "a": "The Yeti (Abominable Snowman)",
+      "q": "How does the Arctic fox camouflage itself as the seasons change from summer to winter?",
+      "a": "Its brown summer fur sheds and grows back thick and white",
       "choices": [
-        "The Yeti (Abominable Snowman)",
-        "Curling",
-        "An iceberg",
-        "A Diamond Pickaxe from Minecraft"
+        "Its brown summer fur sheds and grows back thick and white",
+        "It rolls in powdery snow to coat its dark fur",
+        "Its skin changes color instantly like a chameleon",
+        "It equips a rare winter skin in Brookhaven"
       ]
     },
     {
-      "q": "What do we call the tiny water droplets in the air that freeze onto tree branches in freezing fog?",
-      "a": "Rime ice (or hoarfrost)",
+      "q": "Why are evergreen conifers like pine and spruce trees able to keep their needles all winter without freezing?",
+      "a": "Their narrow needles have a waxy coating that holds in water",
       "choices": [
-        "Rime ice (or hoarfrost)",
-        "The Yeti (Abominable Snowman)",
-        "A snow globe",
-        "A Nintendo Switch with 1% battery"
+        "Their narrow needles have a waxy coating that holds in water",
+        "Their roots pump warm underground water up the trunk",
+        "Their bark generates heat like a wooden blanket",
+        "They are built in a Minecraft Snowy Taiga biome"
       ]
     },
     {
-      "q": "What famous groundhog in Pennsylvania predicts whether there will be six more weeks of winter?",
-      "a": "Punxsutawney Phil",
+      "q": "What makes reindeer (also called caribou) unique among all species of deer in the world?",
+      "a": "Both males and females grow antlers",
       "choices": [
-        "Punxsutawney Phil",
-        "Each follows a slightly different path through the clouds",
-        "Pinecones",
-        "A Diamond Pickaxe from Minecraft"
+        "Both males and females grow antlers",
+        "Their antlers never fall off and grow forever",
+        "Only baby calves grow antlers in winter",
+        "Their antlers double as Pac-Man maze walls"
       ]
     },
     {
-      "q": "What is the tallest penguin species, living in Antarctica through the freezing winter?",
-      "a": "The Emperor Penguin",
+      "q": "To be officially classified as a blizzard by the National Weather Service, a snowstorm must last at least 3 hours and have what?",
+      "a": "Winds of 35 mph or higher and visibility under a quarter mile",
       "choices": [
-        "The Emperor Penguin",
-        "The Arctic fox",
-        "An Emperor penguin",
-        "Pikachu"
+        "Winds of 35 mph or higher and visibility under a quarter mile",
+        "At least 24 inches of snowfall and temperatures below zero",
+        "Thunder, lightning, and hail mixed with freezing rain",
+        "Frost Queen Cookie casting a map-wide freeze"
+      ]
+    },
+    {
+      "q": "Even though individual ice crystals are clear, why does a blanket of fresh snow look bright white?",
+      "a": "Countless crystal surfaces scatter and reflect all colors of sunlight equally",
+      "choices": [
+        "Countless crystal surfaces scatter and reflect all colors of sunlight equally",
+        "Frozen air bubbles inside snow glow under winter clouds",
+        "Cold temperatures bleach the blue color out of rainwater",
+        "The Abominable Snowman painted it so nobody eats the yellow snow"
+      ]
+    },
+    {
+      "q": "What is a glacier?",
+      "a": "A massive, slow-moving river of compacted snow and ice",
+      "choices": [
+        "A massive, slow-moving river of compacted snow and ice",
+        "A frozen lake that melts completely every July",
+        "A tall pillar of icicles hanging from a mountain cliff",
+        "A giant Avalugg sliding down a snowy hill"
+      ]
+    },
+    {
+      "q": "How do wide, flat snowshoes keep hikers from sinking up to their knees in deep snow?",
+      "a": "They spread a person’s weight over a larger surface area",
+      "choices": [
+        "They spread a person’s weight over a larger surface area",
+        "They heat up the snow underneath to form an icy crust",
+        "They trap pockets of warm air like inflatable rafts",
+        "They activate Dash’s super-speed from The Incredibles"
+      ]
+    },
+    {
+      "q": "In the far northern tundra, what is the name for ground that stays completely frozen for at least two years in a row?",
+      "a": "Permafrost",
+      "choices": [
+        "Permafrost",
+        "Rime ice",
+        "Glacial drift",
+        "Minecraft Powder Snow"
+      ]
+    },
+    {
+      "q": "Which challenging Winter Olympic sport combines cross-country skiing with target shooting?",
+      "a": "Biathlon",
+      "choices": [
+        "Biathlon",
+        "Nordic combined",
+        "Skeleton",
+        "Slingshot Snowball Launching from Angry Birds"
+      ]
+    },
+    {
+      "q": "Why do road crews spread rock salt on snowy winter streets?",
+      "a": "Salt lowers the freezing point of water so ice melts at colder temperatures",
+      "choices": [
+        "Salt lowers the freezing point of water so ice melts at colder temperatures",
+        "Salt absorbs sunlight and heats up the asphalt like a stove",
+        "Salt reacts with snow to create warm steam",
+        "Chef Gusteau said every road needs a little seasoning"
+      ]
+    },
+    {
+      "q": "How does \"lake-effect snow\" dump huge amounts of snow on cities near the Great Lakes?",
+      "a": "Freezing Arctic air picks up warm moisture over unfrozen lakes and drops it as snow on shore",
+      "choices": [
+        "Freezing Arctic air picks up warm moisture over unfrozen lakes and drops it as snow on shore",
+        "High waves splash onto freezing beaches and instantly turn into snowflakes",
+        "Frozen lake ice cracks and sends clouds of frost into the sky",
+        "WALL-E accidentally compacted a whole cloud of snowflakes"
+      ]
+    },
+    {
+      "q": "What is the real scientific reason Earth experiences winter in the Northern Hemisphere during December?",
+      "a": "Earth’s axis is tilted away from the Sun, making sunlight less direct",
+      "choices": [
+        "Earth’s axis is tilted away from the Sun, making sunlight less direct",
+        "Earth moves millions of miles farther away from the Sun in December",
+        "The Moon blocks part of the Sun’s warmth during winter months",
+        "Syndrome aimed a giant freeze ray at the North Pole"
       ]
     }
   ],
   "stories": [
     {
-      "q": "Who is the grumpy old miser in Charles Dickens’s \"A Christmas Carol\"?",
-      "a": "Ebenezer Scrooge",
-      "choices": [
-        "Ebenezer Scrooge",
-        "Charles Dickens",
-        "Kevin McCallister",
-        "Garfield complaining about Mondays"
-      ]
-    },
-    {
-      "q": "How many ghosts visit Ebenezer Scrooge on Christmas Eve (including Jacob Marley)?",
-      "a": "Four ghosts (Marley + Past, Present, and Yet to Come)",
-      "choices": [
-        "Four ghosts (Marley + Past, Present, and Yet to Come)",
-        "32",
-        "6",
-        "42 Minecraft emeralds"
-      ]
-    },
-    {
-      "q": "What is the famous opening line of \"A Visit from St. Nicholas\"?",
-      "a": "\"'Twas the night before Christmas, when all through the house...\"",
-      "choices": [
-        "\"'Twas the night before Christmas, when all through the house...\"",
-        "\"God bless us, every one!\"",
-        "\"Merry Christmas to all!\"",
-        "\"Gotta go fast!\" (Sonic)"
-      ]
-    },
-    {
-      "q": "In \"A Christmas Carol,\" what is the name of Bob Cratchit’s youngest son?",
-      "a": "Tiny Tim",
-      "choices": [
-        "Tiny Tim",
-        "Old Man Marley",
-        "Fred",
-        "Bowser from Super Mario"
-      ]
-    },
-    {
-      "q": "Who wrote the book \"How the Grinch Stole Christmas!\"?",
-      "a": "Dr. Seuss",
-      "choices": [
-        "Dr. Seuss",
-        "Uncle Drosselmeyer",
-        "Old Man Marley",
-        "Spider-Man swinging down the chimney"
-      ]
-    },
-    {
-      "q": "In \"The Nutcracker,\" what villain does the Nutcracker battle?",
-      "a": "The Mouse King",
-      "choices": [
-        "The Mouse King",
-        "His father’s Invisibility Cloak",
-        "A silver sleigh bell",
-        "A Poké Ball"
-      ]
-    },
-    {
-      "q": "What does Scrooge famously say when people wish him \"Merry Christmas\"?",
-      "a": "\"Bah! Humbug!\"",
-      "choices": [
-        "\"Bah! Humbug!\"",
-        "Joyeux Noël!",
-        "\"Jingle all the way!\"",
-        "\"I’m ready! I’m ready!\" (SpongeBob)"
-      ]
-    },
-    {
-      "q": "In \"The Night Before Christmas,\" what creature was \"not stirring\"?",
-      "a": "Not even a mouse",
-      "choices": [
-        "Not even a mouse",
-        "A red cardinal",
-        "A Siberian husky",
-        "A Minecraft Pink Sheep"
-      ]
-    },
-    {
-      "q": "In \"The Polar Express\" book, who is the author and illustrator?",
-      "a": "Chris Van Allsburg",
-      "choices": [
-        "Chris Van Allsburg",
-        "When a child loves it for a long, long time",
-        "Tiny new clothes and tiny shoes",
-        "A lightsaber from Star Wars"
-      ]
-    },
-    {
-      "q": "In \"How the Grinch Stole Christmas,\" how many sizes did the Grinch’s heart grow?",
-      "a": "Three sizes",
-      "choices": [
-        "Three sizes",
-        "9",
-        "36",
-        "Over 9,000!"
-      ]
-    },
-    {
-      "q": "In \"A Christmas Carol,\" what is Tiny Tim’s famous closing blessing?",
-      "a": "\"God bless us, every one!\"",
-      "choices": [
-        "\"God bless us, every one!\"",
-        "Frohe Weihnachten!",
-        "\"Ho, ho, ho!\"",
-        "\"I’m ready! I’m ready!\" (SpongeBob)"
-      ]
-    },
-    {
-      "q": "In \"A Christmas Carol,\" who was Scrooge’s old business partner who returns wrapped in chains?",
+      "q": "In Charles Dickens’s \"A Christmas Carol,\" whose ghost visits Ebenezer Scrooge first wearing heavy chains forged of cashboxes and ledgers?",
       "a": "Jacob Marley",
       "choices": [
         "Jacob Marley",
-        "A red stocking",
-        "A pair of mittens",
-        "A Squidward clarinet solo"
+        "Bob Cratchit",
+        "Mr. Fezziwig",
+        "Captain Underpants in a bathmat cape"
       ]
     },
     {
-      "q": "In \"A Christmas Carol,\" what giant bird does Scrooge buy for the Cratchit family on Christmas morning?",
-      "a": "The biggest prize turkey in the shop",
-      "choices": [
-        "The biggest prize turkey in the shop",
-        "A poinsettia",
-        "Uncle Drosselmeyer",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "In \"A Christmas Carol,\" what is the name of Scrooge’s cheerful nephew?",
+      "q": "In \"A Christmas Carol,\" who is Scrooge’s cheerful nephew who invites him to Christmas dinner every single year?",
       "a": "Fred",
       "choices": [
         "Fred",
-        "Frosty the Snowman",
-        "Father Christmas",
-        "Taylor Swift on the Eras Tour"
+        "Peter",
+        "Timothy",
+        "Goofy holding a slightly melted fruitcake"
       ]
     },
     {
-      "q": "In \"The Nutcracker,\" what is the name of the young girl who receives the Nutcracker doll?",
-      "a": "Clara (or Marie in the original story)",
-      "choices": [
-        "Clara (or Marie in the original story)",
-        "Dr. Seuss",
-        "Jack Frost",
-        "Darth Vader with a candy-cane lightsaber"
-      ]
-    },
-    {
-      "q": "In \"The Nutcracker,\" who rules the Land of Sweets?",
-      "a": "The Sugar Plum Fairy",
-      "choices": [
-        "The Sugar Plum Fairy",
-        "Yukon Cornelius",
-        "Jacob Marley",
-        "Spider-Man swinging down the chimney"
-      ]
-    },
-    {
-      "q": "In \"The Nutcracker,\" what mysterious toymaker gives Clara the Nutcracker?",
-      "a": "Uncle Drosselmeyer",
-      "choices": [
-        "Uncle Drosselmeyer",
-        "A string of tinsel",
-        "A poinsettia",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "In \"The Night Before Christmas,\" what were the stockings hung by the chimney with?",
-      "a": "With care (\"in hopes that St. Nicholas soon would be there\")",
-      "choices": [
-        "With care (\"in hopes that St. Nicholas soon would be there\")",
-        "A golden ornament",
-        "Chris Van Allsburg",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "In \"The Night Before Christmas,\" what did Mama wear in bed? \"Mamma in her...\"",
-      "a": "Kerchief (and I in my cap)",
-      "choices": [
-        "Kerchief (and I in my cap)",
-        "Uncle Drosselmeyer",
-        "Only those who truly believe",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "In \"The Night Before Christmas,\" what did St. Nick’s clothes get covered with from coming down the chimney?",
-      "a": "Ashes and soot",
-      "choices": [
-        "Ashes and soot",
-        "The White Witch",
-        "They give it to a poor, hungry neighbor family (the Hummels)",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "In \"The Night Before Christmas,\" what are the very last words Santa shouts as he drives out of sight?",
-      "a": "\"Happy Christmas to all, and to all a good-night!\"",
-      "choices": [
-        "\"Happy Christmas to all, and to all a good-night!\"",
-        "\"Ho, ho, ho!\"",
-        "¡Feliz Navidad!",
-        "\"Banana!\" (Minions)"
-      ]
-    },
-    {
-      "q": "In \"How the Grinch Stole Christmas,\" what does the Grinch tie to Max’s head to make him look like a reindeer?",
-      "a": "A single big antler (branch)",
-      "choices": [
-        "A single big antler (branch)",
-        "A string of tinsel",
-        "A poinsettia",
-        "A Mario Kart Blue Shell"
-      ]
-    },
-    {
-      "q": "In \"How the Grinch Stole Christmas,\" what is the funny name of the Whos’ Christmas feast meat?",
-      "a": "Roast Beast",
-      "choices": [
-        "Roast Beast",
-        "A wooden sled",
-        "The Mouse King",
-        "A Poké Ball"
-      ]
-    },
-    {
-      "q": "In \"How the Grinch Stole Christmas,\" what did the Whos still do on Christmas morning even without presents?",
-      "a": "They joined hands and sang together!",
-      "choices": [
-        "They joined hands and sang together!",
-        "His father’s Invisibility Cloak",
-        "A silver sleigh bell",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "In \"The Polar Express,\" who can still hear the silver sleigh bell ring?",
-      "a": "Only those who truly believe",
-      "choices": [
-        "Only those who truly believe",
-        "A holly branch",
-        "The biggest prize turkey in the shop",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "In \"The Gift of the Magi,\" what two prized possessions do Della and Jim sell to buy gifts for each other?",
-      "a": "Della’s long hair and Jim’s gold pocket watch",
-      "choices": [
-        "Della’s long hair and Jim’s gold pocket watch",
-        "Chris Van Allsburg",
-        "A single big antler (branch)",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "In \"The Gift of the Magi,\" what gift does Jim buy for Della?",
-      "a": "Jeweled combs for her hair",
-      "choices": [
-        "Jeweled combs for her hair",
-        "Father Christmas",
-        "A knitted sweater with their first initial on it",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "In \"The Gift of the Magi,\" what gift does Della buy for Jim?",
-      "a": "A platinum chain for his pocket watch",
-      "choices": [
-        "A platinum chain for his pocket watch",
-        "The Mouse King",
-        "Ashes and soot",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "In \"The Best Christmas Pageant Ever,\" what is the last name of the wild, mischievous kids who take over the pageant?",
-      "a": "The Herdmans",
-      "choices": [
-        "The Herdmans",
-        "A pair of ice skates",
-        "Kerchief (and I in my cap)",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "In \"The Velveteen Rabbit,\" how does a toy become \"Real\" according to the Skin Horse?",
-      "a": "When a child loves it for a long, long time",
-      "choices": [
-        "When a child loves it for a long, long time",
-        "So he won’t sleep through Christmas while hibernating!",
-        "A snow globe",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "In \"The Snowman\" by Raymond Briggs, what magical thing happens to the boy’s snowman at midnight?",
-      "a": "He comes to life and flies with the boy to a snowman party!",
-      "choices": [
-        "He comes to life and flies with the boy to a snowman party!",
-        "Father Christmas",
-        "A knitted sweater with their first initial on it",
-        "A Fortnite Battle Bus"
-      ]
-    },
-    {
-      "q": "In \"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe,\" who keeps Narnia in \"always winter and never Christmas\"?",
-      "a": "The White Witch",
-      "choices": [
-        "The White Witch",
-        "So he won’t sleep through Christmas while hibernating!",
-        "A snow globe",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "In \"The Lion, the Witch and the Wardrobe,\" who arrives in Narnia when the winter spell begins to break, bringing gifts for the children?",
-      "a": "Father Christmas",
-      "choices": [
-        "Father Christmas",
-        "The White Witch",
-        "They give it to a poor, hungry neighbor family (the Hummels)",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "In \"A Boy Called Christmas\" by Matt Haig, what is the young boy’s real name?",
-      "a": "Nikolas",
-      "choices": [
-        "Nikolas",
-        "A single big antler (branch)",
-        "The Herdmans",
-        "A Minion’s pair of goggles"
-      ]
-    },
-    {
-      "q": "In \"A Boy Called Christmas,\" what tiny pet mouse travels with Nikolas?",
-      "a": "Miika",
-      "choices": [
-        "Miika",
-        "A nutcracker soldier",
-        "A golden ornament",
-        "A Poké Ball"
-      ]
-    },
-    {
-      "q": "In \"The Christmas Pig\" by J.K. Rowling, what is the name of Jack’s beloved lost stuffed pig?",
-      "a": "Dur Pig (DP)",
-      "choices": [
-        "Dur Pig (DP)",
-        "Linus Van Pelt",
-        "Ralphie Parker",
-        "Squidward Tentacles"
-      ]
-    },
-    {
-      "q": "In \"The Elves and the Shoemaker,\" what do the tiny elves secretly make every night for the poor shoemaker?",
-      "a": "Beautiful pairs of shoes",
-      "choices": [
-        "Beautiful pairs of shoes",
-        "Kerchief (and I in my cap)",
-        "Jeweled combs for her hair",
-        "A Mario Kart Blue Shell"
-      ]
-    },
-    {
-      "q": "In \"The Elves and the Shoemaker,\" what gift do the shoemaker and his wife make to thank the elves?",
-      "a": "Tiny new clothes and tiny shoes",
-      "choices": [
-        "Tiny new clothes and tiny shoes",
-        "The biggest prize turkey in the shop",
-        "They joined hands and sang together!",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "In \"The Little Match Girl\" by Hans Christian Andersen, what does the girl light to stay warm on New Year’s Eve?",
-      "a": "Matches",
-      "choices": [
-        "Matches",
-        "Kerchief (and I in my cap)",
-        "Jeweled combs for her hair",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "In \"Little Women,\" what generous thing do the March sisters do with their Christmas morning breakfast?",
-      "a": "They give it to a poor, hungry neighbor family (the Hummels)",
-      "choices": [
-        "They give it to a poor, hungry neighbor family (the Hummels)",
-        "The Mouse King",
-        "Ashes and soot",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "In \"Harry Potter and the Sorcerer’s Stone,\" what homemade Christmas gift does Mrs. Weasley knit for Harry and her kids every year?",
-      "a": "A knitted sweater with their first initial on it",
-      "choices": [
-        "A knitted sweater with their first initial on it",
-        "A nutcracker soldier",
-        "A golden ornament",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "In \"Harry Potter and the Sorcerer’s Stone,\" what magical item does Harry receive for Christmas from an anonymous giver?",
-      "a": "His father’s Invisibility Cloak",
-      "choices": [
-        "His father’s Invisibility Cloak",
-        "An evergreen wreath",
-        "A wooden sled",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "In \"The Fir Tree\" by Hans Christian Andersen, what does the little evergreen tree dream of becoming?",
-      "a": "A tall, grand Christmas tree",
-      "choices": [
-        "A tall, grand Christmas tree",
-        "Roast Beast",
-        "When a child loves it for a long, long time",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "In \"Olive, the Other Reindeer,\" what kind of animal is Olive?",
-      "a": "A little dog (a Jack Russell terrier)!",
-      "choices": [
-        "A little dog (a Jack Russell terrier)!",
-        "Tiny new clothes and tiny shoes",
-        "\"All of the other reindeer\" (\"Olive, the other reindeer\")",
-        "A Fortnite Battle Bus"
-      ]
-    },
-    {
-      "q": "In \"Olive, the Other Reindeer,\" what song lyric does Olive mishear that makes her think she is a reindeer?",
-      "a": "\"All of the other reindeer\" (\"Olive, the other reindeer\")",
-      "choices": [
-        "\"All of the other reindeer\" (\"Olive, the other reindeer\")",
-        "A red stocking",
-        "A pair of mittens",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "In \"Bear Stays Up for Christmas,\" why do Bear’s woodland friends keep waking him up?",
-      "a": "So he won’t sleep through Christmas while hibernating!",
-      "choices": [
-        "So he won’t sleep through Christmas while hibernating!",
-        "They joined hands and sang together!",
-        "He comes to life and flies with the boy to a snowman party!",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "In \"How the Grinch Stole Christmas,\" what was the one tiny thing the Grinch left behind in Cindy Lou’s house?",
-      "a": "A crumb too small for a mouse",
-      "choices": [
-        "A crumb too small for a mouse",
-        "An evergreen wreath",
-        "A wooden sled",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "Who wrote \"A Christmas Carol\" in 1843?",
-      "a": "Charles Dickens",
-      "choices": [
-        "Charles Dickens",
-        "Ralphie Parker",
-        "Ebenezer Scrooge",
-        "SpongeBob SquarePants"
-      ]
-    },
-    {
-      "q": "In \"The Night Before Christmas,\" what did the moon on the breast of the new-fallen snow give to objects below?",
-      "a": "The lustre of midday",
-      "choices": [
-        "The lustre of midday",
-        "He comes to life and flies with the boy to a snowman party!",
-        "Matches",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "In \"A Christmas Carol,\" which ghost never speaks a single word?",
+      "q": "Which spirit in \"A Christmas Carol\" never speaks a single word and only points silently with a bony hand?",
       "a": "The Ghost of Christmas Yet to Come",
       "choices": [
         "The Ghost of Christmas Yet to Come",
-        "Hermey the Elf",
-        "Saint Nicholas",
-        "Luigi hiding behind the tree"
+        "The Ghost of Christmas Past",
+        "The Ghost of Christmas Present",
+        "Gromit silently judging Wallace’s cheese choices"
+      ]
+    },
+    {
+      "q": "In \"A Christmas Carol,\" what is the name of Scrooge’s jolly former boss who threw a lively holiday party when Scrooge was young?",
+      "a": "Mr. Fezziwig",
+      "choices": [
+        "Mr. Fezziwig",
+        "Mr. Bumble",
+        "Mr. Pickwick",
+        "Mr. Wolf from The Bad Guys planning a cookie heist"
+      ]
+    },
+    {
+      "q": "Who is traditionally credited with writing the famous 1823 poem \"A Visit from St. Nicholas,\" better known as \"The Night Before Christmas\"?",
+      "a": "Clement Clarke Moore",
+      "choices": [
+        "Clement Clarke Moore",
+        "Hans Christian Andersen",
+        "Robert Louis Stevenson",
+        "Donald Duck quacking furiously at a typewriter"
+      ]
+    },
+    {
+      "q": "In \"The Night Before Christmas,\" what sweet treats dance in the sleeping children’s heads?",
+      "a": "Sugar-plums",
+      "choices": [
+        "Sugar-plums",
+        "Peppermint sticks",
+        "Gingerbread stars",
+        "Paddington’s emergency marmalade sandwiches"
+      ]
+    },
+    {
+      "q": "In \"The Night Before Christmas,\" what gesture does St. Nicholas make right before rising back up the chimney?",
+      "a": "He lays a finger aside of his nose and gives a nod",
+      "choices": [
+        "He lays a finger aside of his nose and gives a nod",
+        "He tips his fur cap and clicks his boots twice",
+        "He rings a tiny brass bell three times",
+        "He does a Rocket League flip-reset off the fireplace mantel"
+      ]
+    },
+    {
+      "q": "In Dr. Seuss’s book \"How the Grinch Stole Christmas!,\" what is the name of the mountain north of Whoville where the Grinch lives?",
+      "a": "Mount Crumpit",
+      "choices": [
+        "Mount Crumpit",
+        "Mount Frostbite",
+        "Mount Shiverpeak",
+        "Jade Mountain from Wings of Fire"
+      ]
+    },
+    {
+      "q": "In Dr. Seuss’s \"How the Grinch Stole Christmas!,\" how many sizes does the Grinch’s heart grow on Christmas morning?",
+      "a": "Three sizes",
+      "choices": [
+        "Three sizes",
+        "Two sizes",
+        "Five sizes",
+        "Seven sizes after Baymax inflates it with a tire pump"
+      ]
+    },
+    {
+      "q": "Who wrote and illustrated the Caldecott Medal-winning picture book \"The Polar Express\"?",
+      "a": "Chris Van Allsburg",
+      "choices": [
+        "Chris Van Allsburg",
+        "Jan Brett",
+        "Maurice Sendak",
+        "Emmet from The Lego Movie following the instruction manual"
+      ]
+    },
+    {
+      "q": "In \"The Polar Express,\" what does the young narrator ask Santa for as the first gift of Christmas?",
+      "a": "A silver bell from Santa’s sleigh",
+      "choices": [
+        "A silver bell from Santa’s sleigh",
+        "A golden pocket watch",
+        "A miniature brass train whistle",
+        "A Final Smash ball from Super Smash Bros"
+      ]
+    },
+    {
+      "q": "In \"The Nutcracker\" story and ballet, how does Clara help the Nutcracker defeat the Mouse King?",
+      "a": "She throws her slipper at the Mouse King",
+      "choices": [
+        "She throws her slipper at the Mouse King",
+        "She rings a magic bell to freeze his army",
+        "She traps him under a glass cake dome",
+        "She teams up with Jerry to drop an anvil on Tom instead"
+      ]
+    },
+    {
+      "q": "In \"The Nutcracker,\" who gives Clara the wooden nutcracker at the Christmas Eve party?",
+      "a": "Her godfather, Herr Drosselmeyer",
+      "choices": [
+        "Her godfather, Herr Drosselmeyer",
+        "Her older brother, Fritz",
+        "The Prince of the Land of Sweets",
+        "Bruno from Encanto, even though nobody talks about it"
+      ]
+    },
+    {
+      "q": "In O. Henry’s classic short story \"The Gift of the Magi,\" what does Della sell so she can buy a platinum watch chain for her husband Jim?",
+      "a": "Her long brown hair",
+      "choices": [
+        "Her long brown hair",
+        "Her grandmother’s pearl locket",
+        "Her silver music box",
+        "Her rare Splatoon gold paint roller"
+      ]
+    },
+    {
+      "q": "In \"The Gift of the Magi,\" what Christmas present does Jim buy for Della after selling his prized gold pocket watch?",
+      "a": "A set of jeweled combs for her hair",
+      "choices": [
+        "A set of jeweled combs for her hair",
+        "A velvet winter cloak",
+        "A pair of embroidered silk gloves",
+        "A matching pair of Fall Guys bean costumes"
+      ]
+    },
+    {
+      "q": "In Barbara Robinson’s hilarious book \"The Best Christmas Pageant Ever,\" what is the last name of the six unruly siblings who take over the church pageant?",
+      "a": "The Herdmans",
+      "choices": [
+        "The Herdmans",
+        "The Bradleys",
+        "The Penderwicks",
+        "The Madrigals after Casita starts tossing ornaments"
+      ]
+    },
+    {
+      "q": "In C.S. Lewis’s \"The Lion, the Witch and the Wardrobe,\" what curse has the White Witch placed on Narnia?",
+      "a": "It is always winter, but never Christmas",
+      "choices": [
+        "It is always winter, but never Christmas",
+        "Snow falls upward and melts before midnight",
+        "Every clock stops on December 24",
+        "Everyone has to wait in line at Zootopia’s sloth-run DMV"
+      ]
+    },
+    {
+      "q": "In \"The Lion, the Witch and the Wardrobe,\" what magical gift does Father Christmas give to Lucy Pevensie?",
+      "a": "A bottle of healing cordial and a small dagger",
+      "choices": [
+        "A bottle of healing cordial and a small dagger",
+        "A silver compass and a warm fur cloak",
+        "An ivory hunting horn and a quiver of arrows",
+        "Toothless’s spare tail fin from How to Train Your Dragon"
+      ]
+    },
+    {
+      "q": "In Margery Williams’s \"The Velveteen Rabbit,\" how does the wise Skin Horse say a toy becomes truly \"Real\"?",
+      "a": "When a child loves it for a long, long time",
+      "choices": [
+        "When a child loves it for a long, long time",
+        "When a star shines through the nursery window on Christmas Eve",
+        "When it is sewn with golden thread by a master toymaker",
+        "When Mickey Mouse waves a giant foam glove at it"
+      ]
+    },
+    {
+      "q": "What makes Raymond Briggs’s classic Christmas picture book \"The Snowman\" especially unusual compared to most storybooks?",
+      "a": "It tells the entire story in pictures with no words",
+      "choices": [
+        "It tells the entire story in pictures with no words",
+        "Every page is printed on dark blue paper with white ink",
+        "It is written backward from Christmas night to morning",
+        "Every speech bubble just says \"Tra-la-laa!\" in giant comic letters"
+      ]
+    },
+    {
+      "q": "In the picture book \"Olive, the Other Reindeer,\" what kind of animal is Olive?",
+      "a": "A small dog",
+      "choices": [
+        "A small dog",
+        "A baby caribou",
+        "A snowy owl",
+        "Snoopy pretending to be a World War I flying reindeer"
+      ]
+    },
+    {
+      "q": "In Matt Haig’s adventure novel \"A Boy Called Christmas,\" what loyal little animal travels north with Nikolas to search for Elfhelm?",
+      "a": "A pet mouse named Miika",
+      "choices": [
+        "A pet mouse named Miika",
+        "A snowy fox named Pip",
+        "A tiny robin named Tinsel",
+        "Heihei the rooster pecking at a snowflake"
+      ]
+    },
+    {
+      "q": "In Louisa May Alcott’s \"Little Women,\" what generous thing do the four March sisters do on Christmas morning?",
+      "a": "They carry their Christmas breakfast to a poor neighbor family",
+      "choices": [
+        "They carry their Christmas breakfast to a poor neighbor family",
+        "They trade their new winter boots for firewood",
+        "They knit scarves for every child at the local schoolhouse",
+        "They launch Judy Hopps’s carrot recorder down the chimney"
+      ]
+    },
+    {
+      "q": "In \"Harry Potter and the Sorcerer’s Stone,\" what extraordinary magical heirloom does Harry receive anonymously on his first Christmas at Hogwarts?",
+      "a": "His father’s Invisibility Cloak",
+      "choices": [
+        "His father’s Invisibility Cloak",
+        "The Marauder’s Map",
+        "A Nimbus Two Thousand broomstick",
+        "Maui’s giant magical fishhook from Moana"
+      ]
+    },
+    {
+      "q": "In the Brothers Grimm fairy tale \"The Elves and the Shoemaker,\" how do the grateful shoemaker and his wife thank the tiny elves who secretly make shoes for them?",
+      "a": "They sew tiny new clothes and shoes for the elves",
+      "choices": [
+        "They sew tiny new clothes and shoes for the elves",
+        "They bake a towering spiced plum cake on the workbench",
+        "They leave a pouch of shiny gold coins beside the leather",
+        "They build a miniature Lego spaceship with a double-decker couch"
       ]
     }
   ],
   "northpole": [
     {
-      "q": "What helpers build all the toys in Santa’s workshop?",
-      "a": "Elves",
+      "q": "If you stood directly at the Geographic North Pole, what would actually be underneath your boots?",
+      "a": "Thick shifting sea ice over the Arctic Ocean",
       "choices": [
-        "Elves",
-        "Orna-mints!",
-        "A dreidel",
-        "A lightsaber from Star Wars"
+        "Thick shifting sea ice over the Arctic Ocean",
+        "A frozen mountain peak covered in granite",
+        "A giant island made of volcanic rock",
+        "A giant bouncy Fall Guys slime platform"
       ]
     },
     {
-      "q": "What is the name of the famous ballet often performed at Christmas time?",
-      "a": "The Nutcracker",
+      "q": "How many sunrises and sunsets does the Geographic North Pole experience in an entire year?",
+      "a": "One sunrise and one sunset",
       "choices": [
-        "The Nutcracker",
-        "Uncle Drosselmeyer",
-        "Old Man Marley",
-        "Garfield complaining about Mondays"
+        "One sunrise and one sunset",
+        "Twelve sunrises and twelve sunsets",
+        "Zero sunrises and zero sunsets",
+        "Three hundred sixty-five, because Donald Duck keeps bumping the light switch"
       ]
     },
     {
-      "q": "What shiny silver strands are often draped on Christmas trees?",
-      "a": "Tinsel",
+      "q": "Why would Santa’s polar bear neighbors at the North Pole never meet wild penguins?",
+      "a": "Wild penguins live in the Southern Hemisphere, not the Arctic",
       "choices": [
-        "Tinsel",
-        "A tree skirt",
-        "January (January 5th / 6th)!",
-        "A Diamond Pickaxe from Minecraft"
+        "Wild penguins live in the Southern Hemisphere, not the Arctic",
+        "Penguins hibernate underground every December",
+        "Penguins migrate to the equator before winter starts",
+        "Penguins are too busy competing in Rocket League tournaments"
       ]
     },
     {
-      "q": "What do you put on the very top of a Christmas tree? (Name one common topper)",
-      "a": "A star or an angel",
+      "q": "What are the shimmering green, pink, and purple ribbons of light often seen dancing across the Arctic winter sky called?",
+      "a": "The Aurora Borealis",
       "choices": [
-        "A star or an angel",
-        "Tinsel",
-        "Ornaments (baubles)",
-        "A Spider-Man web shooter"
+        "The Aurora Borealis",
+        "The Winter Solstice Rings",
+        "The Polar Mirage",
+        "Splatoon’s ultimate sky-inking Turf War"
       ]
     },
     {
-      "q": "What color are the berries on a holly branch?",
-      "a": "Red",
+      "q": "Which real scientific fact about reindeer suggests that Santa’s antlered sleigh team in December is most likely female?",
+      "a": "Female reindeer keep their antlers through winter, while males shed theirs earlier",
       "choices": [
-        "Red",
-        "Black",
-        "Snow white",
-        "SpongeBob SquarePants Yellow"
+        "Female reindeer keep their antlers through winter, while males shed theirs earlier",
+        "Only female reindeer can see in the dark during blizzards",
+        "Male reindeer refuse to travel south of the Arctic Circle",
+        "Male reindeer are busy training dragons with Hiccup on Berk"
       ]
     },
     {
-      "q": "What are the three traditional colors of Christmas?",
-      "a": "Red, green, and gold (or white)",
+      "q": "How many sides or points does a classic natural snowflake crystal always have?",
+      "a": "Six",
       "choices": [
-        "Red, green, and gold (or white)",
-        "Crimson red",
-        "Emerald green",
-        "Mario Mushroom Red-and-Polka-Dot"
+        "Six",
+        "Five",
+        "Eight",
+        "Forty-two, according to Professor Poopypants’s Snowflake-O-Matic"
       ]
     },
     {
-      "q": "What festive ring of evergreen branches is hung on front doors?",
-      "a": "A wreath",
+      "q": "In 1900, Austrian inventor Erwin Perzy accidentally created the first snow globe while trying to improve what everyday object?",
+      "a": "A brighter surgical lamp",
       "choices": [
-        "A wreath",
-        "A silver sleigh bell",
-        "A star tree topper",
-        "A Mario Kart Blue Shell"
+        "A brighter surgical lamp",
+        "A glass pocket compass",
+        "A miniature weather barometer",
+        "Wallace’s automated crackers-and-Wensleydale launcher"
       ]
     },
     {
-      "q": "In what month is Christmas celebrated?",
-      "a": "December",
+      "q": "When shimmering Christmas tinsel was first invented in Germany around 1610, what precious material was hammered into thin strands to make it?",
+      "a": "Real silver",
       "choices": [
-        "December",
-        "January 1st",
-        "March",
-        "Whenever Taylor Swift drops a surprise album"
+        "Real silver",
+        "Spun glass",
+        "Polished tin",
+        "Shiny treasure stolen from Tamatoa’s shell in Moana"
       ]
     },
     {
-      "q": "What date is Christmas Eve?",
-      "a": "December 24th",
+      "q": "In which country did traditional wooden soldier nutcrackers originate as symbols of good luck and protection?",
+      "a": "Germany",
       "choices": [
-        "December 24th",
-        "December 26th",
-        "December 25th",
-        "The 32nd of Nevuary"
+        "Germany",
+        "Norway",
+        "Switzerland",
+        "Zootopia’s Tundra Town"
       ]
     },
     {
-      "q": "What do people call a group of singers going door-to-door singing Christmas songs?",
-      "a": "Carolers",
+      "q": "On a Hanukkah menorah (hanukkiah), what is the name of the ninth \"helper\" candle used to light the other eight?",
+      "a": "The shamash",
       "choices": [
-        "Carolers",
-        "New Year’s Eve",
-        "A candy cane",
-        "A Minecraft Enchanted Golden Apple"
+        "The shamash",
+        "The dreidel",
+        "The latke",
+        "The Fire-Breath Torch from Wings of Fire"
       ]
     },
     {
-      "q": "What clear glass dome filled with water and fake snow swirls when you shake it?",
-      "a": "A snow globe",
+      "q": "During Hanukkah, children play a traditional game with a four-sided spinning top called a dreidel. How many nights does Hanukkah last?",
+      "a": "Eight nights",
       "choices": [
-        "A snow globe",
-        "Orna-mints!",
-        "A dreidel",
-        "A Diamond Pickaxe from Minecraft"
+        "Eight nights",
+        "Seven nights",
+        "Twelve nights",
+        "Ninety-nine nights if Jerry keeps hiding the spinning top from Tom"
       ]
     },
     {
-      "q": "What colorful paper do you use to hide presents before putting them under the tree?",
-      "a": "Wrapping paper",
+      "q": "During Kwanzaa, families light seven candles in a wooden candle holder called a kinara. What three colors are the seven candles?",
+      "a": "Three red, one black, and three green",
       "choices": [
-        "Wrapping paper",
-        "Silver",
-        "Black",
-        "Fortnite Storm Purple"
+        "Three red, one black, and three green",
+        "Three gold, one white, and three blue",
+        "Three red, one yellow, and three white",
+        "Neon pink, lime slime, and Lego-brick yellow"
       ]
     },
     {
-      "q": "What sticky item do you need alongside scissors to wrap a Christmas present?",
-      "a": "Tape",
+      "q": "Kwanzaa is celebrated for seven days every year starting right after Christmas. On which dates does it begin and end?",
+      "a": "December 26 to January 1",
       "choices": [
-        "Tape",
-        "Tinsel",
-        "Ornaments (baubles)",
-        "A MrBeast Feastables bar"
+        "December 26 to January 1",
+        "December 24 to December 30",
+        "December 25 to December 31",
+        "Whenever Charlie Brown finally kicks Lucy’s football"
       ]
     },
     {
-      "q": "What curly or fluffy decoration do you stick on top of a wrapped present?",
-      "a": "A bow (or ribbon)",
+      "q": "If you add up every single gift mentioned across all twelve verses of \"The Twelve Days of Christmas,\" how many gifts do you get in total?",
+      "a": "364 gifts",
       "choices": [
-        "A bow (or ribbon)",
-        "New Year’s Eve",
-        "A candy cane",
-        "A Fortnite Battle Bus"
+        "364 gifts",
+        "78 gifts",
+        "144 gifts",
+        "9,000 fist bumps from Baymax (\"Ba-la-la-la-la\")"
       ]
     },
     {
-      "q": "What tiny glass or plastic balls are hung on Christmas tree branches?",
-      "a": "Ornaments (baubles)",
+      "q": "In \"The Twelve Days of Christmas,\" the \"five golden rings\" are given on Day 5 and repeated every day through Day 12. How many golden rings is that altogether?",
+      "a": "40 golden rings",
       "choices": [
-        "Ornaments (baubles)",
-        "Snow!",
-        "Christmas lights (string lights)",
-        "A MrBeast Feastables bar"
+        "40 golden rings",
+        "25 golden rings",
+        "60 golden rings",
+        "Zero, because Mr. Snake already swallowed them all"
       ]
     },
     {
-      "q": "What is the short abbreviation for Christmas that uses the Greek letter \"X\"?",
-      "a": "Xmas",
+      "q": "If Santa’s sleigh cruises at 600 miles per hour without stopping, how many miles does it travel in 45 minutes?",
+      "a": "450 miles",
       "choices": [
-        "Xmas",
-        "Frosted Flakes (or Ice Krispies)!",
-        "The North Pole!",
-        "A Spider-Man web shooter"
+        "450 miles",
+        "300 miles",
+        "480 miles",
+        "Just far enough for Goofy to yell \"Ya-hoo-hoo-hooey!\""
       ]
     },
     {
-      "q": "What day of the year is Christmas Day?",
-      "a": "December 25th",
+      "q": "How did the famous NORAD Tracks Santa tradition accidentally begin in 1955?",
+      "a": "A newspaper ad misprinted Santa’s phone number as a military command center",
       "choices": [
-        "December 25th",
-        "February",
-        "December 21st",
-        "Minecraft Update Day"
+        "A newspaper ad misprinted Santa’s phone number as a military command center",
+        "An airline pilot spotted reindeer on a radar screen over Alaska",
+        "A weather balloon drifted straight into the North Pole workshop",
+        "Paddington accidentally dialed a top-secret hotline while looking for marmalade"
       ]
     },
     {
-      "q": "How many days are there between December 1st and December 25th?",
-      "a": "24 days",
+      "q": "What clever official postal code did Canada Post create for letters addressed to Santa Claus at the North Pole?",
+      "a": "H0H 0H0",
       "choices": [
-        "24 days",
-        "6",
-        "24",
-        "Zero — the Grinch ate the numbers"
+        "H0H 0H0",
+        "N0P 0L3",
+        "S4N 7A0",
+        "SNO 0PY"
       ]
     },
     {
-      "q": "What is the famous name for the Friday right after Thanksgiving when holiday shopping starts?",
-      "a": "Black Friday",
+      "q": "In the 1800s, gingerbread houses became a huge holiday hit in Germany after the Brothers Grimm published which fairy tale?",
+      "a": "Hansel and Gretel",
       "choices": [
-        "Black Friday",
-        "A jack-in-the-box (or music box)",
-        "A Christmas card",
-        "A Minecraft Enchanted Golden Apple"
+        "Hansel and Gretel",
+        "Rumpelstiltskin",
+        "Snow White",
+        "The Bad Guys’ Guide to Baking Without Getting Caught"
       ]
     },
     {
-      "q": "What silly Christmas clothing item is covered in wild holiday patterns, bells, and pom-poms?",
-      "a": "An ugly Christmas sweater!",
+      "q": "In 1882, Edward H. Johnson—a business partner of Thomas Edison—amazed New York City by creating the very first what?",
+      "a": "Electrically lit Christmas tree",
       "choices": [
-        "An ugly Christmas sweater!",
-        "A nutcracker soldier",
-        "A golden ornament",
-        "A Mario Kart Blue Shell"
+        "Electrically lit Christmas tree",
+        "Mechanical skating Santa display",
+        "Automated candy cane wrapper",
+        "Super Smash Bros tournament on a Victorian telegraph"
       ]
     },
     {
-      "q": "Christmas Riddle: What kind of music do elves love to listen to while wrapping presents?",
-      "a": "Wrap music!",
+      "q": "The bright red poinsettia plant is native to Mexico and was named after Joel Roberts Poinsett, who introduced it to the United States. What was his job?",
+      "a": "The first U.S. Minister (ambassador) to Mexico",
       "choices": [
-        "Wrap music!",
-        "A nutcracker soldier",
-        "A golden ornament",
-        "A SpongeBob bubble wand"
+        "The first U.S. Minister (ambassador) to Mexico",
+        "A famous sea captain from Boston",
+        "The head gardener at the White House",
+        "Isabela Madrigal’s botanical rival from Encanto"
       ]
     },
     {
-      "q": "Christmas Riddle: What do you call a snowman with a six-pack?",
-      "a": "An abdominal snowman!",
+      "q": "Which day in December is the Winter Solstice, marking the shortest day and longest night of the year in the Northern Hemisphere?",
+      "a": "December 21",
       "choices": [
-        "An abdominal snowman!",
-        "A wooden sled",
-        "Elves",
-        "A Spider-Man web shooter"
+        "December 21",
+        "December 1",
+        "December 25",
+        "The day Mickey Mouse finally remembers where he parked Pluto’s sled"
       ]
     },
     {
-      "q": "Christmas Riddle: What do snowmen eat for breakfast?",
-      "a": "Frosted Flakes (or Ice Krispies)!",
+      "q": "In the United Kingdom, Canada, and Australia, what is December 26 called, named after the tradition of giving gift boxes to workers and people in need?",
+      "a": "Boxing Day",
       "choices": [
-        "Frosted Flakes (or Ice Krispies)!",
-        "A sled (like a Flexible Flyer)",
-        "The Polar Express",
-        "A Roblox gift card with 0 Robux"
+        "Boxing Day",
+        "Wrapping Day",
+        "Second Christmas",
+        "Leftover Cookie Guarding Day with Captain Underpants"
       ]
     },
     {
-      "q": "Christmas Riddle: What falls at the North Pole all winter long but never gets hurt?",
-      "a": "Snow!",
+      "q": "Christmas Riddle: What stands in the living room covered in needles all December, yet can never sew a single button?",
+      "a": "A Christmas tree",
       "choices": [
-        "Snow!",
-        "A peppermint stick",
-        "A snow globe",
-        "A Minecraft Enchanted Golden Apple"
+        "A Christmas tree",
+        "A holiday cactus",
+        "A pine wreath",
+        "A hedgehog trying to hide in Charlie Brown’s backyard"
       ]
     },
     {
-      "q": "Christmas Riddle: Where do snowmen keep their money?",
-      "a": "In a snowbank!",
+      "q": "Christmas Riddle: What falls softly at the North Pole, never gets a single bruise, and vanishes the moment the sun warms it up?",
+      "a": "Snow",
       "choices": [
-        "In a snowbank!",
-        "Finland",
-        "The Arctic Circle",
-        "The Nether in Minecraft"
-      ]
-    },
-    {
-      "q": "Christmas Riddle: What do you get if you cross a snowman and a shark?",
-      "a": "Frostbite!",
-      "choices": [
-        "Frostbite!",
-        "A holly branch",
-        "A wreath",
-        "A Poké Ball"
-      ]
-    },
-    {
-      "q": "Christmas Riddle: Why is Santa so good at karate?",
-      "a": "Because he has a black belt!",
-      "choices": [
-        "Because he has a black belt!",
-        "Because he was feeling crummy!",
-        "All (or Men)",
-        "A MrBeast Feastables bar"
-      ]
-    },
-    {
-      "q": "Christmas Riddle: What do you call an elf who sings?",
-      "a": "A wrapper (or Elvis)!",
-      "choices": [
-        "A wrapper (or Elvis)!",
-        "Wrap music!",
-        "Orna-mints!",
-        "A lightsaber from Star Wars"
-      ]
-    },
-    {
-      "q": "Christmas Riddle: What is a Christmas tree’s favorite candy?",
-      "a": "Orna-mints!",
-      "choices": [
-        "Orna-mints!",
-        "A wreath",
-        "Black Friday",
-        "A Squidward clarinet solo"
-      ]
-    },
-    {
-      "q": "Christmas Riddle: Why did the gingerbread man go to the doctor?",
-      "a": "Because he was feeling crummy!",
-      "choices": [
-        "Because he was feeling crummy!",
-        "All (or Men)",
-        "Water",
-        "A Squidward clarinet solo"
-      ]
-    },
-    {
-      "q": "What bright red-and-white striped pole marks the center of Santa’s village in cartoons?",
-      "a": "The North Pole!",
-      "choices": [
-        "The North Pole!",
-        "A string of tinsel",
-        "A poinsettia",
-        "A Minion’s pair of goggles"
-      ]
-    },
-    {
-      "q": "What cozy spot in a house is where stockings are hung and Santa arrives?",
-      "a": "The fireplace",
-      "choices": [
-        "The fireplace",
-        "The Arctic Circle",
-        "Chicago, Illinois",
-        "Tatooine in Star Wars"
-      ]
-    },
-    {
-      "q": "What festive string of tiny glowing bulbs is wrapped around trees and rooflines?",
-      "a": "Christmas lights (string lights)",
-      "choices": [
-        "Christmas lights (string lights)",
-        "New Year’s Eve",
-        "A candy cane",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "What round, shiny holiday bells are named after the vehicle Santa rides in?",
-      "a": "Sleigh bells",
-      "choices": [
-        "Sleigh bells",
-        "January (January 5th / 6th)!",
-        "A string of tinsel",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "What winter holiday celebrated for 8 nights uses a nine-branched candelabrum called a menorah?",
-      "a": "Hanukkah",
-      "choices": [
-        "Hanukkah",
-        "All (or Men)",
-        "Water",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "What seven-day cultural holiday starting December 26th celebrates African heritage with a kinara?",
-      "a": "Kwanzaa",
-      "choices": [
-        "Kwanzaa",
-        "A nutcracker soldier",
-        "A golden ornament",
-        "A lightsaber from Star Wars"
-      ]
-    },
-    {
-      "q": "What is the spinning four-sided top played with during Hanukkah called?",
-      "a": "A dreidel",
-      "choices": [
-        "A dreidel",
-        "The Polar Express",
-        "A snow globe",
-        "A glowing LEGO brick you accidentally step on"
-      ]
-    },
-    {
-      "q": "What is the famous saying \"Peace on Earth, Goodwill to...\"?",
-      "a": "All (or Men)",
-      "choices": [
-        "All (or Men)",
-        "Hanukkah",
-        "A tree skirt",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "What musical toy has a crank you turn to hear a holiday tune while a figurine pops out?",
-      "a": "A jack-in-the-box (or music box)",
-      "choices": [
-        "A jack-in-the-box (or music box)",
-        "Tree sap (pine resin)",
-        "A red stocking",
-        "A Spider-Man web shooter"
-      ]
-    },
-    {
-      "q": "What wooden winter toy glides on two runners and has been a classic Christmas gift for over 100 years?",
-      "a": "A sled (like a Flexible Flyer)",
-      "choices": [
-        "A sled (like a Flexible Flyer)",
-        "A jack-in-the-box (or music box)",
-        "A Christmas card",
-        "A Minion’s pair of goggles"
-      ]
-    },
-    {
-      "q": "What classic toy train set is often built on a circular track right around the bottom of a Christmas tree?",
-      "a": "A model train set",
-      "choices": [
-        "A model train set",
-        "Sleigh bells",
-        "New Year’s Eve",
-        "A lightsaber from Star Wars"
-      ]
-    },
-    {
-      "q": "What fabric circle goes around the base of a Christmas tree to catch falling pine needles?",
-      "a": "A tree skirt",
-      "choices": [
-        "A tree skirt",
-        "A wreath",
-        "Black Friday",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "What tiny metal hooks are used to hang ornaments on a Christmas tree?",
-      "a": "Ornament hooks",
-      "choices": [
-        "Ornament hooks",
-        "A silver sleigh bell",
-        "A star tree topper",
-        "A Nintendo Switch with 1% battery"
-      ]
-    },
-    {
-      "q": "What sticky, sweet-smelling sap comes out of real pine Christmas trees?",
-      "a": "Tree sap (pine resin)",
-      "choices": [
-        "Tree sap (pine resin)",
-        "A wooden sled",
-        "Elves",
-        "A Minion’s pair of goggles"
-      ]
-    },
-    {
-      "q": "What do you put in the stand of a real Christmas tree every day to keep it fresh and green?",
-      "a": "Water",
-      "choices": [
-        "Water",
-        "Orna-mints!",
-        "A dreidel",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "What holiday greeting card is mailed to friends and family in December?",
-      "a": "A Christmas card",
-      "choices": [
-        "A Christmas card",
-        "Tree sap (pine resin)",
-        "A red stocking",
-        "A Minecraft Enchanted Golden Apple"
-      ]
-    },
-    {
-      "q": "What is the name of the famous red-suited toy soldier that cracks walnuts in its mouth?",
-      "a": "A Nutcracker",
-      "choices": [
-        "A Nutcracker",
-        "The Sugar Plum Fairy",
-        "Tiny Tim",
-        "Patrick Star"
-      ]
-    },
-    {
-      "q": "What magical North Pole vehicle runs on tracks and takes kids to see Santa?",
-      "a": "The Polar Express",
-      "choices": [
-        "The Polar Express",
-        "A golden ornament",
-        "Tinsel",
-        "A SpongeBob bubble wand"
-      ]
-    },
-    {
-      "q": "What do we call the night of December 31st, just six days after Christmas?",
-      "a": "New Year’s Eve",
-      "choices": [
-        "New Year’s Eve",
-        "A red stocking",
-        "A pair of mittens",
-        "A Roblox gift card with 0 Robux"
-      ]
-    },
-    {
-      "q": "If you count down the \"12 Days of Christmas\" starting on December 25th, what month do they end in?",
-      "a": "January (January 5th / 6th)!",
-      "choices": [
-        "January (January 5th / 6th)!",
-        "New Year’s Eve",
-        "A candy cane",
-        "A Roblox gift card with 0 Robux"
+        "Snow",
+        "Icicles",
+        "Frost",
+        "Toothless’s extra plasma-blast marshmallow"
       ]
     }
   ]

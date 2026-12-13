@@ -15,7 +15,7 @@ import {
   getTournamentProgress,
   recomputeStatuses,
 } from './bracket.js';
-import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=5';
+import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=7';
 import { CategoryWheel } from './wheel.js';
 import { sound, FUNNY_MISS_MODES } from './sound.js?v=6';
 
@@ -699,7 +699,7 @@ function confirmResetTournament() {
   saveState();
   selectInitialMatch();
   renderAll();
-  showToast('🎄 Tournament reset! All 400 questions & lifelines refreshed.');
+  showToast('🎄 Tournament reset! All 200 questions & lifelines refreshed.');
 }
 
 // ==================== Rendering ====================
