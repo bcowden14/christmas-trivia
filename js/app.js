@@ -239,9 +239,22 @@ function bindEvents() {
     }
   });
 
-  document.getElementById('btn-toggle-answer').addEventListener('click', () => {
-    liveRound.answerVisible = !liveRound.answerVisible;
-    renderQuestionArea();
+  document.getElementById('btn-toggle-answer').addEventListener('click', openAnswerRevealModal);
+
+  // Dramatic Answer Reveal modal controls
+  document.getElementById('gift-box-stage').addEventListener('click', triggerImmediateReveal);
+  document.getElementById('btn-reveal-close').addEventListener('click', closeAnswerRevealModal);
+  document.getElementById('btn-reveal-close-x').addEventListener('click', closeAnswerRevealModal);
+  document.getElementById('btn-reveal-correct').addEventListener('click', () => {
+    closeAnswerRevealModal();
+    handleCorrectAnswer();
+  });
+  document.getElementById('btn-reveal-missed').addEventListener('click', () => {
+    closeAnswerRevealModal();
+    handleMissedAnswer();
+  });
+  document.getElementById('answer-reveal-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'answer-reveal-modal') closeAnswerRevealModal();
   });
 
   // Judging buttons (Sudden Death: First to miss loses!)
@@ -660,13 +673,110 @@ function renderQuestionArea() {
     const ansBtn = document.getElementById('btn-toggle-answer');
     ansEl.textContent = liveRound.currentQuestion.a;
     ansEl.classList.toggle('hidden', !liveRound.answerVisible);
-    ansBtn.textContent = liveRound.answerVisible ? '🙈 Hide Answer' : '👁️ Show Answer';
+    ansBtn.textContent = liveRound.answerVisible ? '🎁 Reveal Answer Again' : '🎁 Reveal Answer!';
   } else {
     qBox.classList.add('hidden');
     customBox.classList.remove('hidden');
     document.getElementById('custom-cat-name').textContent = liveRound.selectedCategory.name;
     document.getElementById('custom-player-label').textContent = formatStudent(activeNum);
   }
+}
+
+// ==================== Dramatic Answer Reveal Modal ====================
+let revealTimer = null;
+
+function openAnswerRevealModal() {
+  if (!liveRound.currentQuestion || !liveRound.matchId) return;
+  const match = appData.tournament.matches[liveRound.matchId];
+  if (!match) return;
+
+  const activeNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
+  const modal = document.getElementById('answer-reveal-modal');
+  const card = modal.querySelector('.reveal-modal-card');
+  const suspense = document.getElementById('reveal-suspense');
+  const answerStage = document.getElementById('reveal-answer-stage');
+  const confetti = document.getElementById('reveal-confetti');
+
+  // Populate modal content
+  const cat = liveRound.selectedCategory;
+  document.getElementById('reveal-cat-pill').textContent = cat
+    ? `${cat.icon || '🎄'} ${cat.name}`
+    : '🎄 Christmas Trivia';
+  document.getElementById('reveal-question-echo').textContent = liveRound.currentQuestion.q;
+  document.getElementById('reveal-answer-text').textContent = liveRound.currentQuestion.a;
+  document.getElementById('reveal-player-name').textContent = formatStudent(activeNum);
+
+  // Reset to Phase 1 (shaking gift box + drumroll)
+  clearTimeout(revealTimer);
+  card.classList.remove('revealed');
+  suspense.classList.remove('hidden');
+  answerStage.classList.add('hidden');
+  confetti.innerHTML = '';
+
+  modal.classList.remove('hidden');
+  sound.playDrumroll(1100);
+
+  revealTimer = setTimeout(() => {
+    finishAnswerReveal();
+  }, 1150);
+}
+
+function triggerImmediateReveal() {
+  if (revealTimer) {
+    clearTimeout(revealTimer);
+    revealTimer = null;
+    finishAnswerReveal();
+  }
+}
+
+function finishAnswerReveal() {
+  revealTimer = null;
+  const modal = document.getElementById('answer-reveal-modal');
+  if (modal.classList.contains('hidden')) return;
+
+  const card = modal.querySelector('.reveal-modal-card');
+  const suspense = document.getElementById('reveal-suspense');
+  const answerStage = document.getElementById('reveal-answer-stage');
+
+  suspense.classList.add('hidden');
+  answerStage.classList.remove('hidden');
+  card.classList.add('revealed');
+
+  liveRound.answerVisible = true;
+  renderQuestionArea();
+
+  sound.playRevealTaDa();
+  spawnRevealConfetti();
+}
+
+function spawnRevealConfetti() {
+  const container = document.getElementById('reveal-confetti');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const icons = ['✨', '❄️', '⭐', '🎄', '🔔', '🎁', '🌟'];
+  const count = 24;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'confetti-piece';
+    el.textContent = icons[i % icons.length];
+    const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+    const dist = 130 + Math.random() * 190;
+    const tx = Math.round(Math.cos(angle) * dist);
+    const ty = Math.round(Math.sin(angle) * dist);
+    const rot = Math.round((Math.random() - 0.5) * 540);
+    el.style.setProperty('--tx', `${tx}px`);
+    el.style.setProperty('--ty', `${ty}px`);
+    el.style.setProperty('--rot', `${rot}deg`);
+    el.style.animationDelay = `${(Math.random() * 0.12).toFixed(2)}s`;
+    container.appendChild(el);
+  }
+}
+
+function closeAnswerRevealModal() {
+  clearTimeout(revealTimer);
+  revealTimer = null;
+  document.getElementById('answer-reveal-modal').classList.add('hidden');
 }
 
 function renderReadyQueue() {

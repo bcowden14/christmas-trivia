@@ -1492,3 +1492,251 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== Dramatic Answer Reveal Modal ==================== */
+.reveal-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  background: radial-gradient(circle at 50% 0%, #1c4c35 0%, #0d261a 72%);
+  border-radius: var(--radius-xl);
+  border: 3px solid var(--gold-400);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 40px rgba(229, 184, 66, 0.28);
+  overflow: hidden;
+  color: var(--snow-50);
+  animation: modalEntrance 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.08);
+}
+
+@keyframes modalEntrance {
+  0% { opacity: 0; transform: scale(0.84) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Rotating golden spotlight beams behind the answer */
+.reveal-spotlight {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 900px;
+  height: 900px;
+  margin-left: -450px;
+  margin-top: -450px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(245, 214, 123, 0.14) 0deg 12deg,
+    transparent 12deg 30deg
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  animation: spotlightSpin 18s linear infinite;
+}
+
+.reveal-modal-card.revealed .reveal-spotlight {
+  opacity: 1;
+}
+
+@keyframes spotlightSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.reveal-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 1.35rem;
+  opacity: 0;
+  animation: confettiBurst 1.35s cubic-bezier(0.16, 0.88, 0.26, 1) forwards;
+}
+
+@keyframes confettiBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+  }
+}
+
+.reveal-header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 10px;
+}
+
+.reveal-cat-pill {
+  background: rgba(255, 253, 248, 0.14);
+  border: 1px solid rgba(245, 214, 123, 0.45);
+  color: var(--gold-300);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.reveal-close-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 253, 248, 0.25);
+  background: rgba(255, 253, 248, 0.1);
+  color: var(--snow-50);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.reveal-close-x:hover {
+  background: rgba(255, 253, 248, 0.22);
+  transform: scale(1.08);
+}
+
+.reveal-body {
+  position: relative;
+  z-index: 4;
+  padding: 6px 28px 28px;
+  text-align: center;
+}
+
+.reveal-question-echo {
+  margin: 0 0 22px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: rgba(255, 253, 248, 0.85);
+}
+
+/* Phase 1: Shaking Gift Box */
+.reveal-suspense {
+  padding: 18px 0 12px;
+}
+
+.gift-box-stage {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gift-glow {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 214, 123, 0.65), transparent 70%);
+  animation: glowPulse 0.45s ease-in-out infinite alternate;
+}
+
+.gift-emoji {
+  position: relative;
+  z-index: 2;
+  font-size: 5.4rem;
+  line-height: 1;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+  animation: giftRattle 0.42s ease-in-out infinite;
+}
+
+@keyframes giftRattle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.08, 0.94) rotate(-11deg); }
+  45% { transform: scale(0.95, 1.08) rotate(11deg); }
+  70% { transform: scale(1.06, 0.96) rotate(-7deg); }
+  88% { transform: scale(1.02, 1.04) rotate(5deg); }
+}
+
+@keyframes glowPulse {
+  from { transform: scale(0.9); opacity: 0.55; }
+  to { transform: scale(1.25); opacity: 1; }
+}
+
+.suspense-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold-300);
+  letter-spacing: 0.01em;
+}
+
+/* Phase 2: Dramatic Answer Reveal */
+.reveal-answer-stage {
+  animation: dramaticPop 0.52s cubic-bezier(0.18, 1.25, 0.32, 1) forwards;
+}
+
+@keyframes dramaticPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotateX(-35deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.05) rotateX(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg);
+  }
+}
+
+.reveal-kicker {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold-300);
+}
+
+.reveal-answer-text {
+  background: linear-gradient(180deg, var(--snow-50) 0%, var(--snow-100) 100%);
+  color: var(--pine-950);
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.3;
+  padding: 24px 26px;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--gold-400);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), 0 0 28px rgba(245, 214, 123, 0.45);
+  margin-bottom: 22px;
+}
+
+.reveal-judge-prompt {
+  margin: 0 0 14px;
+  font-size: 1.02rem;
+  color: rgba(255, 253, 248, 0.92);
+}
+
+.reveal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

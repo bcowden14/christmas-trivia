@@ -469,6 +469,82 @@ class SoundManager {
       osc.stop(start + d + 0.04);
     });
   }
+
+  /** Building suspense drumroll before revealing the trivia answer */
+  playDrumroll(durationMs = 1050) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const totalSec = durationMs / 1000;
+    const hits = 14;
+
+    for (let i = 0; i < hits; i++) {
+      const progress = i / hits;
+      const t = now + progress * totalSec;
+      const vol = 0.035 + progress * 0.11; // crescendo!
+
+      // Snare-like filtered noise tap
+      this.playNoiseBurst(ctx, t, 0.055, 1100 + progress * 700, 'bandpass', vol, 2.2);
+
+      // Subtle low timpani body
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(120 + progress * 45, t);
+      osc.frequency.exponentialRampToValueAtTime(75, t + 0.055);
+      gain.gain.setValueAtTime(vol * 0.9, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.065);
+    }
+  }
+
+  /** Dramatic bright game-show "TA-DA!" chord + sleigh bell burst on answer reveal */
+  playRevealTaDa() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    this.playSleighBells(ctx, now, 0.55, 0.09);
+
+    // Quick grace-note pickup into big major 9th festive chord
+    const pickup = ctx.createOscillator();
+    const pGain = ctx.createGain();
+    pickup.type = 'triangle';
+    pickup.frequency.setValueAtTime(392.0, now); // G4
+    pGain.gain.setValueAtTime(0.14, now);
+    pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+    pickup.connect(pGain);
+    pGain.connect(ctx.destination);
+    pickup.start(now);
+    pickup.stop(now + 0.12);
+
+    const chord = [523.25, 659.25, 783.99, 1046.5, 1174.66]; // C5, E5, G5, C6, D6
+    chord.forEach((freq, idx) => {
+      const t = now + 0.09 + idx * 0.02;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = idx < 2 ? 'sawtooth' : 'triangle';
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2400, t);
+
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(idx < 2 ? 0.07 : 0.12, t + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.85);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.9);
+    });
+  }
 }
 
 export const sound = new SoundManager();

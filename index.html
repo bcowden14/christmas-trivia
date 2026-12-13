@@ -160,7 +160,7 @@
               </div>
               <p id="question-text" class="question-text"></p>
               <div class="answer-row">
-                <button id="btn-toggle-answer" class="btn btn-sm btn-outline-dark">👁️ Show Answer</button>
+                <button id="btn-toggle-answer" class="btn btn-sm btn-gold">🎁 Reveal Answer!</button>
                 <p id="answer-text" class="answer-text hidden"></p>
               </div>
             </div>
@@ -338,6 +338,48 @@
           <button id="btn-result-undo" class="btn btn-subtle">↩ Undo Mistake</button>
           <button id="btn-result-bracket" class="btn btn-outline-dark">View Bracket</button>
           <button id="btn-result-next" class="btn btn-evergreen btn-lg">Next Match ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DRAMATIC ANSWER REVEAL MODAL ==================== -->
+  <div id="answer-reveal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reveal-heading">
+    <div class="reveal-modal-card">
+      <div class="reveal-spotlight" aria-hidden="true"></div>
+      <div id="reveal-confetti" class="reveal-confetti" aria-hidden="true"></div>
+
+      <div class="reveal-header">
+        <span id="reveal-cat-pill" class="reveal-cat-pill">🎄 Christmas Trivia</span>
+        <button id="btn-reveal-close-x" class="reveal-close-x" aria-label="Close answer reveal">✕</button>
+      </div>
+
+      <div class="reveal-body">
+        <p id="reveal-question-echo" class="reveal-question-echo"></p>
+
+        <!-- Phase 1: Shaking Gift Box Suspense -->
+        <div id="reveal-suspense" class="reveal-suspense">
+          <div class="gift-box-stage" id="gift-box-stage" title="Click to unwrap immediately!">
+            <div class="gift-emoji">🎁</div>
+            <div class="gift-glow"></div>
+          </div>
+          <p class="suspense-text">🥁 Drumroll please… unwrapping the answer!</p>
+        </div>
+
+        <!-- Phase 2: Dramatic Answer Card -->
+        <div id="reveal-answer-stage" class="reveal-answer-stage hidden">
+          <p class="reveal-kicker" id="reveal-heading">✨ The Correct Answer Is ✨</p>
+          <div id="reveal-answer-text" class="reveal-answer-text"></div>
+
+          <p class="reveal-judge-prompt">
+            Did <strong id="reveal-player-name">#16</strong> get it right?
+          </p>
+
+          <div class="reveal-actions">
+            <button id="btn-reveal-correct" class="btn btn-evergreen btn-lg">✓ Correct!</button>
+            <button id="btn-reveal-missed" class="btn btn-crimson btn-lg">✗ Missed</button>
+            <button id="btn-reveal-close" class="btn btn-subtle">Close</button>
+          </div>
         </div>
       </div>
     </div>
