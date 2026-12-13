@@ -545,6 +545,54 @@ class SoundManager {
       osc.stop(t + 0.9);
     });
   }
+
+  /** Game-show "Ask your Teacher" lifeline activation fanfare + school-bell ring */
+  playLifelineActivated() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+
+    // 1. Bright magical rising sparkle sweep (game-show lifeline activated!)
+    const sweepNotes = [440, 554.37, 659.25, 880, 1108.73, 1318.51]; // A major arpeggio
+    sweepNotes.forEach((freq, idx) => {
+      const t = now + idx * 0.065;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t);
+
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.15, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.4);
+    });
+
+    // 2. Cheerful brassy school-bell double ring right after
+    [0.42, 0.62].forEach((offset) => {
+      const t = now + offset;
+      [1567.98, 2349.32].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+
+        gain.gain.setValueAtTime(i === 0 ? 0.13 : 0.06, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.3);
+      });
+    });
+
+    this.playSleighBells(ctx, now + 0.35, 0.4, 0.06);
+  }
 }
 
 export const sound = new SoundManager();

@@ -17,7 +17,7 @@ import {
 } from './bracket.js';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=5';
 import { CategoryWheel } from './wheel.js';
-import { sound, FUNNY_MISS_MODES } from './sound.js?v=2';
+import { sound, FUNNY_MISS_MODES } from './sound.js?v=6';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
 
@@ -38,6 +38,7 @@ let liveRound = {
   selectedChoiceIndex: null,
   answerVisible: false,
   lastCompletedMatchId: null,
+  activeLifelineStudent: null,
 };
 
 let mcScanInterval = null;
@@ -60,6 +61,9 @@ function loadState() {
         if (!parsed.removedQuestions || typeof parsed.removedQuestions !== 'object') {
           parsed.removedQuestions = {};
         }
+        if (!Array.isArray(parsed.teacherLifelineUsed)) {
+          parsed.teacherLifelineUsed = [];
+        }
         return parsed;
       }
     }
@@ -74,6 +78,7 @@ function loadState() {
     missSoundMode: 'random',
     usedQuestions: {},
     removedQuestions: {},
+    teacherLifelineUsed: [],
   };
 }
 
@@ -264,6 +269,14 @@ function bindEvents() {
       renderQuestionArea();
     }
     showToast('↩ All removed questions restored!');
+  });
+
+  document.getElementById('btn-lifeline-teacher').addEventListener('click', handleUseTeacherLifeline);
+  document.getElementById('btn-lifeline-done').addEventListener('click', closeLifelineModal);
+  document.getElementById('btn-lifeline-close-x').addEventListener('click', closeLifelineModal);
+  document.getElementById('btn-lifeline-refund').addEventListener('click', handleRefundLifeline);
+  document.getElementById('lifeline-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'lifeline-modal') closeLifelineModal();
   });
 
   document.getElementById('btn-toggle-answer').addEventListener('click', openAnswerRevealModal);
@@ -666,6 +679,7 @@ function handleShuffleRoster() {
   }));
 
   appData.tournament = createInitialTournamentState(shuffledStudents);
+  appData.teacherLifelineUsed = [];
   saveState();
   selectInitialMatch();
   renderAll();
@@ -681,10 +695,11 @@ function confirmResetTournament() {
   const existingStudents = appData.tournament.students.map((s) => ({ ...s }));
   appData.tournament = createInitialTournamentState(existingStudents);
   appData.usedQuestions = {};
+  appData.teacherLifelineUsed = [];
   saveState();
   selectInitialMatch();
   renderAll();
-  showToast('🎄 Tournament reset! All 400 questions refreshed.');
+  showToast('🎄 Tournament reset! All 400 questions & lifelines refreshed.');
 }
 
 // ==================== Rendering ====================
@@ -749,11 +764,13 @@ function renderStage() {
   document.getElementById('name-player-a').textContent = sA.name;
   document.getElementById('record-player-a').textContent =
     `${sA.wins}W – ${sA.losses}L • ${sA.losses === 0 ? 'Undefeated' : '1 Loss (Must Win)'}`;
+  updateContenderLifelineBadge('lifeline-badge-a', sA.number);
 
   document.getElementById('num-player-b').textContent = `#${sB.number}`;
   document.getElementById('name-player-b').textContent = sB.name;
   document.getElementById('record-player-b').textContent =
     `${sB.wins}W – ${sB.losses}L • ${sB.losses === 0 ? 'Undefeated' : '1 Loss (Must Win)'}`;
+  updateContenderLifelineBadge('lifeline-badge-b', sB.number);
 
   const cardA = document.getElementById('card-player-a');
   const cardB = document.getElementById('card-player-b');
@@ -821,6 +838,7 @@ function renderQuestionArea() {
 
     const ansEl = document.getElementById('answer-text');
     const ansBtn = document.getElementById('btn-toggle-answer');
+    const lifelineBtn = document.getElementById('btn-lifeline-teacher');
     const skipBtn = document.getElementById('btn-next-question');
     const removeBtn = document.getElementById('btn-remove-question');
 
@@ -832,6 +850,16 @@ function renderQuestionArea() {
       ansBtn.textContent = liveRound.answerVisible ? '🎁 Reveal Answer Again' : '🎁 Reveal Answer!';
       skipBtn.disabled = false;
       removeBtn.disabled = false;
+
+      if (lifelineBtn) {
+        const alreadyUsed = hasUsedTeacherLifeline(activeNum);
+        lifelineBtn.classList.remove('hidden');
+        lifelineBtn.disabled = alreadyUsed || liveRound.mcState !== 'idle';
+        lifelineBtn.textContent = alreadyUsed
+          ? '🍎 Ask your Teacher (Used)'
+          : '🍎 Ask your Teacher (1 Left)';
+      }
+
       renderMcChoices(activeNum);
     } else {
       document.getElementById('question-text').textContent =
@@ -840,6 +868,7 @@ function renderQuestionArea() {
       document.getElementById('mc-result-bar').classList.add('hidden');
       ansEl.classList.add('hidden');
       ansBtn.classList.add('hidden');
+      if (lifelineBtn) lifelineBtn.classList.add('hidden');
       skipBtn.disabled = true;
       removeBtn.disabled = true;
     }
@@ -849,6 +878,90 @@ function renderQuestionArea() {
     document.getElementById('custom-cat-name').textContent = liveRound.selectedCategory.name;
     document.getElementById('custom-player-label').textContent = formatStudent(activeNum);
   }
+}
+
+// ==================== Ask Your Teacher Lifeline ====================
+function hasUsedTeacherLifeline(studentNum) {
+  return Array.isArray(appData.teacherLifelineUsed) && appData.teacherLifelineUsed.includes(studentNum);
+}
+
+function updateContenderLifelineBadge(elId, studentNum) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const used = hasUsedTeacherLifeline(studentNum);
+  el.className = `lifeline-pill ${used ? 'used' : 'available'}`;
+  el.textContent = used ? '🍎 Ask Teacher: Used' : '🍎 Ask Teacher: Ready';
+}
+
+function handleUseTeacherLifeline() {
+  if (!liveRound.matchId || !liveRound.currentQuestion) return;
+  const match = appData.tournament.matches[liveRound.matchId];
+  if (!match) return;
+
+  const activeNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
+  if (hasUsedTeacherLifeline(activeNum)) {
+    showToast(`🍎 ${formatStudent(activeNum)} has already used their Ask your Teacher lifeline!`);
+    return;
+  }
+
+  // Mark as used permanently for the rest of this tournament
+  if (!Array.isArray(appData.teacherLifelineUsed)) {
+    appData.teacherLifelineUsed = [];
+  }
+  appData.teacherLifelineUsed.push(activeNum);
+  liveRound.activeLifelineStudent = activeNum;
+  saveState();
+
+  // Populate Lifeline Popup with the question and all 4 choices (without spoiling the answer!)
+  const cat = liveRound.selectedCategory;
+  document.getElementById('lifeline-cat-tag').textContent = cat
+    ? `${cat.icon || '🎄'} ${cat.name}`
+    : '🎄 Christmas Trivia';
+  document.getElementById('lifeline-student-callout').innerHTML =
+    `<strong>${formatStudent(activeNum)}</strong> is using their ONE tournament lifeline!`;
+  document.getElementById('lifeline-question-text').textContent = liveRound.currentQuestion.q;
+
+  const choicesEl = document.getElementById('lifeline-choices-list');
+  choicesEl.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  (liveRound.shuffledChoices || []).forEach((text, idx) => {
+    const item = document.createElement('div');
+    item.className = 'lifeline-choice-item';
+
+    const letter = document.createElement('span');
+    letter.className = 'mc-letter';
+    letter.textContent = letters[idx] || String(idx + 1);
+
+    const label = document.createElement('span');
+    label.textContent = text;
+
+    item.appendChild(letter);
+    item.appendChild(label);
+    choicesEl.appendChild(item);
+  });
+
+  document.getElementById('lifeline-modal').classList.remove('hidden');
+  sound.playLifelineActivated();
+
+  renderStage();
+  renderSetup();
+}
+
+function closeLifelineModal() {
+  document.getElementById('lifeline-modal').classList.add('hidden');
+}
+
+function handleRefundLifeline() {
+  const studentNum = liveRound.activeLifelineStudent;
+  if (studentNum != null && Array.isArray(appData.teacherLifelineUsed)) {
+    appData.teacherLifelineUsed = appData.teacherLifelineUsed.filter((n) => n !== studentNum);
+    saveState();
+    showToast(`↩ Refunded Ask your Teacher lifeline for ${formatStudent(studentNum)}`);
+  }
+  liveRound.activeLifelineStudent = null;
+  closeLifelineModal();
+  renderStage();
+  renderSetup();
 }
 
 function renderMcChoices(activeNum) {
@@ -1342,8 +1455,15 @@ function renderRosterGrid() {
         ? `Losers (${st.wins}W–1L)`
         : `Winners (${st.wins}W–0L)`;
 
+    const usedLifeline = hasUsedTeacherLifeline(s.number);
+    const lifelineTag = document.createElement('span');
+    lifelineTag.className = `roster-status ${usedLifeline ? 'eliminated' : 'losers'}`;
+    lifelineTag.style.marginLeft = '4px';
+    lifelineTag.textContent = usedLifeline ? '🍎 Used' : '🍎 Ready';
+
     wrap.appendChild(input);
     wrap.appendChild(status);
+    wrap.appendChild(lifelineTag);
     item.appendChild(badge);
     item.appendChild(wrap);
     grid.appendChild(item);

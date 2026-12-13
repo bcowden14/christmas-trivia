@@ -1944,3 +1944,262 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== Ask Your Teacher Lifeline ==================== */
+.lifeline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.lifeline-pill.available {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+.lifeline-pill.used {
+  background: #f3f4f6;
+  color: #78716c;
+  border: 1px solid #d6d3d1;
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.btn-lifeline {
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+  color: #fffdf8;
+  border: 1.5px solid var(--gold-400);
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+}
+
+.btn-lifeline:disabled {
+  background: #e7e5e4;
+  color: #78716c;
+  border-color: #d6d3d1;
+  box-shadow: none;
+  opacity: 0.75;
+}
+
+/* Lifeline Modal */
+.lifeline-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  background: radial-gradient(circle at 50% 0%, #8f1d1d 0%, #2a0a0a 78%);
+  border-radius: var(--radius-xl);
+  border: 3px solid var(--gold-400);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 44px rgba(245, 214, 123, 0.35);
+  overflow: hidden;
+  color: var(--snow-50);
+  animation: modalEntrance 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.08);
+}
+
+.lifeline-rays {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  width: 900px;
+  height: 900px;
+  margin-left: -450px;
+  margin-top: -450px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(245, 214, 123, 0.11) 0deg 10deg,
+    transparent 10deg 25deg
+  );
+  pointer-events: none;
+  animation: spotlightSpin 22s linear infinite;
+}
+
+.lifeline-top-bar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 6px;
+}
+
+.lifeline-alert-pill {
+  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+  color: #362003;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  animation: alertBounce 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes alertBounce {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+.lifeline-body {
+  position: relative;
+  z-index: 4;
+  padding: 8px 26px 26px;
+  text-align: center;
+}
+
+/* Pulsing Hotline Beacon + Ringing School Bell & Apple */
+.lifeline-hero {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lifeline-pulse-ring {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  border: 2.5px solid var(--gold-300);
+  opacity: 0;
+  animation: lifelineSonar 2.1s cubic-bezier(0.12, 0.72, 0.28, 1) infinite;
+}
+
+.lifeline-pulse-ring.ring-2 { animation-delay: 0.7s; }
+.lifeline-pulse-ring.ring-3 { animation-delay: 1.4s; }
+
+@keyframes lifelineSonar {
+  0% { transform: scale(0.65); opacity: 0.9; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+.lifeline-emblem {
+  position: relative;
+  z-index: 2;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff8dc, #e5b842 62%, #9a6708);
+  border: 3px solid var(--snow-50);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  animation: teacherRing 0.85s ease-in-out infinite;
+}
+
+.lifeline-apple {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.lifeline-bell {
+  font-size: 1.55rem;
+  line-height: 1;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+  animation: bellSwing 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes teacherRing {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  15% { transform: rotate(-9deg) scale(1.06); }
+  30% { transform: rotate(9deg) scale(1.06); }
+  45% { transform: rotate(-6deg) scale(1.03); }
+  60% { transform: rotate(6deg) scale(1.03); }
+  75% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes bellSwing {
+  from { transform: rotate(-18deg); }
+  to { transform: rotate(18deg); }
+}
+
+.lifeline-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold-300);
+}
+
+.lifeline-callout {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  color: rgba(255, 253, 248, 0.92);
+}
+
+.lifeline-question-card {
+  background: linear-gradient(180deg, var(--snow-50), var(--snow-100));
+  color: var(--ink-900);
+  border-radius: var(--radius-lg);
+  border: 2.5px solid var(--gold-400);
+  padding: 16px 18px;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  margin-bottom: 14px;
+}
+
+.lifeline-cat-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--crimson-700);
+  margin-bottom: 6px;
+}
+
+.lifeline-question-text {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--pine-950);
+}
+
+.lifeline-choices-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lifeline-choice-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #ffffff;
+  border: 1.5px solid var(--snow-300);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.lifeline-note {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--gold-300);
+  font-weight: 600;
+}
+
+.lifeline-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .lifeline-choices-list {
+    grid-template-columns: 1fr;
+  }
+}

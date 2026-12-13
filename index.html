@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Subtle falling snow backdrop -->
@@ -94,6 +94,7 @@
               <div class="contender-info">
                 <h2 class="contender-name" id="name-player-a">Student 16</h2>
                 <p class="contender-record" id="record-player-a">0W – 0L • Undefeated</p>
+                <span class="lifeline-pill available" id="lifeline-badge-a">🍎 Ask Teacher: Ready</span>
               </div>
             </div>
           </article>
@@ -107,6 +108,7 @@
               <div class="contender-info">
                 <h2 class="contender-name" id="name-player-b">Student 17</h2>
                 <p class="contender-record" id="record-player-b">0W – 0L • Undefeated</p>
+                <span class="lifeline-pill available" id="lifeline-badge-b">🍎 Ask Teacher: Ready</span>
               </div>
             </div>
           </article>
@@ -173,6 +175,7 @@
               </div>
 
               <div class="answer-row">
+                <button id="btn-lifeline-teacher" class="btn btn-sm btn-lifeline" title="Use your 1-time tournament lifeline to ask your teacher!">🍎 Ask your Teacher</button>
                 <button id="btn-toggle-answer" class="btn btn-sm btn-gold">🎁 Reveal Answer!</button>
                 <p id="answer-text" class="answer-text hidden"></p>
               </div>
@@ -410,9 +413,55 @@
     </div>
   </div>
 
+  <!-- ==================== ASK YOUR TEACHER LIFELINE MODAL ==================== -->
+  <div id="lifeline-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lifeline-modal-title">
+    <div class="lifeline-modal-card">
+      <div class="lifeline-rays" aria-hidden="true"></div>
+
+      <div class="lifeline-top-bar">
+        <span class="lifeline-alert-pill">🚨 LIFELINE ACTIVATED 🚨</span>
+        <button id="btn-lifeline-close-x" class="reveal-close-x" aria-label="Close Ask your Teacher popup">✕</button>
+      </div>
+
+      <div class="lifeline-body">
+        <!-- Animated Teacher Hotline Beacon -->
+        <div class="lifeline-hero" aria-hidden="true">
+          <span class="lifeline-pulse-ring ring-1"></span>
+          <span class="lifeline-pulse-ring ring-2"></span>
+          <span class="lifeline-pulse-ring ring-3"></span>
+          <div class="lifeline-emblem">
+            <span class="lifeline-apple">🍎</span>
+            <span class="lifeline-bell">🔔</span>
+          </div>
+        </div>
+
+        <h2 id="lifeline-modal-title" class="lifeline-title">Ask your Teacher!</h2>
+        <p id="lifeline-student-callout" class="lifeline-callout">
+          <strong>#16</strong> is using their ONE tournament lifeline!
+        </p>
+
+        <!-- Question + 4 Choices Display for Teacher & Student -->
+        <div class="lifeline-question-card">
+          <div id="lifeline-cat-tag" class="lifeline-cat-tag">🎄 Christmas Trivia</div>
+          <p id="lifeline-question-text" class="lifeline-question-text"></p>
+          <div id="lifeline-choices-list" class="lifeline-choices-list"></div>
+        </div>
+
+        <p class="lifeline-note">
+          Teacher, share what you think the answer is — then the student makes their final pick!
+        </p>
+
+        <div class="lifeline-actions">
+          <button id="btn-lifeline-done" class="btn btn-gold btn-lg">Got Teacher’s Advice! Back to Question ▶</button>
+          <button id="btn-lifeline-refund" class="btn btn-sm btn-ghost-light" title="Undo accidental click and give the lifeline back">↩ Cancel (Refund Lifeline)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=5"></script>
+  <script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>
