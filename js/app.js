@@ -17,7 +17,7 @@ import {
 } from './bracket.js?v=13';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=11';
 import { CategoryWheel } from './wheel.js?v=11';
-import { sound, FUNNY_MISS_MODES } from './sound.js?v=12';
+import { sound, FUNNY_MISS_MODES } from './sound.js?v=14';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
 const CATEGORIES_VERSION = 3;
@@ -706,12 +706,14 @@ function stopTurnTimer() {
     turnTimerInterval = null;
   }
   liveRound.timerRunning = false;
+  sound.stopQuizClockMusic();
 }
 
 function startTurnInterval() {
   stopTurnTimer();
   if (liveRound.timerSeconds <= 0) return;
   liveRound.timerRunning = true;
+  sound.startQuizClockMusic();
 
   turnTimerInterval = setInterval(() => {
     liveRound.timerSeconds = Math.max(0, liveRound.timerSeconds - 1);

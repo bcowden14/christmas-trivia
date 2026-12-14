@@ -18,6 +18,9 @@ class SoundManager {
     this.muted = false;
     this.missMode = 'random';
     this.lastRandomMiss = null;
+    this.clockTimer = null;
+    this.clockMasterGain = null;
+    this.clockDroneOscs = [];
   }
 
   ensureContext() {
@@ -36,6 +39,9 @@ class SoundManager {
 
   setMuted(muted) {
     this.muted = muted;
+    if (muted) {
+      this.stopQuizClockMusic();
+    }
   }
 
   setMissMode(mode) {
@@ -728,6 +734,137 @@ class SoundManager {
     playBrass([73.42, 146.83, 220.0, 293.66, 349.23], 1.52, 1.25, 0.08, 2200); // Full D minor cinematic chord
     this.playNoiseBurst(ctx, now + 1.52, 0.95, 5200, 'highpass', 0.11, 1.2); // Cymbal crash shimmer
     this.playSleighBells(ctx, now + 1.6, 0.55, 0.05); // Subtle Christmas metallic sparkle
+  }
+
+  /**
+   * "Who Wants to Be a Millionaire"-style Hot Seat suspense countdown bed:
+   * - Low heartbeat double-thump bass (120 BPM)
+   * - Dark tense minor string pad drone (F#m / C# / A)
+   * - Shimmering high-hat / marimba-like tension ticks that intensify each beat
+   */
+  startQuizClockMusic() {
+    this.stopQuizClockMusic();
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.001, now);
+    master.gain.linearRampToValueAtTime(0.95, now + 0.18);
+    master.connect(ctx.destination);
+    this.clockMasterGain = master;
+
+    // 1. Dark atmospheric minor string pad drone (F#2, C#3, A3)
+    const padFreqs = [92.5, 138.59, 220.0];
+    this.clockDroneOscs = padFreqs.map((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(idx === 0 ? 280 : 620, now);
+
+      gain.gain.setValueAtTime(idx === 0 ? 0.045 : 0.032, now);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(master);
+      osc.start(now);
+      return osc;
+    });
+
+    // 2. Pulsing heartbeat + suspense chime pattern (16th/8th-note steps at 120 BPM = 250ms per step)
+    const chimeNotes = [369.99, 440.0, 554.37, 440.0, 369.99, 493.88, 554.37, 659.25]; // F#4, A4, C#5, A4, F#4, B4, C#5, E5
+    let step = 0;
+
+    const playStep = () => {
+      if (!this.clockMasterGain || this.muted) return;
+      const t = ctx.currentTime;
+      const beatInBar = step % 4; // 0, 1, 2, 3
+
+      // Iconic Millionaire heartbeat bass thump on beats 0 and 1 (lub-dub!)
+      if (beatInBar === 0 || beatInBar === 1) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(beatInBar === 0 ? 96 : 82, t);
+        osc.frequency.exponentialRampToValueAtTime(42, t + 0.15);
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(beatInBar === 0 ? 0.24 : 0.16, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(t);
+        osc.stop(t + 0.22);
+      }
+
+      // Crisp suspenseful metallic tick on every step
+      const tickOsc = ctx.createOscillator();
+      const tickGain = ctx.createGain();
+      tickOsc.type = 'triangle';
+      tickOsc.frequency.setValueAtTime(beatInBar === 0 ? 1480 : 1108, t);
+      tickGain.gain.setValueAtTime(beatInBar === 0 ? 0.045 : 0.025, t);
+      tickGain.gain.exponentialRampToValueAtTime(0.0008, t + 0.055);
+      tickOsc.connect(tickGain);
+      tickGain.connect(master);
+      tickOsc.start(t);
+      tickOsc.stop(t + 0.065);
+
+      // Shimmering Millionaire-style tense Rhodes/bell arpeggio every 2 steps
+      if (step % 2 === 0) {
+        const noteFreq = chimeNotes[(step / 2) % chimeNotes.length];
+        const bell = ctx.createOscillator();
+        const bellGain = ctx.createGain();
+        bell.type = 'sine';
+        bell.frequency.setValueAtTime(noteFreq, t);
+        bellGain.gain.setValueAtTime(0.001, t);
+        bellGain.gain.linearRampToValueAtTime(0.055, t + 0.02);
+        bellGain.gain.exponentialRampToValueAtTime(0.0008, t + 0.42);
+        bell.connect(bellGain);
+        bellGain.connect(master);
+        bell.start(t);
+        bell.stop(t + 0.45);
+      }
+
+      step += 1;
+    };
+
+    playStep();
+    this.clockTimer = setInterval(playStep, 250);
+  }
+
+  /** Smoothly fade out and stop the Millionaire-style suspense countdown music */
+  stopQuizClockMusic() {
+    if (this.clockTimer) {
+      clearInterval(this.clockTimer);
+      this.clockTimer = null;
+    }
+    const master = this.clockMasterGain;
+    const oscs = this.clockDroneOscs;
+    this.clockMasterGain = null;
+    this.clockDroneOscs = [];
+
+    if (master && this.ctx) {
+      try {
+        const now = this.ctx.currentTime;
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(Math.max(0.001, master.gain.value), now);
+        master.gain.exponentialRampToValueAtTime(0.0005, now + 0.09);
+      } catch {}
+    }
+    if (oscs.length > 0 && this.ctx) {
+      const stopAt = this.ctx.currentTime + 0.11;
+      oscs.forEach((osc) => {
+        try {
+          osc.stop(stopAt);
+        } catch {}
+      });
+    }
   }
 }
 
