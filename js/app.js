@@ -16,7 +16,7 @@ import {
   recomputeStatuses,
 } from './bracket.js?v=13';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=11';
-import { CategoryWheel } from './wheel.js?v=15';
+import { CategoryWheel } from './wheel.js?v=16';
 import { sound, FUNNY_MISS_MODES } from './sound.js?v=14';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';

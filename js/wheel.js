@@ -96,10 +96,18 @@ export class CategoryWheel {
     if (typeof opts.totalDelta === 'number') {
       totalDelta = opts.totalDelta;
     } else {
-      // Pick a weighted slice and land cleanly inside its middle 65% (never on a divider line!)
+      // Exact uniform 1-in-N random chance across ALL categories (including narrower wedges like The 1900s!)
       const spans = this.getSliceSpans();
-      const r = Math.random() * Math.PI * 2;
-      const chosenSpan = spans.find((s) => r >= s.start && r < s.end) || spans[spans.length - 1];
+      let randInt;
+      if (window.crypto && window.crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        window.crypto.getRandomValues(buf);
+        randInt = buf[0] % spans.length;
+      } else {
+        randInt = Math.floor(Math.random() * spans.length);
+      }
+      const chosenSpan = spans[randInt];
+      // Land cleanly inside the middle 65% of the chosen wedge (never on a divider line!)
       const safeLocalAngle = chosenSpan.start + chosenSpan.arc * (0.175 + Math.random() * 0.65);
 
       // Final angle (mod 2PI) such that (-PI/2 - finalAngle) mod 2PI === safeLocalAngle

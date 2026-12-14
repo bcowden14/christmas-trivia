@@ -8,7 +8,7 @@
  * 3. Synchronized Spotlight Reveal, Ask your Teacher Lifeline, Gift-Box Reveal & Match Winner
  */
 
-import { CategoryWheel } from './wheel.js?v=15';
+import { CategoryWheel } from './wheel.js?v=16';
 import { DEFAULT_CATEGORIES } from './questions.js?v=11';
 
 const SYNC_CHANNEL = 'christmas-trivia-sync';
