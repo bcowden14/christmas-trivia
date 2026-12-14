@@ -14,13 +14,14 @@ import {
   getSlotLabel,
   getTournamentProgress,
   recomputeStatuses,
-} from './bracket.js';
+} from './bracket.js?v=13';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=11';
 import { CategoryWheel } from './wheel.js?v=11';
 import { sound, FUNNY_MISS_MODES } from './sound.js?v=12';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
 const CATEGORIES_VERSION = 3;
+const BRACKET_VERSION = 2;
 const SYNC_CHANNEL = 'christmas-trivia-sync';
 const SYNC_STORAGE_KEY = 'christmas-trivia-live-sync';
 const TURN_DURATION_SECONDS = 15;
@@ -74,7 +75,16 @@ function loadState() {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.tournament && parsed.categories) {
-        recomputeStatuses(parsed.tournament);
+        if (parsed.bracketVersion !== BRACKET_VERSION) {
+          const existingStudents = Array.isArray(parsed.tournament.students)
+            ? parsed.tournament.students
+            : createDefaultStudents();
+          parsed.tournament = createInitialTournamentState(existingStudents);
+          parsed.bracketVersion = BRACKET_VERSION;
+          parsed.teacherLifelineUsed = [];
+        } else {
+          recomputeStatuses(parsed.tournament);
+        }
         if (parsed.categoriesVersion !== CATEGORIES_VERSION) {
           parsed.categories = DEFAULT_CATEGORIES.map((c) => ({ ...c }));
           parsed.usedQuestions = {};
@@ -99,6 +109,7 @@ function loadState() {
     tournament: createInitialTournamentState(createDefaultStudents()),
     categories: DEFAULT_CATEGORIES.map((c) => ({ ...c })),
     categoriesVersion: CATEGORIES_VERSION,
+    bracketVersion: BRACKET_VERSION,
     showBuiltInQuestions: true,
     muted: false,
     missSoundMode: 'random',
@@ -1684,8 +1695,8 @@ function renderReadyQueue() {
 function renderBracket() {
   const t = appData.tournament;
   renderBracketSection('winners', 'winners-rounds', [
-    { round: 1, title: 'Play-In (4)' },
-    { round: 2, title: 'Round of 16 (8)' },
+    { round: 1, title: 'Round 1 (10)' },
+    { round: 2, title: 'Round 2 (2)' },
     { round: 3, title: 'Quarterfinals (4)' },
     { round: 4, title: 'Semifinals (2)' },
     { round: 5, title: 'Winners Final (1)' },

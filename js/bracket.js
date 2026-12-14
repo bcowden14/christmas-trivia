@@ -1,182 +1,190 @@
 /**
- * 20-Player Double Elimination Bracket Engine
+ * 20-Player Double Elimination Bracket Engine (No Play-Ins!)
  *
  * Structure:
- * - 19 Winners Bracket matches (W1: 4 play-ins, W2: 8 R16, W3: 4 QF, W4: 2 SF, W5: 1 WF)
+ * - ALL 20 students start together in Winners Round 1 (10 matches — ZERO play-ins!)
+ * - 19 Winners Bracket matches:
+ *     W1: Round 1 (10 matches — all 20 students)
+ *     W2: Round 2 (2 matches — narrows 10 down to 8 for Quarterfinals)
+ *     W3: Quarterfinals (4 matches)
+ *     W4: Semifinals (2 matches)
+ *     W5: Winners Final (1 match)
  * - 18 Losers Bracket matches (L1: 4, L2: 4, L3: 4, L4: 2, L5: 2, L6: 1, L7: 1)
  * - 1-2 Grand Finals matches (GF-1, plus GF-2 bracket reset if LB champ wins GF-1)
- * Total: 38 matches (or 39 with bracket reset).
+ *
+ * Play Order mixes Losers Bracket rounds right in between Winners rounds so all
+ * available Losers matches finish BEFORE Quarterfinals, Semifinals, and Finals!
  */
 
 export const INITIAL_BRACKET_MATCHES = [
   // ===================== WINNERS BRACKET =====================
-  // WB Round 1 (Play-In: Seeds 13-20)
+  // WB Round 1 (ALL 20 Students — 10 Matches, Zero Play-Ins!)
   {
     id: 'W1-1',
     bracket: 'winners',
     round: 1,
-    roundName: 'Play-In Round',
-    slotA: { type: 'seed', seed: 16 },
-    slotB: { type: 'seed', seed: 17 },
-    winnerTo: { matchId: 'W2-1', slot: 'B' },
+    roundName: 'Round 1',
+    slotA: { type: 'seed', seed: 1 },
+    slotB: { type: 'seed', seed: 20 },
+    winnerTo: { matchId: 'W3-1', slot: 'A' },
     loserTo: { matchId: 'L1-1', slot: 'A' },
   },
   {
     id: 'W1-2',
     bracket: 'winners',
     round: 1,
-    roundName: 'Play-In Round',
-    slotA: { type: 'seed', seed: 13 },
-    slotB: { type: 'seed', seed: 20 },
-    winnerTo: { matchId: 'W2-4', slot: 'B' },
+    roundName: 'Round 1',
+    slotA: { type: 'seed', seed: 10 },
+    slotB: { type: 'seed', seed: 11 },
+    winnerTo: { matchId: 'W3-1', slot: 'B' },
     loserTo: { matchId: 'L1-2', slot: 'A' },
   },
   {
     id: 'W1-3',
     bracket: 'winners',
     round: 1,
-    roundName: 'Play-In Round',
-    slotA: { type: 'seed', seed: 15 },
-    slotB: { type: 'seed', seed: 18 },
-    winnerTo: { matchId: 'W2-5', slot: 'B' },
+    roundName: 'Round 1',
+    slotA: { type: 'seed', seed: 5 },
+    slotB: { type: 'seed', seed: 16 },
+    winnerTo: { matchId: 'W3-2', slot: 'A' },
     loserTo: { matchId: 'L1-3', slot: 'A' },
   },
   {
     id: 'W1-4',
     bracket: 'winners',
     round: 1,
-    roundName: 'Play-In Round',
-    slotA: { type: 'seed', seed: 14 },
-    slotB: { type: 'seed', seed: 19 },
-    winnerTo: { matchId: 'W2-8', slot: 'B' },
+    roundName: 'Round 1',
+    slotA: { type: 'seed', seed: 4 },
+    slotB: { type: 'seed', seed: 17 },
+    winnerTo: { matchId: 'W3-2', slot: 'B' },
     loserTo: { matchId: 'L1-4', slot: 'A' },
   },
+  {
+    id: 'W1-5',
+    bracket: 'winners',
+    round: 1,
+    roundName: 'Round 1',
+    slotA: { type: 'seed', seed: 8 },
+    slotB: { type: 'seed', seed: 13 },
+    winnerTo: { matchId: 'W2-1', slot: 'A' },
+    loserTo: { matchId: 'L2-3', slot: 'B' },
+  },
+  {
+    id: 'W1-6',
+    bracket: 'winners',
+    round: 1,
+    roundName: 'Round 1',
+    slotA: { type: 'seed', seed: 9 },
+    slotB: { type: 'seed', seed: 12 },
+    winnerTo: { matchId: 'W2-1', slot: 'B' },
+    loserTo: { matchId: 'L2-4', slot: 'B' },
+  },
+  {
+    id: 'W1-7',
+    bracket: 'winners',
+    round: 1,
+    roundName: 'Round 1',
+    slotA: { type: 'seed', seed: 2 },
+    slotB: { type: 'seed', seed: 19 },
+    winnerTo: { matchId: 'W3-3', slot: 'B' },
+    loserTo: { matchId: 'L1-4', slot: 'B' },
+  },
+  {
+    id: 'W1-8',
+    bracket: 'winners',
+    round: 1,
+    roundName: 'Round 1',
+    slotA: { type: 'seed', seed: 7 },
+    slotB: { type: 'seed', seed: 14 },
+    winnerTo: { matchId: 'W2-2', slot: 'A' },
+    loserTo: { matchId: 'L1-3', slot: 'B' },
+  },
+  {
+    id: 'W1-9',
+    bracket: 'winners',
+    round: 1,
+    roundName: 'Round 1',
+    slotA: { type: 'seed', seed: 6 },
+    slotB: { type: 'seed', seed: 15 },
+    winnerTo: { matchId: 'W2-2', slot: 'B' },
+    loserTo: { matchId: 'L1-2', slot: 'B' },
+  },
+  {
+    id: 'W1-10',
+    bracket: 'winners',
+    round: 1,
+    roundName: 'Round 1',
+    slotA: { type: 'seed', seed: 3 },
+    slotB: { type: 'seed', seed: 18 },
+    winnerTo: { matchId: 'W3-4', slot: 'B' },
+    loserTo: { matchId: 'L1-1', slot: 'B' },
+  },
 
-  // WB Round 2 (Round of 16)
+  // WB Round 2 (2 matches to narrow 10 Round-1 winners down to 8 Quarterfinalists)
   {
     id: 'W2-1',
     bracket: 'winners',
     round: 2,
-    roundName: 'Round of 16',
-    slotA: { type: 'seed', seed: 1 },
-    slotB: { type: 'winnerOf', matchId: 'W1-1' },
-    winnerTo: { matchId: 'W3-1', slot: 'A' },
-    loserTo: { matchId: 'L2-4', slot: 'B' },
+    roundName: 'Round 2',
+    slotA: { type: 'winnerOf', matchId: 'W1-5' },
+    slotB: { type: 'winnerOf', matchId: 'W1-6' },
+    winnerTo: { matchId: 'W3-3', slot: 'A' },
+    loserTo: { matchId: 'L2-1', slot: 'B' },
   },
   {
     id: 'W2-2',
     bracket: 'winners',
     round: 2,
-    roundName: 'Round of 16',
-    slotA: { type: 'seed', seed: 8 },
-    slotB: { type: 'seed', seed: 9 },
-    winnerTo: { matchId: 'W3-1', slot: 'B' },
-    loserTo: { matchId: 'L1-3', slot: 'B' },
-  },
-  {
-    id: 'W2-3',
-    bracket: 'winners',
-    round: 2,
-    roundName: 'Round of 16',
-    slotA: { type: 'seed', seed: 5 },
-    slotB: { type: 'seed', seed: 12 },
-    winnerTo: { matchId: 'W3-2', slot: 'A' },
-    loserTo: { matchId: 'L1-4', slot: 'B' },
-  },
-  {
-    id: 'W2-4',
-    bracket: 'winners',
-    round: 2,
-    roundName: 'Round of 16',
-    slotA: { type: 'seed', seed: 4 },
-    slotB: { type: 'winnerOf', matchId: 'W1-2' },
-    winnerTo: { matchId: 'W3-2', slot: 'B' },
-    loserTo: { matchId: 'L2-3', slot: 'B' },
-  },
-  {
-    id: 'W2-5',
-    bracket: 'winners',
-    round: 2,
-    roundName: 'Round of 16',
-    slotA: { type: 'seed', seed: 2 },
-    slotB: { type: 'winnerOf', matchId: 'W1-3' },
-    winnerTo: { matchId: 'W3-3', slot: 'A' },
+    roundName: 'Round 2',
+    slotA: { type: 'winnerOf', matchId: 'W1-8' },
+    slotB: { type: 'winnerOf', matchId: 'W1-9' },
+    winnerTo: { matchId: 'W3-4', slot: 'A' },
     loserTo: { matchId: 'L2-2', slot: 'B' },
   },
-  {
-    id: 'W2-6',
-    bracket: 'winners',
-    round: 2,
-    roundName: 'Round of 16',
-    slotA: { type: 'seed', seed: 7 },
-    slotB: { type: 'seed', seed: 10 },
-    winnerTo: { matchId: 'W3-3', slot: 'B' },
-    loserTo: { matchId: 'L1-1', slot: 'B' },
-  },
-  {
-    id: 'W2-7',
-    bracket: 'winners',
-    round: 2,
-    roundName: 'Round of 16',
-    slotA: { type: 'seed', seed: 6 },
-    slotB: { type: 'seed', seed: 11 },
-    winnerTo: { matchId: 'W3-4', slot: 'A' },
-    loserTo: { matchId: 'L1-2', slot: 'B' },
-  },
-  {
-    id: 'W2-8',
-    bracket: 'winners',
-    round: 2,
-    roundName: 'Round of 16',
-    slotA: { type: 'seed', seed: 3 },
-    slotB: { type: 'winnerOf', matchId: 'W1-4' },
-    winnerTo: { matchId: 'W3-4', slot: 'B' },
-    loserTo: { matchId: 'L2-1', slot: 'B' },
-  },
 
-  // WB Round 3 (Quarterfinals)
+  // WB Round 3 (Quarterfinals — 4 matches)
   {
     id: 'W3-1',
     bracket: 'winners',
     round: 3,
     roundName: 'Quarterfinals',
-    slotA: { type: 'winnerOf', matchId: 'W2-1' },
-    slotB: { type: 'winnerOf', matchId: 'W2-2' },
+    slotA: { type: 'winnerOf', matchId: 'W1-1' },
+    slotB: { type: 'winnerOf', matchId: 'W1-2' },
     winnerTo: { matchId: 'W4-1', slot: 'A' },
-    loserTo: { matchId: 'L3-1', slot: 'B' },
+    loserTo: { matchId: 'L3-4', slot: 'B' },
   },
   {
     id: 'W3-2',
     bracket: 'winners',
     round: 3,
     roundName: 'Quarterfinals',
-    slotA: { type: 'winnerOf', matchId: 'W2-3' },
-    slotB: { type: 'winnerOf', matchId: 'W2-4' },
+    slotA: { type: 'winnerOf', matchId: 'W1-3' },
+    slotB: { type: 'winnerOf', matchId: 'W1-4' },
     winnerTo: { matchId: 'W4-1', slot: 'B' },
-    loserTo: { matchId: 'L3-2', slot: 'B' },
+    loserTo: { matchId: 'L3-3', slot: 'B' },
   },
   {
     id: 'W3-3',
     bracket: 'winners',
     round: 3,
     roundName: 'Quarterfinals',
-    slotA: { type: 'winnerOf', matchId: 'W2-5' },
-    slotB: { type: 'winnerOf', matchId: 'W2-6' },
+    slotA: { type: 'winnerOf', matchId: 'W2-1' },
+    slotB: { type: 'winnerOf', matchId: 'W1-7' },
     winnerTo: { matchId: 'W4-2', slot: 'A' },
-    loserTo: { matchId: 'L3-3', slot: 'B' },
+    loserTo: { matchId: 'L3-2', slot: 'B' },
   },
   {
     id: 'W3-4',
     bracket: 'winners',
     round: 3,
     roundName: 'Quarterfinals',
-    slotA: { type: 'winnerOf', matchId: 'W2-7' },
-    slotB: { type: 'winnerOf', matchId: 'W2-8' },
+    slotA: { type: 'winnerOf', matchId: 'W2-2' },
+    slotB: { type: 'winnerOf', matchId: 'W1-10' },
     winnerTo: { matchId: 'W4-2', slot: 'B' },
-    loserTo: { matchId: 'L3-4', slot: 'B' },
+    loserTo: { matchId: 'L3-1', slot: 'B' },
   },
 
-  // WB Round 4 (Semifinals)
+  // WB Round 4 (Semifinals — 2 matches)
   {
     id: 'W4-1',
     bracket: 'winners',
@@ -198,7 +206,7 @@ export const INITIAL_BRACKET_MATCHES = [
     loserTo: { matchId: 'L5-1', slot: 'B' },
   },
 
-  // WB Round 5 (Winners Final)
+  // WB Round 5 (Winners Final — 1 match)
   {
     id: 'W5-1',
     bracket: 'winners',
@@ -211,14 +219,14 @@ export const INITIAL_BRACKET_MATCHES = [
   },
 
   // ===================== LOSERS BRACKET =====================
-  // LB Round 1 (W1 losers vs 4 W2 losers)
+  // LB Round 1 (4 matches — played right after WB Round 1!)
   {
     id: 'L1-1',
     bracket: 'losers',
     round: 1,
     roundName: 'Losers Round 1',
     slotA: { type: 'loserOf', matchId: 'W1-1' },
-    slotB: { type: 'loserOf', matchId: 'W2-6' },
+    slotB: { type: 'loserOf', matchId: 'W1-10' },
     winnerTo: { matchId: 'L2-1', slot: 'A' },
     loserTo: null,
   },
@@ -228,7 +236,7 @@ export const INITIAL_BRACKET_MATCHES = [
     round: 1,
     roundName: 'Losers Round 1',
     slotA: { type: 'loserOf', matchId: 'W1-2' },
-    slotB: { type: 'loserOf', matchId: 'W2-7' },
+    slotB: { type: 'loserOf', matchId: 'W1-9' },
     winnerTo: { matchId: 'L2-2', slot: 'A' },
     loserTo: null,
   },
@@ -238,7 +246,7 @@ export const INITIAL_BRACKET_MATCHES = [
     round: 1,
     roundName: 'Losers Round 1',
     slotA: { type: 'loserOf', matchId: 'W1-3' },
-    slotB: { type: 'loserOf', matchId: 'W2-2' },
+    slotB: { type: 'loserOf', matchId: 'W1-8' },
     winnerTo: { matchId: 'L2-3', slot: 'A' },
     loserTo: null,
   },
@@ -248,19 +256,19 @@ export const INITIAL_BRACKET_MATCHES = [
     round: 1,
     roundName: 'Losers Round 1',
     slotA: { type: 'loserOf', matchId: 'W1-4' },
-    slotB: { type: 'loserOf', matchId: 'W2-3' },
+    slotB: { type: 'loserOf', matchId: 'W1-7' },
     winnerTo: { matchId: 'L2-4', slot: 'A' },
     loserTo: null,
   },
 
-  // LB Round 2 (L1 winners vs remaining 4 W2 losers)
+  // LB Round 2 (4 matches — completed BEFORE WB Quarterfinals!)
   {
     id: 'L2-1',
     bracket: 'losers',
     round: 2,
     roundName: 'Losers Round 2',
     slotA: { type: 'winnerOf', matchId: 'L1-1' },
-    slotB: { type: 'loserOf', matchId: 'W2-8' },
+    slotB: { type: 'loserOf', matchId: 'W2-1' },
     winnerTo: { matchId: 'L3-1', slot: 'A' },
     loserTo: null,
   },
@@ -270,7 +278,7 @@ export const INITIAL_BRACKET_MATCHES = [
     round: 2,
     roundName: 'Losers Round 2',
     slotA: { type: 'winnerOf', matchId: 'L1-2' },
-    slotB: { type: 'loserOf', matchId: 'W2-5' },
+    slotB: { type: 'loserOf', matchId: 'W2-2' },
     winnerTo: { matchId: 'L3-2', slot: 'A' },
     loserTo: null,
   },
@@ -280,7 +288,7 @@ export const INITIAL_BRACKET_MATCHES = [
     round: 2,
     roundName: 'Losers Round 2',
     slotA: { type: 'winnerOf', matchId: 'L1-3' },
-    slotB: { type: 'loserOf', matchId: 'W2-4' },
+    slotB: { type: 'loserOf', matchId: 'W1-5' },
     winnerTo: { matchId: 'L3-3', slot: 'A' },
     loserTo: null,
   },
@@ -290,19 +298,19 @@ export const INITIAL_BRACKET_MATCHES = [
     round: 2,
     roundName: 'Losers Round 2',
     slotA: { type: 'winnerOf', matchId: 'L1-4' },
-    slotB: { type: 'loserOf', matchId: 'W2-1' },
+    slotB: { type: 'loserOf', matchId: 'W1-6' },
     winnerTo: { matchId: 'L3-4', slot: 'A' },
     loserTo: null,
   },
 
-  // LB Round 3 (L2 winners vs W3 losers)
+  // LB Round 3 (4 matches — L2 winners vs WB Quarterfinal losers, played BEFORE WB Semifinals!)
   {
     id: 'L3-1',
     bracket: 'losers',
     round: 3,
     roundName: 'Losers Round 3',
     slotA: { type: 'winnerOf', matchId: 'L2-1' },
-    slotB: { type: 'loserOf', matchId: 'W3-1' },
+    slotB: { type: 'loserOf', matchId: 'W3-4' },
     winnerTo: { matchId: 'L4-1', slot: 'A' },
     loserTo: null,
   },
@@ -312,7 +320,7 @@ export const INITIAL_BRACKET_MATCHES = [
     round: 3,
     roundName: 'Losers Round 3',
     slotA: { type: 'winnerOf', matchId: 'L2-2' },
-    slotB: { type: 'loserOf', matchId: 'W3-2' },
+    slotB: { type: 'loserOf', matchId: 'W3-3' },
     winnerTo: { matchId: 'L4-1', slot: 'B' },
     loserTo: null,
   },
@@ -322,7 +330,7 @@ export const INITIAL_BRACKET_MATCHES = [
     round: 3,
     roundName: 'Losers Round 3',
     slotA: { type: 'winnerOf', matchId: 'L2-3' },
-    slotB: { type: 'loserOf', matchId: 'W3-3' },
+    slotB: { type: 'loserOf', matchId: 'W3-2' },
     winnerTo: { matchId: 'L4-2', slot: 'A' },
     loserTo: null,
   },
@@ -332,12 +340,12 @@ export const INITIAL_BRACKET_MATCHES = [
     round: 3,
     roundName: 'Losers Round 3',
     slotA: { type: 'winnerOf', matchId: 'L2-4' },
-    slotB: { type: 'loserOf', matchId: 'W3-4' },
+    slotB: { type: 'loserOf', matchId: 'W3-1' },
     winnerTo: { matchId: 'L4-2', slot: 'B' },
     loserTo: null,
   },
 
-  // LB Round 4 (L3 winners face each other)
+  // LB Round 4 (2 matches — completed BEFORE WB Semifinals!)
   {
     id: 'L4-1',
     bracket: 'losers',
@@ -359,7 +367,7 @@ export const INITIAL_BRACKET_MATCHES = [
     loserTo: null,
   },
 
-  // LB Round 5 (L4 winners vs W4 losers)
+  // LB Round 5 (2 matches — L4 winners vs WB Semifinal losers, played BEFORE Winners Final!)
   {
     id: 'L5-1',
     bracket: 'losers',
@@ -381,7 +389,7 @@ export const INITIAL_BRACKET_MATCHES = [
     loserTo: null,
   },
 
-  // LB Round 6 (LB Semifinal)
+  // LB Round 6 (1 match — Losers Semifinal, completed BEFORE Winners Final!)
   {
     id: 'L6-1',
     bracket: 'losers',
@@ -393,7 +401,7 @@ export const INITIAL_BRACKET_MATCHES = [
     loserTo: null,
   },
 
-  // LB Round 7 (LB Final)
+  // LB Round 7 (1 match — Losers Final)
   {
     id: 'L7-1',
     bracket: 'losers',
@@ -507,7 +515,6 @@ export function recomputeStatuses(state) {
   if (gf1.winner != null) {
     const wbChamp = gf1.playerA;
     if (gf1.winner === wbChamp) {
-      // Winners bracket champion won GF-1 -> Tournament over!
       gf2.playerA = null;
       gf2.playerB = null;
       gf2.winner = null;
@@ -516,7 +523,6 @@ export function recomputeStatuses(state) {
       state.champion = gf1.winner;
       state.runnerUp = gf1.loser;
     } else {
-      // Losers bracket champion beat WB champ -> Bracket Reset!
       gf2.playerA = gf1.playerA;
       gf2.playerB = gf1.playerB;
       if (gf2.winner != null) {
@@ -606,21 +612,32 @@ export function undoMatchResult(state, matchId) {
 }
 
 /**
- * Get the next recommended ready match in logical classroom order.
- * Plays W1 -> W2 -> L1 -> W3 -> L2 -> L3 -> W4 -> L4 -> L5 -> W5 -> L6 -> L7 -> GF-1 -> GF-2.
+ * Interleaved Tournament Play Order:
+ * Finishes ALL available Losers Bracket rounds BEFORE advancing to Quarterfinals,
+ * Semifinals, and Winners Final!
+ *
+ * 1. W1 (10 matches — all 20 students)
+ * 2. L1 (4 matches) + W2 (2 matches) + L2 (4 matches)  -> ALL Losers done before Quarterfinals!
+ * 3. W3 Quarterfinals (4 matches)
+ * 4. L3 (4 matches) + L4 (2 matches)                   -> ALL Losers done before Semifinals!
+ * 5. W4 Semifinals (2 matches)
+ * 6. L5 (2 matches) + L6 Losers SF (1 match)           -> ALL Losers done before Winners Final!
+ * 7. W5 Winners Final (1 match)
+ * 8. L7 Losers Final (1 match)
+ * 9. GF-1 Grand Finals (+ GF-2 Bracket Reset if needed)
  */
 const PLAY_ORDER = [
-  'W1-1', 'W1-2', 'W1-3', 'W1-4',
-  'W2-1', 'W2-2', 'W2-3', 'W2-4', 'W2-5', 'W2-6', 'W2-7', 'W2-8',
+  'W1-1', 'W1-2', 'W1-3', 'W1-4', 'W1-5', 'W1-6', 'W1-7', 'W1-8', 'W1-9', 'W1-10',
   'L1-1', 'L1-2', 'L1-3', 'L1-4',
-  'W3-1', 'W3-2', 'W3-3', 'W3-4',
+  'W2-1', 'W2-2',
   'L2-1', 'L2-2', 'L2-3', 'L2-4',
+  'W3-1', 'W3-2', 'W3-3', 'W3-4',
   'L3-1', 'L3-2', 'L3-3', 'L3-4',
-  'W4-1', 'W4-2',
   'L4-1', 'L4-2',
+  'W4-1', 'W4-2',
   'L5-1', 'L5-2',
-  'W5-1',
   'L6-1',
+  'W5-1',
   'L7-1',
   'GF-1',
   'GF-2',
