@@ -1,9 +1,9 @@
 /**
- * 5th Grade Christmas Pop Culture Trivia — 9 Categories & 300 Hand-Crafted Multiple-Choice Questions
+ * 5th Grade Christmas Pop Culture Trivia — 9 Categories & 300 Challenging Multiple-Choice Questions
  *
  * - 8 Pop Culture categories (25 questions each = 200)
- * - The 1900s throwback category (100 prominent 1900s questions!)
- * Every question has 1 accurate answer, 2 plausible distractors, and 1 unique funny option.
+ * - The 1900s throwback category (100 prominent 1900s questions)
+ * Every question has 4 genuinely plausible, context-matched choices (1 correct + 3 realistic distractors).
  */
 
 export const DEFAULT_CATEGORIES = [
@@ -91,7 +91,7 @@ export const QUESTION_BANK = {
         "Candy, candy canes, candy corns, and syrup",
         "Cookies, cocoa, marshmallows, and gingerbread",
         "Fudge, peppermint, hot chocolate, and frosting",
-        "Glitter glue, gym socks, pencil shavings, and ranch dressing"
+        "Sugar plums, gumdrops, chocolate chips, and whipped cream"
       ]
     },
     {
@@ -101,7 +101,7 @@ export const QUESTION_BANK = {
         "Gimbels",
         "Macy's",
         "Bloomingdale's",
-        "Grandpa's Discount Sock Emporium"
+        "Saks Fifth Avenue"
       ]
     },
     {
@@ -111,7 +111,7 @@ export const QUESTION_BANK = {
         "Paris",
         "London",
         "Miami",
-        "A giant floating bounce house in Antarctica"
+        "Rome"
       ]
     },
     {
@@ -121,7 +121,7 @@ export const QUESTION_BANK = {
         "Duncan's Toy Chest",
         "FAO Schwarz",
         "Murphy's Magic Toys",
-        "Sir Reginald's Slightly Haunted Rubber Duck Shop"
+        "Kessler's Toy Emporium"
       ]
     },
     {
@@ -131,7 +131,7 @@ export const QUESTION_BANK = {
         "Three sizes",
         "Two sizes",
         "Five sizes",
-        "Forty-seven sizes, requiring a forklift"
+        "Four sizes"
       ]
     },
     {
@@ -141,7 +141,7 @@ export const QUESTION_BANK = {
         "Mount Crumpit",
         "Mount Whoville",
         "Mount Frostbite",
-        "Mount Homework-Is-Due-Tomorrow"
+        "Mount Snowcap"
       ]
     },
     {
@@ -151,7 +151,7 @@ export const QUESTION_BANK = {
         "BELIEVE",
         "MAGIC",
         "LEAD",
-        "NAPTIME"
+        "TRUST"
       ]
     },
     {
@@ -161,7 +161,7 @@ export const QUESTION_BANK = {
         "A silver bell from Santa's sleigh",
         "A golden train whistle",
         "A wooden toy locomotive",
-        "A coupon for unlimited recess and zero math tests"
+        "A snow globe of the North Pole"
       ]
     },
     {
@@ -171,7 +171,7 @@ export const QUESTION_BANK = {
         "A postman",
         "A carpenter",
         "A schoolteacher",
-        "A professional penguin tickler"
+        "A toymaker"
       ]
     },
     {
@@ -181,7 +181,7 @@ export const QUESTION_BANK = {
         "Bernard",
         "Curtis",
         "Hermey",
-        "Kevin the Talking Broccoli"
+        "Noel"
       ]
     },
     {
@@ -191,7 +191,7 @@ export const QUESTION_BANK = {
         "Zero",
         "Bones",
         "Shadow",
-        "Barnaby the Tax-Filing Golden Retriever"
+        "Phantom"
       ]
     },
     {
@@ -201,7 +201,7 @@ export const QUESTION_BANK = {
         "A dentist",
         "A baker",
         "A sleigh pilot",
-        "A squirrel wrangler wearing tiny sunglasses"
+        "A doctor"
       ]
     },
     {
@@ -211,7 +211,7 @@ export const QUESTION_BANK = {
         "Yukon Cornelius",
         "Klondike Pete",
         "Grizzly Gus",
-        "Captain Wobble-Knees the Lost Tour Guide"
+        "Alaska Jack"
       ]
     },
     {
@@ -221,7 +221,7 @@ export const QUESTION_BANK = {
         "Professor Hinkle",
         "Professor Sprout",
         "The Great Humbug",
-        "Your principal doing a backflip on a skateboard"
+        "Professor Marvel"
       ]
     },
     {
@@ -231,7 +231,7 @@ export const QUESTION_BANK = {
         "His blue security blanket",
         "His red winter scarf",
         "Snoopy's dog leash",
-        "Three hundred feet of neon green duct tape"
+        "A shiny red Christmas ribbon"
       ]
     },
     {
@@ -241,7 +241,7 @@ export const QUESTION_BANK = {
         "Director",
         "Innkeeper",
         "Piano player",
-        "Chief glitter-vacuuming supervisor"
+        "Stage manager"
       ]
     },
     {
@@ -251,7 +251,7 @@ export const QUESTION_BANK = {
         "Kermit the Frog",
         "Fozzie Bear",
         "Gonzo",
-        "A very confused pigeon holding a clipboard"
+        "Rowlf the Dog"
       ]
     },
     {
@@ -261,7 +261,7 @@ export const QUESTION_BANK = {
         "Mariah Carey",
         "Whitney Houston",
         "Celine Dion",
-        "A yodeling hamster in a glittery tracksuit"
+        "Madonna"
       ]
     },
     {
@@ -271,7 +271,7 @@ export const QUESTION_BANK = {
         "Pumpkin pie",
         "Apple crisp",
         "Figgy pudding",
-        "Pickled jellyfish on a cracker"
+        "Pecan pie"
       ]
     },
     {
@@ -281,7 +281,7 @@ export const QUESTION_BANK = {
         "Wham!",
         "Hall & Oates",
         "Tears for Fears",
-        "Two raccoons banging on trash can lids"
+        "Eurythmics"
       ]
     },
     {
@@ -291,7 +291,7 @@ export const QUESTION_BANK = {
         "A hula hoop",
         "A red bicycle",
         "A toy train",
-        "A rocket-powered pogo stick with dual cup holders"
+        "A wooden sled"
       ]
     },
     {
@@ -301,7 +301,7 @@ export const QUESTION_BANK = {
         "Eight maids a-milking",
         "Eight swans a-swimming",
         "Eight ladies dancing",
-        "Eight llamas a-juggling flaming marshmallows"
+        "Eight lords a-leaping"
       ]
     },
     {
@@ -311,7 +311,7 @@ export const QUESTION_BANK = {
         "A Red Ryder BB gun",
         "A Daisy slingshot",
         "A Little Orphan Annie decoder ring",
-        "A catapult that launches mashed potatoes across the backyard"
+        "A Lionel electric train set"
       ]
     },
     {
@@ -321,7 +321,7 @@ export const QUESTION_BANK = {
         "The S-1",
         "The North Star Express",
         "The Turbo Sleigh 3000",
-        "The Mega-Zoomy Pancake-Powered Minivan"
+        "The Polar Command"
       ]
     },
     {
@@ -331,7 +331,7 @@ export const QUESTION_BANK = {
         "Sandy Cheeks",
         "Patrick Star",
         "Mr. Krabs",
-        "A giant goldfish wearing earmuffs and roller skates"
+        "Squidward Tentacles"
       ]
     }
   ],
@@ -343,7 +343,7 @@ export const QUESTION_BANK = {
         "Obsidian",
         "Bedrock",
         "Deepslate",
-        "Stale gingerbread bricks held together with toothpaste"
+        "Blackstone"
       ]
     },
     {
@@ -353,7 +353,7 @@ export const QUESTION_BANK = {
         "Creeper",
         "Slime",
         "Zombie",
-        "An angry cucumber wearing hiking boots"
+        "Drowned"
       ]
     },
     {
@@ -363,7 +363,7 @@ export const QUESTION_BANK = {
         "Eye of Ender",
         "Ender Pearl",
         "Nether Star",
-        "A lucky eraser you borrowed in third grade"
+        "Blaze Rod"
       ]
     },
     {
@@ -373,7 +373,7 @@ export const QUESTION_BANK = {
         "Robux",
         "V-Bucks",
         "Minecoins",
-        "Shiny buttons found under the couch cushions"
+        "PokéCoins"
       ]
     },
     {
@@ -383,7 +383,7 @@ export const QUESTION_BANK = {
         "Obstacle course",
         "Object builder",
         "Open battle",
-        "Overly bouncy banana yacht"
+        "Online lobby"
       ]
     },
     {
@@ -393,7 +393,7 @@ export const QUESTION_BANK = {
         "The Battle Bus",
         "The Storm Chopper",
         "The Victory Jet",
-        "A flying school desk pulled by six geese"
+        "The Drop Ship"
       ]
     },
     {
@@ -403,7 +403,7 @@ export const QUESTION_BANK = {
         "Supply Llama",
         "Loot Alpaca",
         "Treasure Donkey",
-        "A disco-dancing hippo stuffed with pretzels"
+        "Prize Pony"
       ]
     },
     {
@@ -413,7 +413,7 @@ export const QUESTION_BANK = {
         "Yoshi",
         "Bowser Jr.",
         "Koopa Troopa",
-        "Mr. Snuggles the Homework-Eating Iguana"
+        "Birdo"
       ]
     },
     {
@@ -423,7 +423,7 @@ export const QUESTION_BANK = {
         "Fire Flower",
         "Super Star",
         "Super Leaf",
-        "A jalapeno pepper dipped in hot sauce"
+        "Super Mushroom"
       ]
     },
     {
@@ -433,7 +433,7 @@ export const QUESTION_BANK = {
         "Spiny Shell (Blue Shell)",
         "Red Shell",
         "Bullet Bill",
-        "A giant rolling meatball chasing your kart"
+        "Bob-omb"
       ]
     },
     {
@@ -443,7 +443,7 @@ export const QUESTION_BANK = {
         "Rainbow Road",
         "Bowser's Castle",
         "Moo Moo Meadows",
-        "The Great Slippery Banana-Peel Speedway"
+        "Wario's Gold Mine"
       ]
     },
     {
@@ -453,7 +453,7 @@ export const QUESTION_BANK = {
         "Raichu",
         "Pichu",
         "Jolteon",
-        "Sparky the Over-Caffeinated Gerbil"
+        "Electabuzz"
       ]
     },
     {
@@ -463,7 +463,7 @@ export const QUESTION_BANK = {
         "Bulbasaur, Charmander, and Squirtle",
         "Chikorita, Cyndaquil, and Totodile",
         "Treecko, Torchic, and Mudkip",
-        "A grumpy toaster, a wet sock, and a rubber chicken"
+        "Turtwig, Chimchar, and Piplup"
       ]
     },
     {
@@ -473,7 +473,7 @@ export const QUESTION_BANK = {
         "Gold Rings",
         "Chaos Emeralds",
         "Power Stars",
-        "Crunchy onion rings from the drive-thru"
+        "Silver Coins"
       ]
     },
     {
@@ -483,7 +483,7 @@ export const QUESTION_BANK = {
         "Tails",
         "Knuckles",
         "Shadow",
-        "Wiggles the Propeller-Powered Ferret"
+        "Silver"
       ]
     },
     {
@@ -493,7 +493,7 @@ export const QUESTION_BANK = {
         "Inhaling enemies and copying their powers",
         "Bouncing off walls like a pinball",
         "Turning invisible whenever he sneezes",
-        "Winning every spelling bee by eating the dictionary"
+        "Stretching his arms to grab distant ledges"
       ]
     },
     {
@@ -503,7 +503,7 @@ export const QUESTION_BANK = {
         "Vents",
         "Teleporters",
         "Escape pods",
-        "Giant laundry chutes filled with marshmallow fluff"
+        "Airlocks"
       ]
     },
     {
@@ -513,7 +513,7 @@ export const QUESTION_BANK = {
         "Link",
         "Zelda",
         "Ganondorf",
-        "Duke Sprout of the Lost Gym Shorts"
+        "Hyrule"
       ]
     },
     {
@@ -523,7 +523,7 @@ export const QUESTION_BANK = {
         "Launch them past the blast zone off the edge of the stage",
         "Drain their health bar all the way down to zero",
         "Pin them to the floor for a three-second count",
-        "Challenge them to a staring contest until they blink"
+        "Break their shield three times in a single round"
       ]
     },
     {
@@ -533,7 +533,7 @@ export const QUESTION_BANK = {
         "Tom Nook",
         "Blathers",
         "K.K. Slider",
-        "A grumpy badger demanding fifty shiny pebbles by Friday"
+        "Isabelle"
       ]
     },
     {
@@ -543,7 +543,7 @@ export const QUESTION_BANK = {
         "Soccer",
         "Ice hockey",
         "Tennis",
-        "Extreme underwater synchronized thumb wrestling"
+        "Basketball"
       ]
     },
     {
@@ -553,7 +553,7 @@ export const QUESTION_BANK = {
         "Gem Grab",
         "Brawl Ball",
         "Showdown",
-        "The Great Dodgeball Panic of Fifth Period"
+        "Heist"
       ]
     },
     {
@@ -563,7 +563,7 @@ export const QUESTION_BANK = {
         "A square cube",
         "A glowing triangle",
         "A bouncing circle",
-        "A confused waffle trying to escape the syrup bottle"
+        "A spinning diamond"
       ]
     },
     {
@@ -573,7 +573,7 @@ export const QUESTION_BANK = {
         "The ghosts turn blue and Pac-Man can eat them",
         "Pac-Man doubles in size and smashes through walls",
         "The ghosts freeze in place for ten seconds",
-        "The ghosts stop chasing him and open a taco truck"
+        "Pac-Man speeds up and becomes invincible to ghosts"
       ]
     },
     {
@@ -583,7 +583,7 @@ export const QUESTION_BANK = {
         "Blinky, Pinky, Inky, and Clyde",
         "Blinky, Winky, Stinky, and Clyde",
         "Zippy, Bouncy, Sneaky, and Grumpy",
-        "Squiggles, Pickles, Waffles, and Professor Honk"
+        "Blinky, Pinky, Sue, and Funky"
       ]
     }
   ],
@@ -595,7 +595,7 @@ export const QUESTION_BANK = {
         "Anxiety, Envy, Ennui, and Embarrassment",
         "Curiosity, Pride, Confusion, and Jealousy",
         "Bravery, Patience, Surprise, and Determination",
-        "Hangry, Naptime, Brainfreeze, and Taco Tuesday"
+        "Nostalgia, Guilt, Excitement, and Boredom"
       ]
     },
     {
@@ -605,7 +605,7 @@ export const QUESTION_BANK = {
         "Bing Bong",
         "Bongo",
         "Mr. Whiskers",
-        "Sir Honks-a-Lot the Disco Walrus"
+        "Ziggy"
       ]
     },
     {
@@ -615,7 +615,7 @@ export const QUESTION_BANK = {
         "Pizza Planet",
         "Galaxy Slice",
         "Cosmic Crust",
-        "Cheesy Crater's All-You-Can-Slurp Noodle Dome"
+        "Astro Pizza"
       ]
     },
     {
@@ -625,7 +625,7 @@ export const QUESTION_BANK = {
         "P. Sherman, 42 Wallaby Way, Sydney",
         "Dr. Sherman, 24 Kangaroo Lane, Sydney",
         "P. Sherman, 88 Harbor Road, Sydney",
-        "Captain Crabby, 999 Soggy Waffle Street, Atlantis"
+        "P. Sherman, 42 Koala Court, Sydney"
       ]
     },
     {
@@ -635,7 +635,7 @@ export const QUESTION_BANK = {
         "No capes",
         "No shiny metallic boots",
         "No bright yellow masks",
-        "No built-in popcorn poppers in the sleeves"
+        "No oversized utility belts"
       ]
     },
     {
@@ -645,7 +645,7 @@ export const QUESTION_BANK = {
         "Dante",
         "Pepita",
         "Mateo",
-        "Barktholomew the Undercover Burrito Inspector"
+        "Chico"
       ]
     },
     {
@@ -655,7 +655,7 @@ export const QUESTION_BANK = {
         "Anton Ego",
         "Auguste Gusteau",
         "Chef Skinner",
-        "Lord Pickypants the Professional Soup Sniffer"
+        "Alfredo Linguini"
       ]
     },
     {
@@ -665,7 +665,7 @@ export const QUESTION_BANK = {
         "Arendelle",
         "Corona",
         "Weselton",
-        "Chillsville, Population: Three Penguins in a Trench Coat"
+        "DunBroch"
       ]
     },
     {
@@ -675,7 +675,7 @@ export const QUESTION_BANK = {
         "The Heart of Te Fiti",
         "The Shell of Motunui",
         "The Star of Lalotai",
-        "A Glow-in-the-Dark Rubber Duck Named Kevin"
+        "The Pearl of the Ocean"
       ]
     },
     {
@@ -685,7 +685,7 @@ export const QUESTION_BANK = {
         "Mirabel",
         "Isabela",
         "Luisa",
-        "Cousin Gerald, who is actually two ferrets in a poncho"
+        "Dolores"
       ]
     },
     {
@@ -695,7 +695,7 @@ export const QUESTION_BANK = {
         "Sloths",
         "Tortoises",
         "Koalas",
-        "Sleepy potatoes wearing tiny clip-on ties"
+        "Manatees"
       ]
     },
     {
@@ -705,7 +705,7 @@ export const QUESTION_BANK = {
         "A personal healthcare companion",
         "A city search-and-rescue firefighter",
         "A competitive underground bot-fighter",
-        "A giant marshmallow that grades math homework"
+        "A household cleaning assistant"
       ]
     },
     {
@@ -715,7 +715,7 @@ export const QUESTION_BANK = {
         "Onions",
         "Parfaits",
         "Cakes",
-        "A seven-layer nacho tower guarded by a grumpy goose"
+        "Lasagna"
       ]
     },
     {
@@ -725,7 +725,7 @@ export const QUESTION_BANK = {
         "The Dragon Warrior",
         "The Jade Master",
         "The Golden Lotus",
-        "The Supreme Dumpling Flipper of Pancake Peak"
+        "The Iron Tiger"
       ]
     },
     {
@@ -735,7 +735,7 @@ export const QUESTION_BANK = {
         "Night Fury",
         "Deadly Nadder",
         "Monstrous Nightmare",
-        "A Turbo-Charged Pickle Lizard"
+        "Hideous Zippleback"
       ]
     },
     {
@@ -745,7 +745,7 @@ export const QUESTION_BANK = {
         "Mr. Snake",
         "Mr. Shark",
         "Mr. Piranha",
-        "Professor Hamster in a Squeaky Jet Pack"
+        "Ms. Tarantula"
       ]
     },
     {
@@ -755,7 +755,7 @@ export const QUESTION_BANK = {
         "A gosling",
         "A fox kit",
         "A baby opossum",
-        "A tiny tyrannosaurus wearing rain boots"
+        "A bear cub"
       ]
     },
     {
@@ -765,7 +765,7 @@ export const QUESTION_BANK = {
         "The Moon",
         "The International Space Station",
         "The planet Mars",
-        "A giant floating wheel of cheddar cheese"
+        "The rings of Saturn"
       ]
     },
     {
@@ -775,7 +775,7 @@ export const QUESTION_BANK = {
         "Bananas",
         "Pineapples",
         "Apples",
-        "Pickled cucumbers stuffed with bubblegum"
+        "Mangoes"
       ]
     },
     {
@@ -785,7 +785,7 @@ export const QUESTION_BANK = {
         "Luigi",
         "Princess Peach",
         "Toad",
-        "A dramatic llama in a green plumber hat"
+        "Donkey Kong"
       ]
     },
     {
@@ -795,7 +795,7 @@ export const QUESTION_BANK = {
         "Miles Morales",
         "Peter B. Parker",
         "Miguel O'Hara",
-        "Greg the Pigeon Who Learned Karate"
+        "Ben Reilly"
       ]
     },
     {
@@ -805,7 +805,7 @@ export const QUESTION_BANK = {
         "Spider-Ham",
         "Spider-Pig",
         "Porker-Man",
-        "Captain Bacon-Bits of the Barnyard Brigade"
+        "Spider-Boar"
       ]
     },
     {
@@ -815,7 +815,7 @@ export const QUESTION_BANK = {
         "\"Everything Is Awesome\"",
         "\"Build It Up Together\"",
         "\"Master Builder Blues\"",
-        "\"Help, I Just Stepped on a Barefoot Brick\""
+        "\"Brick by Brick\""
       ]
     },
     {
@@ -825,7 +825,7 @@ export const QUESTION_BANK = {
         "A tube of Krazy Glue",
         "A roll of duct tape",
         "A bottle of nail polish remover",
-        "A haunted stapler powered by expired mayonnaise"
+        "A jar of rubber cement"
       ]
     },
     {
@@ -835,7 +835,7 @@ export const QUESTION_BANK = {
         "ANDY",
         "BONNIE",
         "SID",
-        "PROPERTY OF A VERY CONFUSED SQUIRREL"
+        "MOLLY"
       ]
     }
   ],
@@ -847,7 +847,7 @@ export const QUESTION_BANK = {
         "Swifties",
         "Taylors",
         "Sparklers",
-        "The Secret Society of Glittery Hedgehogs"
+        "Swiftsters"
       ]
     },
     {
@@ -857,7 +857,7 @@ export const QUESTION_BANK = {
         "The Eras Tour",
         "The Folklore Tour",
         "The Midnight Sky Tour",
-        "The Great Backyard Kazoo Extravaganza"
+        "The Anthology Tour"
       ]
     },
     {
@@ -867,7 +867,7 @@ export const QUESTION_BANK = {
         "\"Believer\"",
         "\"Thunder\"",
         "\"Radioactive\"",
-        "\"My Homework Was Eaten by a Tap-Dancing Frog\""
+        "\"Demons\""
       ]
     },
     {
@@ -877,7 +877,7 @@ export const QUESTION_BANK = {
         "\"Uptown Funk\"",
         "\"24K Magic\"",
         "\"Locked Out of Heaven\"",
-        "\"Downtown Polka for Confused Seagulls\""
+        "\"Treasure\""
       ]
     },
     {
@@ -887,7 +887,7 @@ export const QUESTION_BANK = {
         "\"drivers license\"",
         "\"good 4 u\"",
         "\"vampire\"",
-        "\"shopping cart permit\""
+        "\"deja vu\""
       ]
     },
     {
@@ -897,7 +897,7 @@ export const QUESTION_BANK = {
         "\"Firework\"",
         "\"Roar\"",
         "\"Dark Horse\"",
-        "\"Exploding Macaroni\""
+        "\"Teenage Dream\""
       ]
     },
     {
@@ -907,7 +907,7 @@ export const QUESTION_BANK = {
         "South Korea",
         "Japan",
         "Singapore",
-        "The Floating Archipelago of Yodeling Alpacas"
+        "Thailand"
       ]
     },
     {
@@ -917,7 +917,7 @@ export const QUESTION_BANK = {
         "Divide (÷)",
         "Multiply (×)",
         "Plus (+)",
-        "Spaghetti Squiggle (~)"
+        "Equals (=)"
       ]
     },
     {
@@ -927,7 +927,7 @@ export const QUESTION_BANK = {
         "Finneas",
         "Jack Antonoff",
         "Charlie Puth",
-        "Sir Bongo the Talking Microwave"
+        "Benny Blanco"
       ]
     },
     {
@@ -937,7 +937,7 @@ export const QUESTION_BANK = {
         "\"Can't Stop the Feeling!\"",
         "\"Mirrors\"",
         "\"Better Place\"",
-        "\"Can't Stop the Sneeze Attack!\""
+        "\"Rock Your Body\""
       ]
     },
     {
@@ -947,7 +947,7 @@ export const QUESTION_BANK = {
         "\"Happy\"",
         "\"Freedom\"",
         "\"Get Lucky\"",
-        "\"Mildly Confused About Tuesdays\""
+        "\"Just a Cloud Away\""
       ]
     },
     {
@@ -957,7 +957,7 @@ export const QUESTION_BANK = {
         "\"Try Everything\"",
         "\"Waka Waka\"",
         "\"Whenever, Wherever\"",
-        "\"Nap Whenever Possible\""
+        "\"Hips Don't Lie\""
       ]
     },
     {
@@ -967,7 +967,7 @@ export const QUESTION_BANK = {
         "Lin-Manuel Miranda",
         "Alan Menken",
         "Randy Newman",
-        "A singing toaster with a tiny conductor baton"
+        "Kristen Anderson-Lopez"
       ]
     },
     {
@@ -977,7 +977,7 @@ export const QUESTION_BANK = {
         "Idina Menzel",
         "Kristen Bell",
         "Auli'i Cravalho",
-        "A beatboxing polar bear on roller skates"
+        "Mandy Moore"
       ]
     },
     {
@@ -987,7 +987,7 @@ export const QUESTION_BANK = {
         "Jack Black",
         "Chris Pratt",
         "Seth Rogen",
-        "An operatic snapping turtle wearing a powdered wig"
+        "Charlie Day"
       ]
     },
     {
@@ -997,7 +997,7 @@ export const QUESTION_BANK = {
         "A Grammy Award",
         "An Oscar",
         "A Tony Award",
-        "The Golden Tambourine of Eternal Volume"
+        "An Emmy Award"
       ]
     },
     {
@@ -1007,7 +1007,7 @@ export const QUESTION_BANK = {
         "6",
         "4",
         "8",
-        "47, plus one emergency rubber band"
+        "5"
       ]
     },
     {
@@ -1017,7 +1017,7 @@ export const QUESTION_BANK = {
         "88",
         "64",
         "100",
-        "12, if a raccoon chewed off the rest"
+        "76"
       ]
     },
     {
@@ -1027,7 +1027,7 @@ export const QUESTION_BANK = {
         "The speed of a song",
         "The loudness of a song",
         "The number of instruments in a band",
-        "How many snacks the drummer eats backstage"
+        "The pitch of a note"
       ]
     },
     {
@@ -1037,7 +1037,7 @@ export const QUESTION_BANK = {
         "A cappella",
         "Crescendo",
         "Staccato",
-        "Buncha-Mouth-Noises Symphony"
+        "Falsetto"
       ]
     },
     {
@@ -1047,7 +1047,7 @@ export const QUESTION_BANK = {
         "ARMY",
         "BLINK",
         "Beliebers",
-        "The Polka-Dot Jellybean Patrol"
+        "Directioners"
       ]
     },
     {
@@ -1057,7 +1057,7 @@ export const QUESTION_BANK = {
         "Woodwinds",
         "Brass",
         "Percussion",
-        "Honking Kitchen Appliances"
+        "Strings"
       ]
     },
     {
@@ -1067,7 +1067,7 @@ export const QUESTION_BANK = {
         "The Billboard Hot 100",
         "The Grammy Top 50",
         "The American Melody Index",
-        "The Official Recess Humming Leaderboard"
+        "The Rolling Stone Top 100"
       ]
     },
     {
@@ -1077,7 +1077,7 @@ export const QUESTION_BANK = {
         "The chorus",
         "The verse",
         "The bridge",
-        "The Emergency Dance-Break Siren"
+        "The outro"
       ]
     },
     {
@@ -1087,7 +1087,7 @@ export const QUESTION_BANK = {
         "\"Coco\"",
         "\"Soul\"",
         "\"Luca\"",
-        "\"Finding My Missing Left Sock\""
+        "\"Turning Red\""
       ]
     }
   ],
@@ -1099,7 +1099,7 @@ export const QUESTION_BANK = {
         "The Chum Bucket",
         "The Salty Spitoon",
         "Weenie Hut Jr's",
-        "A haunted waffle truck run by three raccoons"
+        "The Kelp Shake"
       ]
     },
     {
@@ -1109,7 +1109,7 @@ export const QUESTION_BANK = {
         "The clarinet",
         "The oboe",
         "The saxophone",
-        "A giant kazoo powered by leaf blowers"
+        "The flute"
       ]
     },
     {
@@ -1119,7 +1119,7 @@ export const QUESTION_BANK = {
         "Blue Heeler",
         "Border Collie",
         "Australian Shepherd",
-        "A marshmallow wearing rain boots"
+        "Australian Kelpie"
       ]
     },
     {
@@ -1129,7 +1129,7 @@ export const QUESTION_BANK = {
         "Bingo",
         "Muffin",
         "Socks",
-        "Captain Noodle the Disco Penguin"
+        "Chloe"
       ]
     },
     {
@@ -1139,7 +1139,7 @@ export const QUESTION_BANK = {
         "Agent P",
         "Agent O",
         "Agent D",
-        "Commander Burrito Supreme"
+        "Agent M"
       ]
     },
     {
@@ -1149,7 +1149,7 @@ export const QUESTION_BANK = {
         "Doofenshmirtz Evil Incorporated",
         "Doofenshmirtz Gadget Industries",
         "Tri-State Villain Enterprises",
-        "Grumpy Pickle's Discount Roller Skates"
+        "Doofenshmirtz Inator Labs"
       ]
     },
     {
@@ -1159,7 +1159,7 @@ export const QUESTION_BANK = {
         "The Mystery Shack",
         "The Oddity Cabin",
         "The Gravity Lodge",
-        "A bouncy castle full of confused llamas"
+        "The Curiosity Shop"
       ]
     },
     {
@@ -1169,7 +1169,7 @@ export const QUESTION_BANK = {
         "A yellow triangle with one eye",
         "A floating purple cube with three eyes",
         "A glowing green diamond with horns",
-        "A grumpy toaster riding a skateboard"
+        "A glowing red pyramid with two eyes"
       ]
     },
     {
@@ -1179,7 +1179,7 @@ export const QUESTION_BANK = {
         "Appa",
         "Momo",
         "Naga",
-        "Sir Fluffernutter the Space Hamster"
+        "Pabu"
       ]
     },
     {
@@ -1189,7 +1189,7 @@ export const QUESTION_BANK = {
         "Air",
         "Water",
         "Earth",
-        "Melted nacho cheese"
+        "Fire"
       ]
     },
     {
@@ -1199,7 +1199,7 @@ export const QUESTION_BANK = {
         "Pallet Town",
         "Viridian City",
         "Cerulean City",
-        "Spaghetti Junction on Mars"
+        "Pewter City"
       ]
     },
     {
@@ -1209,7 +1209,7 @@ export const QUESTION_BANK = {
         "Meowth",
         "Wobbuffet",
         "Eevee",
-        "A sleepy sloth on a unicycle"
+        "Psyduck"
       ]
     },
     {
@@ -1219,7 +1219,7 @@ export const QUESTION_BANK = {
         "Beast Boy",
         "Cyborg",
         "Raven",
-        "A squirrel with a PhD in karate"
+        "Starfire"
       ]
     },
     {
@@ -1229,7 +1229,7 @@ export const QUESTION_BANK = {
         "A giant letter T",
         "A towering silver star",
         "A massive crescent moon",
-        "A gigantic rubber chicken wearing sunglasses"
+        "A giant golden shield"
       ]
     },
     {
@@ -1239,7 +1239,7 @@ export const QUESTION_BANK = {
         "A stretchy yellow dog",
         "A talking rainbow unicorn",
         "A flying green dragon",
-        "An invisible banana wearing sneakers"
+        "A shapeshifting orange cat"
       ]
     },
     {
@@ -1249,7 +1249,7 @@ export const QUESTION_BANK = {
         "Paris",
         "London",
         "Rome",
-        "A floating treehouse made of pancakes"
+        "Madrid"
       ]
     },
     {
@@ -1259,7 +1259,7 @@ export const QUESTION_BANK = {
         "Tikki",
         "Plagg",
         "Trixx",
-        "A caffeinated jellybean with a cape"
+        "Wayzz"
       ]
     },
     {
@@ -1269,7 +1269,7 @@ export const QUESTION_BANK = {
         "The Mystery Machine",
         "The Ghost Buster",
         "The Clue Cruiser",
-        "A monster truck shaped like a giant pickle"
+        "The Sleuth Mobile"
       ]
     },
     {
@@ -1279,7 +1279,7 @@ export const QUESTION_BANK = {
         "Spike",
         "Butch",
         "Brutus",
-        "Professor Snuggles the Laser Pigeon"
+        "Tyke"
       ]
     },
     {
@@ -1289,7 +1289,7 @@ export const QUESTION_BANK = {
         "\"Eh... what's up, Doc?\"",
         "\"That's all, folks!\"",
         "\"Sufferin' succotash!\"",
-        "\"Who put broccoli in my rocket ship?\""
+        "\"I tawt I taw a puddy tat!\""
       ]
     },
     {
@@ -1299,7 +1299,7 @@ export const QUESTION_BANK = {
         "Lasagna",
         "Pepperoni pizza",
         "Spaghetti and meatballs",
-        "Deep-fried shoelaces with glitter sauce"
+        "Macaroni and cheese"
       ]
     },
     {
@@ -1309,7 +1309,7 @@ export const QUESTION_BANK = {
         "Woodstock",
         "Linus",
         "Schroeder",
-        "A bowling ball named Kevin"
+        "Franklin"
       ]
     },
     {
@@ -1319,7 +1319,7 @@ export const QUESTION_BANK = {
         "A goldfish with legs",
         "A blue rabbit",
         "An orange tabby cat",
-        "A tap-dancing cactus in a cowboy hat"
+        "A green tree frog"
       ]
     },
     {
@@ -1329,7 +1329,7 @@ export const QUESTION_BANK = {
         "10",
         "8",
         "12",
-        "47, plus a pet T-Rex in the garage"
+        "9"
       ]
     },
     {
@@ -1339,7 +1339,7 @@ export const QUESTION_BANK = {
         "Pluto",
         "Goofy",
         "Max",
-        "A disco-dancing octopus named Gerald"
+        "Bolt"
       ]
     }
   ],
@@ -1351,7 +1351,7 @@ export const QUESTION_BANK = {
         "The Daily Bugle",
         "The Daily Planet",
         "The Gotham Gazette",
-        "The Weekly Hamster Gazette"
+        "The Daily Globe"
       ]
     },
     {
@@ -1361,7 +1361,7 @@ export const QUESTION_BANK = {
         "J.A.R.V.I.S.",
         "U.L.T.R.O.N.",
         "S.H.I.E.L.D.",
-        "A grumpy smart fridge that only orders pickles"
+        "F.R.I.D.A.Y."
       ]
     },
     {
@@ -1371,7 +1371,7 @@ export const QUESTION_BANK = {
         "Vibranium",
         "Adamantium",
         "Kryptonite",
-        "Recycled aluminum foil from leftover burritos"
+        "Titanium"
       ]
     },
     {
@@ -1381,7 +1381,7 @@ export const QUESTION_BANK = {
         "Mjolnir",
         "Stormbreaker",
         "Bifrost",
-        "The Mega-Bonk Squeaky Mallet 3000"
+        "Gungnir"
       ]
     },
     {
@@ -1391,7 +1391,7 @@ export const QUESTION_BANK = {
         "Gamma radiation",
         "Cosmic radiation",
         "Solar radiation",
-        "Too many glow-in-the-dark gummy worms"
+        "Ultraviolet radiation"
       ]
     },
     {
@@ -1401,7 +1401,7 @@ export const QUESTION_BANK = {
         "Wakanda",
         "Sokovia",
         "Asgard",
-        "Noodle-topia, Land of Endless Mac and Cheese"
+        "Latveria"
       ]
     },
     {
@@ -1411,7 +1411,7 @@ export const QUESTION_BANK = {
         "\"I am Groot\"",
         "\"We are Guardians\"",
         "\"I am Rocket\"",
-        "\"Pass the mashed potatoes\""
+        "\"Save the galaxy\""
       ]
     },
     {
@@ -1421,7 +1421,7 @@ export const QUESTION_BANK = {
         "The Eye of Agamotto",
         "The Cloak of Levitation",
         "The Tesseract",
-        "A lucky rubber ducky on a shoelace"
+        "The Darkhold"
       ]
     },
     {
@@ -1431,7 +1431,7 @@ export const QUESTION_BANK = {
         "Pym Particles",
         "Stark Particles",
         "Quantum Dust",
-        "Extra-sour lemonade sprinkles"
+        "Gamma Particles"
       ]
     },
     {
@@ -1441,7 +1441,7 @@ export const QUESTION_BANK = {
         "Alfred Pennyworth",
         "Commissioner Gordon",
         "Lucius Fox",
-        "A tuxedo-wearing goose with a monocle"
+        "Harvey Dent"
       ]
     },
     {
@@ -1451,7 +1451,7 @@ export const QUESTION_BANK = {
         "Gotham City",
         "Metropolis",
         "Central City",
-        "Cheeseburger Island"
+        "Star City"
       ]
     },
     {
@@ -1461,7 +1461,7 @@ export const QUESTION_BANK = {
         "Kryptonite",
         "Vibranium",
         "Uru metal",
-        "Cold broccoli from last Tuesday"
+        "Adamantium"
       ]
     },
     {
@@ -1471,7 +1471,7 @@ export const QUESTION_BANK = {
         "The Lasso of Truth",
         "The Sword of Justice",
         "The Shield of Athena",
-        "A glittery jump rope from gym class"
+        "The Bracelets of Victory"
       ]
     },
     {
@@ -1481,7 +1481,7 @@ export const QUESTION_BANK = {
         "Barry Allen",
         "Clark Kent",
         "Hal Jordan",
-        "Turbo Timmy the Rollerblading Ferret"
+        "Arthur Curry"
       ]
     },
     {
@@ -1491,7 +1491,7 @@ export const QUESTION_BANK = {
         "Atlantis",
         "Themyscira",
         "Asgard",
-        "The Deep-End Pool Party of Doom"
+        "Krypton"
       ]
     },
     {
@@ -1501,7 +1501,7 @@ export const QUESTION_BANK = {
         "Tatooine",
         "Jakku",
         "Hoth",
-        "Giant Sandbox #4"
+        "Naboo"
       ]
     },
     {
@@ -1511,7 +1511,7 @@ export const QUESTION_BANK = {
         "Anakin Skywalker",
         "Obi-Wan Kenobi",
         "Mace Windu",
-        "Darth Cupcake the Mildly Annoyed"
+        "Qui-Gon Jinn"
       ]
     },
     {
@@ -1521,7 +1521,7 @@ export const QUESTION_BANK = {
         "Grogu",
         "Yaddle",
         "Boba",
-        "Lil' Broccoli Sprout"
+        "Jango"
       ]
     },
     {
@@ -1531,7 +1531,7 @@ export const QUESTION_BANK = {
         "Dagobah",
         "Endor",
         "Naboo",
-        "Mosquito Soup Vacation Resort"
+        "Kashyyyk"
       ]
     },
     {
@@ -1541,7 +1541,7 @@ export const QUESTION_BANK = {
         "C-3PO",
         "BB-8",
         "K-2SO",
-        "A talking toaster that screams when bread pops up"
+        "IG-11"
       ]
     },
     {
@@ -1551,7 +1551,7 @@ export const QUESTION_BANK = {
         "A Wookiee",
         "An Ewok",
         "A Jawa",
-        "A walking shag carpet with sunglasses"
+        "A Gungan"
       ]
     },
     {
@@ -1561,7 +1561,7 @@ export const QUESTION_BANK = {
         "A kyber crystal",
         "An infinity stone",
         "A plasma gem",
-        "A AA battery stolen from a TV remote"
+        "A Force crystal"
       ]
     },
     {
@@ -1571,7 +1571,7 @@ export const QUESTION_BANK = {
         "Optimus Prime",
         "Bumblebee",
         "Megatron",
-        "Sir Honks-a-Lot the Dancing School Bus"
+        "Ironhide"
       ]
     },
     {
@@ -1581,7 +1581,7 @@ export const QUESTION_BANK = {
         "The Decepticons",
         "The Autobots",
         "The Cybertrons",
-        "The Grumpy Lawn Mowers"
+        "The Predacons"
       ]
     },
     {
@@ -1591,7 +1591,7 @@ export const QUESTION_BANK = {
         "A raccoon",
         "A badger",
         "A red panda",
-        "A fluffy bowling pin with jet boots"
+        "A ferret"
       ]
     }
   ],
@@ -1603,7 +1603,7 @@ export const QUESTION_BANK = {
         "Rowley Jefferson",
         "Fregley",
         "Chirag Gupta",
-        "A squirrel running a lemonade stand"
+        "Bryce Anderson"
       ]
     },
     {
@@ -1613,7 +1613,7 @@ export const QUESTION_BANK = {
         "Löded Diper",
         "The Cheese Touch",
         "Twisted Wizard",
-        "The Sizzling Pancakes of Doom"
+        "The Garage Bandits"
       ]
     },
     {
@@ -1623,7 +1623,7 @@ export const QUESTION_BANK = {
         "Petey",
         "Flippy",
         "Piggy",
-        "Sir Bananas the Tax Accountant"
+        "Crunky"
       ]
     },
     {
@@ -1633,7 +1633,7 @@ export const QUESTION_BANK = {
         "George Beard and Harold Hutchins",
         "Greg Heffley and Rowley Jefferson",
         "Jack and Annie",
-        "Two raccoons stacked inside a trench coat"
+        "Nate Wright and Francis Pope"
       ]
     },
     {
@@ -1643,7 +1643,7 @@ export const QUESTION_BANK = {
         "Snapping fingers",
         "Ringing the school bell",
         "Whistling a superhero tune",
-        "A tuba playing the birthday song underwater"
+        "Clapping hands twice"
       ]
     },
     {
@@ -1653,7 +1653,7 @@ export const QUESTION_BANK = {
         "Fluffy",
         "Fang",
         "Norbert",
-        "A Chihuahua with a tiny megaphone"
+        "Buckbeak"
       ]
     },
     {
@@ -1663,7 +1663,7 @@ export const QUESTION_BANK = {
         "Quidditch",
         "Gobstones",
         "Wizard's Chess",
-        "Extreme Trampoline Dodgeball with Marshmallows"
+        "Exploding Snap"
       ]
     },
     {
@@ -1673,7 +1673,7 @@ export const QUESTION_BANK = {
         "Hufflepuff",
         "Ravenclaw",
         "Slytherin",
-        "Toasterpuff"
+        "Gryffindor"
       ]
     },
     {
@@ -1683,7 +1683,7 @@ export const QUESTION_BANK = {
         "Poseidon",
         "Zeus",
         "Hades",
-        "The mythical god of lost TV remotes"
+        "Apollo"
       ]
     },
     {
@@ -1693,7 +1693,7 @@ export const QUESTION_BANK = {
         "A ballpoint pen",
         "A silver wristwatch",
         "A bronze pocketknife",
-        "A slightly squished granola bar"
+        "A brass keychain"
       ]
     },
     {
@@ -1703,7 +1703,7 @@ export const QUESTION_BANK = {
         "MudWings",
         "SandWings",
         "SeaWings",
-        "Buffalo-SauceWings"
+        "SkyWings"
       ]
     },
     {
@@ -1713,7 +1713,7 @@ export const QUESTION_BANK = {
         "Tui T. Sutherland",
         "Erin Hunter",
         "Rick Riordan",
-        "A dragon typing very carefully with giant claws"
+        "Shannon Messenger"
       ]
     },
     {
@@ -1723,7 +1723,7 @@ export const QUESTION_BANK = {
         "Mr. Wolf",
         "Mr. Shark",
         "Mr. Snake",
-        "Mr. Hamster Who Owes Everyone Five Dollars"
+        "Mr. Piranha"
       ]
     },
     {
@@ -1733,7 +1733,7 @@ export const QUESTION_BANK = {
         "Jack and Annie",
         "Dipper and Mabel",
         "Peter and Lucy",
-        "Biscuit and Gravy"
+        "Max and Ruby"
       ]
     },
     {
@@ -1743,7 +1743,7 @@ export const QUESTION_BANK = {
         "Moving objects with her mind",
         "Turning invisible whenever she whispers",
         "Talking to animals in the schoolyard",
-        "Making broccoli taste like cotton candy"
+        "Reading people's thoughts from across the room"
       ]
     },
     {
@@ -1753,7 +1753,7 @@ export const QUESTION_BANK = {
         "Augustus Gloop",
         "Mike Teavee",
         "Veruca Salt",
-        "A seagull trying to steal a giant pretzel"
+        "Violet Beauregarde"
       ]
     },
     {
@@ -1763,7 +1763,7 @@ export const QUESTION_BANK = {
         "Big Friendly Giant",
         "Brave Forest Guardian",
         "Best Flying Goblin",
-        "Burping Flamingo General"
+        "Bold Forgotten Giant"
       ]
     },
     {
@@ -1773,7 +1773,7 @@ export const QUESTION_BANK = {
         "Emily Hayes",
         "Raina Telgemeier",
         "Sophie Foster",
-        "A goldfish with a black belt in karate"
+        "Annabeth Chase"
       ]
     },
     {
@@ -1783,7 +1783,7 @@ export const QUESTION_BANK = {
         "Some Pig",
         "Terrific",
         "Humble",
-        "Free Wi-Fi"
+        "Radiant"
       ]
     },
     {
@@ -1793,7 +1793,7 @@ export const QUESTION_BANK = {
         "It is a palindrome spelled the same backward and forward",
         "It is an anagram of the camp warden's name",
         "It uses every single vowel in the alphabet",
-        "It is the secret cheat code for unlimited cafeteria pizza"
+        "It was taken from a famous outlaw's nickname"
       ]
     },
     {
@@ -1803,7 +1803,7 @@ export const QUESTION_BANK = {
         "Auggie Pullman",
         "Jack Will",
         "Julian Albans",
-        "Captain Pickles from Planet Noodle"
+        "Amos Conti"
       ]
     },
     {
@@ -1813,7 +1813,7 @@ export const QUESTION_BANK = {
         "Brightbill",
         "Fink",
         "Chitchat",
-        "Sir Honks-a-Lot the Skateboarding Duck"
+        "Loudwing"
       ]
     },
     {
@@ -1823,7 +1823,7 @@ export const QUESTION_BANK = {
         "R. L. Stine",
         "Roald Dahl",
         "Jeff Kinney",
-        "A skeleton who only writes with glow-in-the-dark crayons"
+        "Lemony Snicket"
       ]
     },
     {
@@ -1833,7 +1833,7 @@ export const QUESTION_BANK = {
         "Slappy",
         "Chucky",
         "Wally",
-        "Mr. Wobbles the Haunted Stapler"
+        "Mr. Wood"
       ]
     },
     {
@@ -1843,7 +1843,7 @@ export const QUESTION_BANK = {
         "Truffula Trees",
         "Bar-ba-loot Trees",
         "Sneetch Trees",
-        "Spaghetti-and-Meatball Bushes"
+        "Swomee-Swan Trees"
       ]
     }
   ],
@@ -1855,7 +1855,7 @@ export const QUESTION_BANK = {
         "A giant panda",
         "A golden eagle",
         "A grizzly bear",
-        "A giant slice of pepperoni pizza on roller skates"
+        "A Bengal tiger"
       ]
     },
     {
@@ -1865,7 +1865,7 @@ export const QUESTION_BANK = {
         "Feastables",
         "Beast Bites",
         "Prime Crunch",
-        "Mega-Chomp Sardine Bars"
+        "Beast Bars"
       ]
     },
     {
@@ -1875,7 +1875,7 @@ export const QUESTION_BANK = {
         "Kansas City Chiefs",
         "Buffalo Bills",
         "San Francisco 49ers",
-        "The Backyard Lawn-Chair Lions"
+        "Philadelphia Eagles"
       ]
     },
     {
@@ -1885,7 +1885,7 @@ export const QUESTION_BANK = {
         "Career points scored",
         "Career three-pointers made",
         "Career blocked shots",
-        "Most high-fives given during a single halftime show"
+        "Career rebounds grabbed"
       ]
     },
     {
@@ -1895,7 +1895,7 @@ export const QUESTION_BANK = {
         "Golden State Warriors",
         "Los Angeles Lakers",
         "Boston Celtics",
-        "The Moon-Bounce All-Stars"
+        "Chicago Bulls"
       ]
     },
     {
@@ -1905,7 +1905,7 @@ export const QUESTION_BANK = {
         "Argentina",
         "Brazil",
         "Spain",
-        "The Republic of Giant Inflatable Giraffes"
+        "Portugal"
       ]
     },
     {
@@ -1915,7 +1915,7 @@ export const QUESTION_BANK = {
         "University of Iowa",
         "University of Connecticut",
         "Louisiana State University",
-        "The School of Competitive Pillow-Fort Building"
+        "University of South Carolina"
       ]
     },
     {
@@ -1925,7 +1925,7 @@ export const QUESTION_BANK = {
         "Pitching",
         "Catching",
         "Playing shortstop",
-        "Juggling three hot dogs while running the bases"
+        "Playing center field"
       ]
     },
     {
@@ -1935,7 +1935,7 @@ export const QUESTION_BANK = {
         "Artistic gymnastics",
         "Figure skating",
         "Platform diving",
-        "Synchronized shopping-cart racing"
+        "Track and field"
       ]
     },
     {
@@ -1945,7 +1945,7 @@ export const QUESTION_BANK = {
         "Tight end",
         "Wide receiver",
         "Linebacker",
-        "Chief Nacho-Cheese Inspector"
+        "Running back"
       ]
     },
     {
@@ -1955,7 +1955,7 @@ export const QUESTION_BANK = {
         "Denmark",
         "Sweden",
         "Germany",
-        "The Secret Underground Kingdom of Barefoot Pain"
+        "Norway"
       ]
     },
     {
@@ -1965,7 +1965,7 @@ export const QUESTION_BANK = {
         "Play well",
         "Build tall",
         "Snap tight",
-        "Never vacuum under the couch"
+        "Stack bricks"
       ]
     },
     {
@@ -1975,7 +1975,7 @@ export const QUESTION_BANK = {
         "Energy cards",
         "Trainer cards",
         "Stadium cards",
-        "Expired Chuck E. Cheese coupons"
+        "Item cards"
       ]
     },
     {
@@ -1985,7 +1985,7 @@ export const QUESTION_BANK = {
         "Charizard",
         "Blastoise",
         "Venusaur",
-        "A sleepy walrus wearing sunglasses"
+        "Mewtwo"
       ]
     },
     {
@@ -1995,7 +1995,7 @@ export const QUESTION_BANK = {
         "9",
         "6",
         "12",
-        "4,000 if you peel the stickers off and panic"
+        "8"
       ]
     },
     {
@@ -2005,7 +2005,7 @@ export const QUESTION_BANK = {
         "Hungary",
         "Poland",
         "Switzerland",
-        "Puzzlelandia on the planet Cube"
+        "Austria"
       ]
     },
     {
@@ -2015,7 +2015,7 @@ export const QUESTION_BANK = {
         "The character's name and short bio",
         "A secret cheat code for Roblox",
         "A recipe for marshmallow frosting",
-        "A warning not to feed it jellyfish after midnight"
+        "A numbered collector's checklist of the whole squad"
       ]
     },
     {
@@ -2025,7 +2025,7 @@ export const QUESTION_BANK = {
         "All-steel insulated vacuum thermoses",
         "Plastic lunchboxes for elementary schools",
         "Glass soda bottles for baseball stadiums",
-        "Indestructible soup bowls for hungry pirates"
+        "Cast-iron camping skillets for outdoor cooking"
       ]
     },
     {
@@ -2035,7 +2035,7 @@ export const QUESTION_BANK = {
         "Orange",
         "Neon green",
         "Electric blue",
-        "Invisible glitter polka-dot"
+        "Bright yellow"
       ]
     },
     {
@@ -2045,7 +2045,7 @@ export const QUESTION_BANK = {
         "4",
         "2",
         "6",
-        "The entire deck plus a stack of sticky notes"
+        "8"
       ]
     },
     {
@@ -2055,7 +2055,7 @@ export const QUESTION_BANK = {
         "Changes the direction of play",
         "Forces everyone to swap hands",
         "Skips the next two players",
-        "Makes everyone walk backward to the kitchen"
+        "Makes the previous player draw two cards"
       ]
     },
     {
@@ -2065,7 +2065,7 @@ export const QUESTION_BANK = {
         "$200",
         "$100",
         "$500",
-        "Three shiny buttons and a slightly chewed pencil"
+        "$250"
       ]
     },
     {
@@ -2075,7 +2075,7 @@ export const QUESTION_BANK = {
         "Boardwalk",
         "Park Place",
         "Pennsylvania Avenue",
-        "A soggy cardboard fort in a puddle"
+        "Marvin Gardens"
       ]
     },
     {
@@ -2085,7 +2085,7 @@ export const QUESTION_BANK = {
         "5",
         "4",
         "6",
-        "17 onion rings stacked on a trophy"
+        "7"
       ]
     },
     {
@@ -2095,7 +2095,7 @@ export const QUESTION_BANK = {
         "Every 4 years",
         "Every 2 years",
         "Every 5 years",
-        "Whenever a groundhog wins a footrace"
+        "Every 3 years"
       ]
     }
   ],
@@ -2107,7 +2107,7 @@ export const QUESTION_BANK = {
         "A VHS tape",
         "A floppy disk",
         "A vinyl record",
-        "A toaster waffle wrapped in tin foil"
+        "A compact disc"
       ]
     },
     {
@@ -2117,7 +2117,7 @@ export const QUESTION_BANK = {
         "Toy Story",
         "A Bug’s Life",
         "Monsters, Inc",
-        "The Secret Diary of a Talking Stapler"
+        "Finding Nemo"
       ]
     },
     {
@@ -2127,7 +2127,7 @@ export const QUESTION_BANK = {
         "Neil Armstrong",
         "Buzz Aldrin",
         "John Glenn",
-        "A golden retriever in a shiny bike helmet"
+        "Alan Shepard"
       ]
     },
     {
@@ -2137,7 +2137,7 @@ export const QUESTION_BANK = {
         "The Game Boy",
         "The Nintendo DS",
         "The GameCube",
-        "The Pocket Potato 3000"
+        "The Nintendo 64"
       ]
     },
     {
@@ -2147,7 +2147,7 @@ export const QUESTION_BANK = {
         "Michael Jordan",
         "Magic Johnson",
         "Larry Bird",
-        "A giraffe wearing high-top sneakers"
+        "Kobe Bryant"
       ]
     },
     {
@@ -2157,7 +2157,7 @@ export const QUESTION_BANK = {
         "A DeLorean",
         "A Corvette",
         "A Mustang",
-        "A motorized shopping cart with racing stripes"
+        "A Camaro"
       ]
     },
     {
@@ -2167,7 +2167,7 @@ export const QUESTION_BANK = {
         "The Beatles",
         "The Rolling Stones",
         "Queen",
-        "Four Singing Squirrels in Matching Bowties"
+        "Led Zeppelin"
       ]
     },
     {
@@ -2177,7 +2177,7 @@ export const QUESTION_BANK = {
         "Ruby slippers",
         "Glass slippers",
         "Golden boots",
-        "Light-up Crocs set to sport mode"
+        "Diamond slippers"
       ]
     },
     {
@@ -2187,7 +2187,7 @@ export const QUESTION_BANK = {
         "Michael Jackson",
         "Elvis Presley",
         "Prince",
-        "A tap-dancing flamingo in a sequined glove"
+        "Stevie Wonder"
       ]
     },
     {
@@ -2197,7 +2197,7 @@ export const QUESTION_BANK = {
         "Jurassic Park",
         "King Kong",
         "Godzilla",
-        "Grandpa’s Backyard Lizard Club"
+        "The Land Before Time"
       ]
     },
     {
@@ -2207,7 +2207,7 @@ export const QUESTION_BANK = {
         "A Tamagotchi",
         "A Furby",
         "A Beanie Baby",
-        "A pocket-sized grumpy potato"
+        "A Polly Pocket"
       ]
     },
     {
@@ -2217,7 +2217,7 @@ export const QUESTION_BANK = {
         "Snow White and the Seven Dwarfs",
         "Cinderella",
         "Pinocchio",
-        "Sleeping Hamster and the Three Cheese Puffs"
+        "Sleeping Beauty"
       ]
     },
     {
@@ -2227,7 +2227,7 @@ export const QUESTION_BANK = {
         "The Wright brothers",
         "The Warner brothers",
         "The Ringling brothers",
-        "Two ambitious pigeons with paper wings"
+        "The Grimm brothers"
       ]
     },
     {
@@ -2237,7 +2237,7 @@ export const QUESTION_BANK = {
         "Phone home",
         "Beam up",
         "Go north",
-        "Order tacos"
+        "Fly away"
       ]
     },
     {
@@ -2247,7 +2247,7 @@ export const QUESTION_BANK = {
         "Tetris",
         "Pac-Man",
         "Space Invaders",
-        "Extreme Laundry Folding Simulator"
+        "Frogger"
       ]
     },
     {
@@ -2257,7 +2257,7 @@ export const QUESTION_BANK = {
         "The Walkman",
         "The iPod",
         "The Boombox",
-        "The Pocket Concert Llama"
+        "The Discman"
       ]
     },
     {
@@ -2267,7 +2267,7 @@ export const QUESTION_BANK = {
         "Hakuna Matata",
         "Simba Safari",
         "Jambo Bwana",
-        "Banana Pajama"
+        "Asante Sana"
       ]
     },
     {
@@ -2277,7 +2277,7 @@ export const QUESTION_BANK = {
         "Star Wars",
         "Star Trek",
         "Close Encounters",
-        "Space Penguins vs Giant Meatballs"
+        "Lost in Space"
       ]
     },
     {
@@ -2287,7 +2287,7 @@ export const QUESTION_BANK = {
         "Elvis Presley",
         "Chuck Berry",
         "Frank Sinatra",
-        "A rock-and-roll walrus in blue suede shoes"
+        "Johnny Cash"
       ]
     },
     {
@@ -2297,7 +2297,7 @@ export const QUESTION_BANK = {
         "Ghostbusters",
         "Beetlejuice",
         "Gremlins",
-        "The Midnight Vacuum Cleaner Squad"
+        "The Addams Family"
       ]
     },
     {
@@ -2307,7 +2307,7 @@ export const QUESTION_BANK = {
         "Barbie",
         "American Girl",
         "Cabbage Patch Kid",
-        "Captain Sparkle-Socks"
+        "Raggedy Ann"
       ]
     },
     {
@@ -2317,7 +2317,7 @@ export const QUESTION_BANK = {
         "The Rubik’s Cube",
         "The Magic 8-Ball",
         "Bop It",
-        "The Unsolvable Sandwich Box"
+        "The Etch A Sketch"
       ]
     },
     {
@@ -2327,7 +2327,7 @@ export const QUESTION_BANK = {
         "Titanic",
         "Poseidon",
         "Jaws",
-        "The Great Rubber Ducky Bathtub Voyage"
+        "The Perfect Storm"
       ]
     },
     {
@@ -2337,7 +2337,7 @@ export const QUESTION_BANK = {
         "A pager (beeper)",
         "A walkie-talkie",
         "A compass",
-        "A miniature doorbell for your jeans"
+        "A pocket calculator"
       ]
     },
     {
@@ -2347,7 +2347,7 @@ export const QUESTION_BANK = {
         "Pac-Man",
         "Donkey Kong",
         "Galaga",
-        "Sir Chomp-a-Lot the Hungry Pancake"
+        "Dig Dug"
       ]
     },
     {
@@ -2357,7 +2357,7 @@ export const QUESTION_BANK = {
         "Abu",
         "Iago",
         "Rajah",
-        "Professor Pickles the Roller-Skating Monkey"
+        "Zazu"
       ]
     },
     {
@@ -2367,7 +2367,7 @@ export const QUESTION_BANK = {
         "A candelabra",
         "A mantel clock",
         "A teapot",
-        "A singing waffle iron"
+        "A feather duster"
       ]
     },
     {
@@ -2377,7 +2377,7 @@ export const QUESTION_BANK = {
         "A crab",
         "A lobster",
         "A flounder",
-        "A waterproof Chihuahua in swim goggles"
+        "A seahorse"
       ]
     },
     {
@@ -2387,7 +2387,7 @@ export const QUESTION_BANK = {
         "Mushu",
         "Cri-Kee",
         "Khan",
-        "Spicy Noodle McGee"
+        "Yao"
       ]
     },
     {
@@ -2397,7 +2397,7 @@ export const QUESTION_BANK = {
         "Paris",
         "London",
         "Miami",
-        "Nacho Cheese City"
+        "New York"
       ]
     },
     {
@@ -2407,7 +2407,7 @@ export const QUESTION_BANK = {
         "Finish the board game",
         "Burn the game board",
         "Bury the dice in the woods",
-        "Beat a chimpanzee at rock-paper-scissors"
+        "Roll double sixes"
       ]
     },
     {
@@ -2417,7 +2417,7 @@ export const QUESTION_BANK = {
         "The Looney Tunes",
         "The Animaniacs",
         "The Flintstones",
-        "The Neighborhood Otter Dunk Squad"
+        "The Jetsons"
       ]
     },
     {
@@ -2427,7 +2427,7 @@ export const QUESTION_BANK = {
         "Erases people’s memories",
         "Shrinks alien spaceships",
         "Translates alien languages",
-        "Turns broccoli into pepperoni pizza"
+        "Freezes time around it"
       ]
     },
     {
@@ -2437,7 +2437,7 @@ export const QUESTION_BANK = {
         "Five",
         "Three",
         "Seven",
-        "One million and a half"
+        "Ten"
       ]
     },
     {
@@ -2447,7 +2447,7 @@ export const QUESTION_BANK = {
         "Supercalifragilisticexpialidocious",
         "Antidisestablishmentarianism",
         "Floccinaucinihilipilification",
-        "Picklemuffinmarshmallowdoodle"
+        "Hippopotomonstrosesquippedaliophobia"
       ]
     },
     {
@@ -2457,7 +2457,7 @@ export const QUESTION_BANK = {
         "A bear",
         "A panther",
         "An orangutan",
-        "A grumpy moose on a unicycle"
+        "A tiger"
       ]
     },
     {
@@ -2467,7 +2467,7 @@ export const QUESTION_BANK = {
         "Thumper",
         "Flower",
         "Clover",
-        "Professor Fluffernutter"
+        "Cottontail"
       ]
     },
     {
@@ -2477,7 +2477,7 @@ export const QUESTION_BANK = {
         "A magic feather",
         "A golden peanut",
         "A circus ribbon",
-        "A coupon for half-off jetpacks"
+        "A silver bell"
       ]
     },
     {
@@ -2487,7 +2487,7 @@ export const QUESTION_BANK = {
         "A pumpkin",
         "A watermelon",
         "A wooden barrel",
-        "A giant inflatable bounce house"
+        "A wheelbarrow"
       ]
     },
     {
@@ -2497,7 +2497,7 @@ export const QUESTION_BANK = {
         "Snakes",
         "Spiders",
         "Heights",
-        "Pop quizzes in cursive handwriting"
+        "Rats"
       ]
     },
     {
@@ -2507,7 +2507,7 @@ export const QUESTION_BANK = {
         "Springfield",
         "Shelbyville",
         "Riverdale",
-        "Donutopia"
+        "Mayberry"
       ]
     },
     {
@@ -2517,7 +2517,7 @@ export const QUESTION_BANK = {
         "Tommy Pickles",
         "Chuckie Finster",
         "Phil DeVille",
-        "Captain Applesauce"
+        "Dil Pickles"
       ]
     },
     {
@@ -2527,7 +2527,7 @@ export const QUESTION_BANK = {
         "An aardvark",
         "A bear",
         "A mouse",
-        "A talking backpack with glasses"
+        "A rabbit"
       ]
     },
     {
@@ -2537,7 +2537,7 @@ export const QUESTION_BANK = {
         "A bow tie",
         "A top hat",
         "A pair of red suspenders",
-        "A sparkly cape made of bubble wrap"
+        "A checkered vest"
       ]
     },
     {
@@ -2547,7 +2547,7 @@ export const QUESTION_BANK = {
         "Liz",
         "Spike",
         "Pascal",
-        "General Homework"
+        "Rango"
       ]
     },
     {
@@ -2557,7 +2557,7 @@ export const QUESTION_BANK = {
         "Oscar the Grouch",
         "Grover",
         "Cookie Monster",
-        "Barnaby the Cranky Mailbox"
+        "Kermit the Frog"
       ]
     },
     {
@@ -2567,7 +2567,7 @@ export const QUESTION_BANK = {
         "A cardigan sweater and sneakers",
         "A raincoat and rain boots",
         "A denim jacket and loafers",
-        "A superhero suit and roller skates"
+        "A flannel shirt and slippers"
       ]
     },
     {
@@ -2577,7 +2577,7 @@ export const QUESTION_BANK = {
         "What’s up, Doc?",
         "That’s all, folks!",
         "Sufferin’ succotash!",
-        "Pass the ranch dressing!"
+        "Be vewy, vewy quiet!"
       ]
     },
     {
@@ -2587,7 +2587,7 @@ export const QUESTION_BANK = {
         "The Mystery Machine",
         "The Ghost Cruiser",
         "The Clue Mobile",
-        "The Snack-Time Zamboni"
+        "The Riddle Wagon"
       ]
     },
     {
@@ -2597,7 +2597,7 @@ export const QUESTION_BANK = {
         "The Krusty Krab",
         "The Chum Bucket",
         "The Salty Spitoon",
-        "King Kelp’s Soggy Pretzel Palace"
+        "The Kelp Shake"
       ]
     },
     {
@@ -2607,7 +2607,7 @@ export const QUESTION_BANK = {
         "A Super Mushroom",
         "A Fire Flower",
         "A Super Star",
-        "A giant meatball wearing a tiny plumber hat"
+        "A 1-Up Mushroom"
       ]
     },
     {
@@ -2617,7 +2617,7 @@ export const QUESTION_BANK = {
         "Link",
         "Zelda",
         "Ganon",
-        "Sir Clanks-a-Lot of Broccoli Woods"
+        "Impa"
       ]
     },
     {
@@ -2627,7 +2627,7 @@ export const QUESTION_BANK = {
         "Golden rings",
         "Gold coins",
         "Power stars",
-        "Sparkly onion rings from a drive-thru"
+        "Silver gems"
       ]
     },
     {
@@ -2637,7 +2637,7 @@ export const QUESTION_BANK = {
         "Nintendo 64",
         "Super Nintendo",
         "Nintendo GameCube",
-        "Nintendo Waffle Iron Deluxe"
+        "Nintendo Wii"
       ]
     },
     {
@@ -2647,7 +2647,7 @@ export const QUESTION_BANK = {
         "Triangle, Circle, Cross, and Square",
         "A, B, X, and Y",
         "Star, Heart, Diamond, and Club",
-        "Pizza Slice, Donut, Pretzel, and Toast"
+        "Diamond, Star, Hexagon, and Oval"
       ]
     },
     {
@@ -2657,7 +2657,7 @@ export const QUESTION_BANK = {
         "Bulbasaur, Charmander, and Squirtle",
         "Pikachu, Eevee, and Jigglypuff",
         "Chikorita, Cyndaquil, and Totodile",
-        "Toastasaur, Noodlemander, and Puddleduck"
+        "Treecko, Torchic, and Mudkip"
       ]
     },
     {
@@ -2667,7 +2667,7 @@ export const QUESTION_BANK = {
         "Table tennis",
         "Air hockey",
         "Baseball",
-        "Competitive marshmallow tossing"
+        "Basketball"
       ]
     },
     {
@@ -2677,7 +2677,7 @@ export const QUESTION_BANK = {
         "Turn it upside down and shake it",
         "Slide a plastic bar across the bottom",
         "Press a red reset button on the back",
-        "Politely ask it to forget what you drew"
+        "Twist both white knobs backward at once"
       ]
     },
     {
@@ -2687,7 +2687,7 @@ export const QUESTION_BANK = {
         "A Slinky",
         "A Yo-Yo",
         "A Pogo Stick",
-        "A very determined curly French fry"
+        "A Hula Hoop"
       ]
     },
     {
@@ -2697,7 +2697,7 @@ export const QUESTION_BANK = {
         "Clean soot off wallpaper",
         "Plug tiny leaks in kitchen pipes",
         "Polish tarnished silver spoons",
-        "Patch holes in runaway hot-air balloons"
+        "Seal drafts around winter windows"
       ]
     },
     {
@@ -2707,7 +2707,7 @@ export const QUESTION_BANK = {
         "Bright orange",
         "Jet black",
         "Neon green",
-        "Invisible polka-dot camouflage"
+        "Electric blue"
       ]
     },
     {
@@ -2717,7 +2717,7 @@ export const QUESTION_BANK = {
         "A red heart-shaped tag",
         "A gold star-shaped sticker",
         "A blue ribbon bow",
-        "A tiny handwritten passport from the North Pole"
+        "A silver metallic hang tag"
       ]
     },
     {
@@ -2727,7 +2727,7 @@ export const QUESTION_BANK = {
         "A Furby",
         "A Hatchimal",
         "A Tickle Me Elmo",
-        "A battery-powered cupcake gremlin"
+        "A Tamagotchi"
       ]
     },
     {
@@ -2737,7 +2737,7 @@ export const QUESTION_BANK = {
         "The Super Soaker",
         "The Slip ’N Slide",
         "The Nerf Blaster",
-        "The Mega-Sneeze Garden Hose"
+        "The Hydro Cannon"
       ]
     },
     {
@@ -2747,7 +2747,7 @@ export const QUESTION_BANK = {
         "Metal pie tins",
         "Wooden cutting boards",
         "Paper dinner plates",
-        "Extra-chewy leftover pancakes"
+        "Aluminum cake pans"
       ]
     },
     {
@@ -2757,7 +2757,7 @@ export const QUESTION_BANK = {
         "Atlantic City, New Jersey",
         "New York City, New York",
         "Chicago, Illinois",
-        "Pickleville, Mustardland"
+        "Boston, Massachusetts"
       ]
     },
     {
@@ -2767,7 +2767,7 @@ export const QUESTION_BANK = {
         "Babe Ruth",
         "Lou Gehrig",
         "Mickey Mantle",
-        "Barnaby \"Home-Run Badger\" McGee"
+        "Joe DiMaggio"
       ]
     },
     {
@@ -2777,7 +2777,7 @@ export const QUESTION_BANK = {
         "42",
         "24",
         "7",
-        "9,000 and a half"
+        "21"
       ]
     },
     {
@@ -2787,7 +2787,7 @@ export const QUESTION_BANK = {
         "Bee",
         "Wasp",
         "Scorpion",
-        "Grumpy jellyfish in boxing gloves"
+        "Hornet"
       ]
     },
     {
@@ -2797,7 +2797,7 @@ export const QUESTION_BANK = {
         "99",
         "88",
         "10",
-        "Zero-point-seven-five"
+        "66"
       ]
     },
     {
@@ -2807,7 +2807,7 @@ export const QUESTION_BANK = {
         "Two and a half times",
         "Two full times",
         "Three full times",
-        "Ninety times until you turn into a helicopter"
+        "One and a half times"
       ]
     },
     {
@@ -2817,7 +2817,7 @@ export const QUESTION_BANK = {
         "Queen",
         "AC/DC",
         "Bon Jovi",
-        "The Marching Platypuses"
+        "The Rolling Stones"
       ]
     },
     {
@@ -2827,7 +2827,7 @@ export const QUESTION_BANK = {
         "The Spice Girls",
         "Destiny’s Child",
         "The Backstreet Boys",
-        "The Salt and Pepper Shakers"
+        "TLC"
       ]
     },
     {
@@ -2837,7 +2837,7 @@ export const QUESTION_BANK = {
         "Mariah Carey",
         "Whitney Houston",
         "Celine Dion",
-        "Santa’s Backup Yodeler"
+        "Madonna"
       ]
     },
     {
@@ -2847,7 +2847,7 @@ export const QUESTION_BANK = {
         "LEGO",
         "Playmobil",
         "Lincoln Logs",
-        "Ouch-My-Foot Brick Company"
+        "Mega Bloks"
       ]
     },
     {
@@ -2857,7 +2857,7 @@ export const QUESTION_BANK = {
         "The Atlantic Ocean",
         "The Pacific Ocean",
         "The Indian Ocean",
-        "The Giant Backyard Kiddie Pool"
+        "The Arctic Ocean"
       ]
     },
     {
@@ -2867,7 +2867,7 @@ export const QUESTION_BANK = {
         "The Lincoln Memorial",
         "The Washington Monument",
         "The U.S. Capitol",
-        "The National Museum of Extra-Crunchy Nachos"
+        "The Jefferson Memorial"
       ]
     },
     {
@@ -2877,7 +2877,7 @@ export const QUESTION_BANK = {
         "Rosa Parks",
         "Harriet Tubman",
         "Ruby Bridges",
-        "Mayor Pickles of Pancake Town"
+        "Coretta Scott King"
       ]
     },
     {
@@ -2887,7 +2887,7 @@ export const QUESTION_BANK = {
         "Albert Einstein",
         "Isaac Newton",
         "Nikola Tesla",
-        "Professor Noodle-Brain the Mad Baker"
+        "Marie Curie"
       ]
     },
     {
@@ -2897,7 +2897,7 @@ export const QUESTION_BANK = {
         "Four",
         "Three",
         "Five",
-        "Forty-seven and one grumpy moose"
+        "Six"
       ]
     },
     {
@@ -2907,7 +2907,7 @@ export const QUESTION_BANK = {
         "San Francisco",
         "Los Angeles",
         "San Diego",
-        "Cheeseburger Junction"
+        "Sacramento"
       ]
     },
     {
@@ -2917,7 +2917,7 @@ export const QUESTION_BANK = {
         "California",
         "Florida",
         "Texas",
-        "The Great State of Marshmallowia"
+        "New York"
       ]
     },
     {
@@ -2927,7 +2927,7 @@ export const QUESTION_BANK = {
         "Magic Kingdom",
         "EPCOT",
         "Animal Kingdom",
-        "Broccoli World"
+        "Hollywood Studios"
       ]
     },
     {
@@ -2937,7 +2937,7 @@ export const QUESTION_BANK = {
         "NASA",
         "NOAA",
         "NATO",
-        "TACO"
+        "NACA"
       ]
     },
     {
@@ -2947,7 +2947,7 @@ export const QUESTION_BANK = {
         "The Hubble Space Telescope",
         "The James Webb Space Telescope",
         "The Kepler Space Telescope",
-        "The Giant Cardboard Paper-Towel Tube"
+        "The Spitzer Space Telescope"
       ]
     },
     {
@@ -2957,7 +2957,7 @@ export const QUESTION_BANK = {
         "A home telephone line",
         "A television cable outlet",
         "A radio antenna",
-        "A waffle iron"
+        "A standard wall power outlet"
       ]
     },
     {
@@ -2967,7 +2967,7 @@ export const QUESTION_BANK = {
         "Compact Discs (CDs)",
         "Floppy disks",
         "Blu-ray discs",
-        "Shiny Silver Frisbees for Raccoons"
+        "LaserDiscs"
       ]
     },
     {
@@ -2977,7 +2977,7 @@ export const QUESTION_BANK = {
         "Coins like quarters",
         "Postage stamps",
         "Subway tokens",
-        "Three shiny jellybeans"
+        "Paper dollar bills"
       ]
     },
     {
@@ -2987,7 +2987,7 @@ export const QUESTION_BANK = {
         "Polaroid",
         "Kodak",
         "Canon",
-        "Snap-a-Doodle"
+        "Nikon"
       ]
     },
     {
@@ -2997,7 +2997,7 @@ export const QUESTION_BANK = {
         "A chocolate bar",
         "A stick of butter",
         "A marshmallow",
-        "A frozen burrito wearing a sweater"
+        "A caramel candy"
       ]
     },
     {
@@ -3007,7 +3007,7 @@ export const QUESTION_BANK = {
         "Band-Aids",
         "Medical tape",
         "Ace bandages",
-        "Sticker-Socks for Fingers"
+        "Gauze pads"
       ]
     },
     {
@@ -3017,7 +3017,7 @@ export const QUESTION_BANK = {
         "Chocolate chip cookies",
         "Fudge brownies",
         "Snickerdoodles",
-        "Sardine-and-sprinkle muffins"
+        "Peanut butter cookies"
       ]
     },
     {
@@ -3027,7 +3027,7 @@ export const QUESTION_BANK = {
         "The Popsicle",
         "The ice cream cone",
         "Cotton candy",
-        "The Frozen Soup Lollipop"
+        "The snow cone"
       ]
     },
     {
@@ -3037,7 +3037,7 @@ export const QUESTION_BANK = {
         "Post-it Notes",
         "Index cards",
         "Bumper stickers",
-        "Magic Homework-Eating Squares"
+        "Mailing labels"
       ]
     },
     {
@@ -3047,7 +3047,7 @@ export const QUESTION_BANK = {
         "Thing 1 and Thing 2",
         "Tweedledum and Tweedledee",
         "Huey and Dewey",
-        "Bloop and Blop the Laundry Goblins"
+        "Chip and Dale"
       ]
     },
     {
@@ -3057,7 +3057,7 @@ export const QUESTION_BANK = {
         "A pig",
         "A lamb",
         "A goose",
-        "A skateboarding alligator"
+        "A goat"
       ]
     },
     {
@@ -3067,7 +3067,7 @@ export const QUESTION_BANK = {
         "Harry Potter and the Sorcerer’s Stone",
         "Harry Potter and the Chamber of Secrets",
         "Harry Potter and the Goblet of Fire",
-        "Harry Potter and the Missing Gym Shoe"
+        "Harry Potter and the Prisoner of Azkaban"
       ]
     },
     {
@@ -3077,7 +3077,7 @@ export const QUESTION_BANK = {
         "A beautiful butterfly",
         "A giant moth",
         "A spotted ladybug",
-        "A neon disco kangaroo"
+        "A bright dragonfly"
       ]
     },
     {
@@ -3087,7 +3087,7 @@ export const QUESTION_BANK = {
         "A wolf suit",
         "A bear suit",
         "A lion suit",
-        "A glittery octopus tuxedo"
+        "A tiger suit"
       ]
     },
     {
@@ -3097,7 +3097,7 @@ export const QUESTION_BANK = {
         "An encyclopedia set",
         "A telephone directory",
         "A thesaurus",
-        "The Big Book of Wild Guesses"
+        "An almanac"
       ]
     }
   ]

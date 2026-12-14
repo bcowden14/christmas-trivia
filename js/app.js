@@ -15,7 +15,7 @@ import {
   getTournamentProgress,
   recomputeStatuses,
 } from './bracket.js?v=18';
-import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=17';
+import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=19';
 import { CategoryWheel } from './wheel.js?v=16';
 import { sound, FUNNY_MISS_MODES } from './sound.js?v=14';
 
