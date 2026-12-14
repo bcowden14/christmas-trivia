@@ -14,14 +14,14 @@ import {
   getSlotLabel,
   getTournamentProgress,
   recomputeStatuses,
-} from './bracket.js?v=13';
+} from './bracket.js?v=18';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=17';
 import { CategoryWheel } from './wheel.js?v=16';
 import { sound, FUNNY_MISS_MODES } from './sound.js?v=14';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
 const CATEGORIES_VERSION = 3;
-const BRACKET_VERSION = 2;
+const BRACKET_VERSION = 3;
 const SYNC_CHANNEL = 'christmas-trivia-sync';
 const SYNC_STORAGE_KEY = 'christmas-trivia-live-sync';
 const TURN_DURATION_SECONDS = 15;
@@ -158,6 +158,7 @@ function init() {
   sound.setMissMode(appData.missSoundMode || 'random');
   updateSoundButton();
   initSoundboardUI();
+  initPlayerCountUI();
 
   // Initialize Wheel
   const canvas = document.getElementById('wheel-canvas');
@@ -426,6 +427,7 @@ function bindEvents() {
   document.getElementById('btn-champ-reset').addEventListener('click', confirmResetTournament);
 
   // Roster & setup buttons
+  document.getElementById('btn-apply-player-count').addEventListener('click', handleApplyPlayerCount);
   document.getElementById('btn-shuffle-roster').addEventListener('click', handleShuffleRoster);
   document.getElementById('btn-reset-tournament').addEventListener('click', confirmResetTournament);
   document.getElementById('btn-reset-categories').addEventListener('click', () => {
@@ -492,6 +494,46 @@ function initSoundboardUI() {
     saveState();
     sound.playMiss();
   });
+}
+
+function initPlayerCountUI() {
+  const select = document.getElementById('select-player-count');
+  if (!select) return;
+  select.innerHTML = '';
+  for (let n = 4; n <= 32; n++) {
+    const opt = document.createElement('option');
+    opt.value = String(n);
+    opt.textContent = `${n} Students`;
+    select.appendChild(opt);
+  }
+  select.value = String(appData.tournament.students.length || 20);
+}
+
+function handleApplyPlayerCount() {
+  const select = document.getElementById('select-player-count');
+  if (!select) return;
+  const newCount = Math.max(4, Math.min(32, parseInt(select.value, 10) || 20));
+  const currentCount = appData.tournament.students.length;
+
+  if (appData.tournament.history.length > 0 || newCount !== currentCount) {
+    if (appData.tournament.history.length > 0) {
+      const ok = window.confirm(
+        `Build a fresh ${newCount}-student double-elimination bracket (zero play-ins)? Current match progress will be reset, and student names #1–#${Math.min(newCount, currentCount)} will be kept.`
+      );
+      if (!ok) {
+        select.value = String(currentCount);
+        return;
+      }
+    }
+  }
+
+  const nextStudents = createDefaultStudents(newCount, appData.tournament.students);
+  appData.tournament = createInitialTournamentState(nextStudents);
+  appData.teacherLifelineUsed = [];
+  saveState();
+  selectInitialMatch();
+  renderAll();
+  showToast(`🎄 Built a ${newCount}-student double-elimination bracket (zero play-ins)!`);
 }
 
 function switchView(viewName) {
@@ -1153,9 +1195,21 @@ function renderAll() {
 }
 
 function renderHeaderProgress() {
+  const N = appData.tournament.students.length;
   const prog = getTournamentProgress(appData.tournament);
   document.getElementById('progress-text').textContent =
     `${prog.completedMatches} / ${prog.totalMatches} Matches • ${prog.remainingPlayers} Left`;
+
+  const sub = document.getElementById('brand-subtitle');
+  if (sub) sub.textContent = `5th Grade • ${N}-Student Double Elimination`;
+  const navLabel = document.getElementById('nav-roster-label');
+  if (navLabel) navLabel.textContent = `Students (1–${N})`;
+  const rosterHeading = document.getElementById('roster-heading');
+  if (rosterHeading) rosterHeading.textContent = `🎅 ${N} Student Numbers & Roster`;
+  const rosterSub = document.getElementById('roster-sub');
+  if (rosterSub) rosterSub.textContent = `Each student has a bracket number (#1–#${N}). Names are optional and update everywhere live!`;
+  const select = document.getElementById('select-player-count');
+  if (select && select.value !== String(N)) select.value = String(N);
 }
 
 function renderStage() {
@@ -1696,23 +1750,29 @@ function renderReadyQueue() {
 // ==================== Bracket Rendering ====================
 function renderBracket() {
   const t = appData.tournament;
-  renderBracketSection('winners', 'winners-rounds', [
-    { round: 1, title: 'Round 1 (10)' },
-    { round: 2, title: 'Round 2 (2)' },
-    { round: 3, title: 'Quarterfinals (4)' },
-    { round: 4, title: 'Semifinals (2)' },
-    { round: 5, title: 'Winners Final (1)' },
-  ]);
+  const wbRounds = Array.isArray(t.wbRounds)
+    ? t.wbRounds
+    : [
+        { round: 1, title: 'Round 1' },
+        { round: 2, title: 'Round 2' },
+        { round: 3, title: 'Quarterfinals' },
+        { round: 4, title: 'Semifinals' },
+        { round: 5, title: 'Winners Final' },
+      ];
+  const lbRounds = Array.isArray(t.lbRounds)
+    ? t.lbRounds
+    : [
+        { round: 1, title: 'Losers R1' },
+        { round: 2, title: 'Losers R2' },
+        { round: 3, title: 'Losers R3' },
+        { round: 4, title: 'Losers R4' },
+        { round: 5, title: 'Losers QF' },
+        { round: 6, title: 'Losers SF' },
+        { round: 7, title: 'Losers Final' },
+      ];
 
-  renderBracketSection('losers', 'losers-rounds', [
-    { round: 1, title: 'Losers R1 (4)' },
-    { round: 2, title: 'Losers R2 (4)' },
-    { round: 3, title: 'Losers R3 (4)' },
-    { round: 4, title: 'Losers R4 (2)' },
-    { round: 5, title: 'Losers QF (2)' },
-    { round: 6, title: 'Losers SF (1)' },
-    { round: 7, title: 'Losers Final (1)' },
-  ]);
+  renderBracketSection('winners', 'winners-rounds', wbRounds);
+  renderBracketSection('losers', 'losers-rounds', lbRounds);
 
   renderBracketSection('finals', 'finals-rounds', [
     { round: 1, title: 'Grand Finals' },

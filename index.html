@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <!-- Subtle falling snow backdrop -->
@@ -27,7 +27,7 @@
         <span class="brand-icon" aria-hidden="true">🎄</span>
         <div>
           <h1 class="brand-title">Christmas Trivia</h1>
-          <p class="brand-subtitle">5th Grade • 20-Student Double Elimination</p>
+          <p class="brand-subtitle" id="brand-subtitle">5th Grade • 20-Student Double Elimination</p>
         </div>
       </div>
 
@@ -39,7 +39,7 @@
           <span aria-hidden="true">🏆</span> Bracket
         </button>
         <button id="nav-roster" class="nav-btn" data-view="roster">
-          <span aria-hidden="true">🎅</span> Students (1–20)
+          <span aria-hidden="true">🎅</span> <span id="nav-roster-label">Students (1–20)</span>
         </button>
       </nav>
 
@@ -293,16 +293,26 @@
     <!-- ==================== VIEW 3: STUDENTS & SETUP ==================== -->
     <section id="view-roster" class="view" aria-label="Students and Setup">
       <div class="setup-grid">
-        <!-- 20 Students Panel -->
+        <!-- Students Panel (4–32 Configurable) -->
         <div class="card-parchment roster-panel">
           <div class="panel-header-row">
             <div>
-              <h2>🎅 20 Student Numbers &amp; Roster</h2>
-              <p class="panel-sub">Each student has a bracket number (#1–#20). Names are optional and update everywhere live!</p>
+              <h2 id="roster-heading">🎅 20 Student Numbers &amp; Roster</h2>
+              <p class="panel-sub" id="roster-sub">Each student has a bracket number (#1–#20). Names are optional and update everywhere live!</p>
             </div>
             <div class="roster-actions">
               <button id="btn-shuffle-roster" class="btn btn-sm btn-gold">🎲 Shuffle Numbers</button>
               <button id="btn-reset-tournament" class="btn btn-sm btn-outline-crimson">↺ Reset Bracket</button>
+            </div>
+          </div>
+
+          <div class="player-count-bar">
+            <label for="select-player-count" class="player-count-label">
+              👥 Number of Students Playing (No Play-Ins):
+            </label>
+            <div class="player-count-controls">
+              <select id="select-player-count" class="player-count-select"></select>
+              <button id="btn-apply-player-count" class="btn btn-sm btn-evergreen">🎄 Build Bracket</button>
             </div>
           </div>
 
@@ -503,6 +513,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=17"></script>
+  <script type="module" src="js/app.js?v=18"></script>
 </body>
 </html>
