@@ -1,8 +1,9 @@
 /**
- * 5th Grade Christmas Pop Culture Trivia — 9 Categories & 225 Hand-Crafted Multiple-Choice Questions (25 per category)
+ * 5th Grade Christmas Pop Culture Trivia — 9 Categories & 300 Hand-Crafted Multiple-Choice Questions
  *
- * Includes 8 standard Pop Culture categories (weight: 1) + 1 rare Hard-Mode throwback slice:
- * "The 1900s" (weight: 0.45 — smaller wedge on the wheel!).
+ * - 8 Pop Culture categories (25 questions each = 200)
+ * - The 1900s throwback category (100 prominent 1900s questions!)
+ * Every question has 1 accurate answer, 2 plausible distractors, and 1 unique funny option.
  */
 
 export const DEFAULT_CATEGORIES = [
@@ -2347,6 +2348,756 @@ export const QUESTION_BANK = {
         "Donkey Kong",
         "Galaga",
         "Sir Chomp-a-Lot the Hungry Pancake"
+      ]
+    },
+    {
+      "q": "In Disney’s 1992 animated movie \"Aladdin,\" what is the name of Aladdin’s mischievous pet monkey?",
+      "a": "Abu",
+      "choices": [
+        "Abu",
+        "Iago",
+        "Rajah",
+        "Professor Pickles the Roller-Skating Monkey"
+      ]
+    },
+    {
+      "q": "In Disney’s 1991 animated classic \"Beauty and the Beast,\" what enchanted object was the castle servant Lumière turned into?",
+      "a": "A candelabra",
+      "choices": [
+        "A candelabra",
+        "A mantel clock",
+        "A teapot",
+        "A singing waffle iron"
+      ]
+    },
+    {
+      "q": "In Disney’s 1989 animated hit \"The Little Mermaid,\" what kind of sea creature is Ariel’s musical friend Sebastian?",
+      "a": "A crab",
+      "choices": [
+        "A crab",
+        "A lobster",
+        "A flounder",
+        "A waterproof Chihuahua in swim goggles"
+      ]
+    },
+    {
+      "q": "In Disney’s 1998 animated movie \"Mulan,\" what is the name of the tiny, fast-talking red dragon who tries to act as Mulan’s guardian?",
+      "a": "Mushu",
+      "choices": [
+        "Mushu",
+        "Cri-Kee",
+        "Khan",
+        "Spicy Noodle McGee"
+      ]
+    },
+    {
+      "q": "In the 1990 holiday comedy \"Home Alone,\" what city was Kevin McCallister’s family flying to for Christmas when they accidentally left him behind?",
+      "a": "Paris",
+      "choices": [
+        "Paris",
+        "London",
+        "Miami",
+        "Nacho Cheese City"
+      ]
+    },
+    {
+      "q": "In the 1995 adventure movie \"Jumanji,\" what must players do in order to make all the escaped jungle animals and chaos disappear?",
+      "a": "Finish the board game",
+      "choices": [
+        "Finish the board game",
+        "Burn the game board",
+        "Bury the dice in the woods",
+        "Beat a chimpanzee at rock-paper-scissors"
+      ]
+    },
+    {
+      "q": "In the 1996 live-action and animated movie \"Space Jam,\" which group of cartoon characters recruits NBA legend Michael Jordan to play a high-stakes basketball game?",
+      "a": "The Looney Tunes",
+      "choices": [
+        "The Looney Tunes",
+        "The Animaniacs",
+        "The Flintstones",
+        "The Neighborhood Otter Dunk Squad"
+      ]
+    },
+    {
+      "q": "In the 1997 sci-fi comedy \"Men in Black,\" what does the pocket-sized silver gadget called a \"neuralyzer\" do when it flashes a bright light?",
+      "a": "Erases people’s memories",
+      "choices": [
+        "Erases people’s memories",
+        "Shrinks alien spaceships",
+        "Translates alien languages",
+        "Turns broccoli into pepperoni pizza"
+      ]
+    },
+    {
+      "q": "In the 1971 musical movie \"Willy Wonka & the Chocolate Factory,\" how many Golden Tickets did Willy Wonka hide inside Wonka Bars around the world?",
+      "a": "Five",
+      "choices": [
+        "Five",
+        "Three",
+        "Seven",
+        "One million and a half"
+      ]
+    },
+    {
+      "q": "In Disney’s 1964 musical classic \"Mary Poppins,\" what famous 34-letter nonsense word does Mary Poppins sing when she has nothing else to say?",
+      "a": "Supercalifragilisticexpialidocious",
+      "choices": [
+        "Supercalifragilisticexpialidocious",
+        "Antidisestablishmentarianism",
+        "Floccinaucinihilipilification",
+        "Picklemuffinmarshmallowdoodle"
+      ]
+    },
+    {
+      "q": "In Disney’s 1967 animated movie \"The Jungle Book,\" what kind of animal is Baloo, the carefree friend who teaches Mowgli about \"The Bare Necessities\"?",
+      "a": "A bear",
+      "choices": [
+        "A bear",
+        "A panther",
+        "An orangutan",
+        "A grumpy moose on a unicycle"
+      ]
+    },
+    {
+      "q": "In Disney’s 1942 animated classic \"Bambi,\" what is the name of the energetic young rabbit who teaches Bambi how to talk and ice-skate?",
+      "a": "Thumper",
+      "choices": [
+        "Thumper",
+        "Flower",
+        "Clover",
+        "Professor Fluffernutter"
+      ]
+    },
+    {
+      "q": "In Disney’s 1941 animated movie \"Dumbo,\" what lucky object does Timothy Q. Mouse give Dumbo to help him believe he can fly?",
+      "a": "A magic feather",
+      "choices": [
+        "A magic feather",
+        "A golden peanut",
+        "A circus ribbon",
+        "A coupon for half-off jetpacks"
+      ]
+    },
+    {
+      "q": "In Disney’s 1950 animated classic \"Cinderella,\" what does the Fairy Godmother magically transform into a grand carriage for the royal ball?",
+      "a": "A pumpkin",
+      "choices": [
+        "A pumpkin",
+        "A watermelon",
+        "A wooden barrel",
+        "A giant inflatable bounce house"
+      ]
+    },
+    {
+      "q": "In the 1981 adventure classic \"Raiders of the Lost Ark,\" what is archaeologist Indiana Jones famously terrified of?",
+      "a": "Snakes",
+      "choices": [
+        "Snakes",
+        "Spiders",
+        "Heights",
+        "Pop quizzes in cursive handwriting"
+      ]
+    },
+    {
+      "q": "Debuting as a full TV series in 1989, what is the name of the fictional town where Homer, Marge, Bart, Lisa, and Maggie Simpson live?",
+      "a": "Springfield",
+      "choices": [
+        "Springfield",
+        "Shelbyville",
+        "Riverdale",
+        "Donutopia"
+      ]
+    },
+    {
+      "q": "In the 1991 Nickelodeon cartoon \"Rugrats,\" what is the name of the brave, diaper-wearing baby who leads his friends on adventures and always carries a toy screwdriver?",
+      "a": "Tommy Pickles",
+      "choices": [
+        "Tommy Pickles",
+        "Chuckie Finster",
+        "Phil DeVille",
+        "Captain Applesauce"
+      ]
+    },
+    {
+      "q": "In the long-running PBS Kids cartoon \"Arthur,\" which premiered in 1996, what kind of animal is Arthur Read?",
+      "a": "An aardvark",
+      "choices": [
+        "An aardvark",
+        "A bear",
+        "A mouse",
+        "A talking backpack with glasses"
+      ]
+    },
+    {
+      "q": "In the 1993 educational TV show \"Bill Nye the Science Guy,\" what signature piece of clothing did Bill Nye always wear with his light-blue lab coat?",
+      "a": "A bow tie",
+      "choices": [
+        "A bow tie",
+        "A top hat",
+        "A pair of red suspenders",
+        "A sparkly cape made of bubble wrap"
+      ]
+    },
+    {
+      "q": "In the 1994 animated science series \"The Magic School Bus,\" what is the name of Ms. Frizzle’s class pet lizard who rides along on every field trip?",
+      "a": "Liz",
+      "choices": [
+        "Liz",
+        "Spike",
+        "Pascal",
+        "General Homework"
+      ]
+    },
+    {
+      "q": "On the classic children’s show \"Sesame Street,\" which first aired in 1969, what is the name of the grumpy green Muppet who lives inside a trash can?",
+      "a": "Oscar the Grouch",
+      "choices": [
+        "Oscar the Grouch",
+        "Grover",
+        "Cookie Monster",
+        "Barnaby the Cranky Mailbox"
+      ]
+    },
+    {
+      "q": "At the start of every episode of \"Mister Rogers’ Neighborhood,\" which debuted in 1968, what two items did Fred Rogers famously change into while singing his theme song?",
+      "a": "A cardigan sweater and sneakers",
+      "choices": [
+        "A cardigan sweater and sneakers",
+        "A raincoat and rain boots",
+        "A denim jacket and loafers",
+        "A superhero suit and roller skates"
+      ]
+    },
+    {
+      "q": "Making his official debut in the 1940 Looney Tunes cartoon \"A Wild Hare,\" what famous catchphrase does Bugs Bunny say while munching on a carrot?",
+      "a": "What’s up, Doc?",
+      "choices": [
+        "What’s up, Doc?",
+        "That’s all, folks!",
+        "Sufferin’ succotash!",
+        "Pass the ranch dressing!"
+      ]
+    },
+    {
+      "q": "In the 1969 animated mystery series \"Scooby-Doo, Where Are You!,\" what is the name of the psychedelic green-and-blue van driven by Fred, Daphne, Velma, Shaggy, and Scooby?",
+      "a": "The Mystery Machine",
+      "choices": [
+        "The Mystery Machine",
+        "The Ghost Cruiser",
+        "The Clue Mobile",
+        "The Snack-Time Zamboni"
+      ]
+    },
+    {
+      "q": "Premiering on Nickelodeon in 1999, what is the name of the underwater fast-food restaurant where SpongeBob SquarePants works as a fry cook?",
+      "a": "The Krusty Krab",
+      "choices": [
+        "The Krusty Krab",
+        "The Chum Bucket",
+        "The Salty Spitoon",
+        "King Kelp’s Soggy Pretzel Palace"
+      ]
+    },
+    {
+      "q": "In the 1985 Nintendo Entertainment System hit \"Super Mario Bros.,\" what classic power-up makes Mario double in size so he can smash brick blocks?",
+      "a": "A Super Mushroom",
+      "choices": [
+        "A Super Mushroom",
+        "A Fire Flower",
+        "A Super Star",
+        "A giant meatball wearing a tiny plumber hat"
+      ]
+    },
+    {
+      "q": "In Nintendo’s original 1986 adventure game \"The Legend of Zelda,\" what is the name of the sword-wielding hero in a green tunic you actually play as?",
+      "a": "Link",
+      "choices": [
+        "Link",
+        "Zelda",
+        "Ganon",
+        "Sir Clanks-a-Lot of Broccoli Woods"
+      ]
+    },
+    {
+      "q": "Launched in 1991 as the speedy mascot for the Sega Genesis, what shiny objects does Sonic the Hedgehog collect to protect himself from enemies?",
+      "a": "Golden rings",
+      "choices": [
+        "Golden rings",
+        "Gold coins",
+        "Power stars",
+        "Sparkly onion rings from a drive-thru"
+      ]
+    },
+    {
+      "q": "Released in 1996, which Nintendo home console was famous for its unusual three-pronged controller and the 3D launch hit \"Super Mario 64\"?",
+      "a": "Nintendo 64",
+      "choices": [
+        "Nintendo 64",
+        "Super Nintendo",
+        "Nintendo GameCube",
+        "Nintendo Waffle Iron Deluxe"
+      ]
+    },
+    {
+      "q": "When Sony launched its original PlayStation in 1994, what four geometric shapes did it put on the controller’s main action buttons?",
+      "a": "Triangle, Circle, Cross, and Square",
+      "choices": [
+        "Triangle, Circle, Cross, and Square",
+        "A, B, X, and Y",
+        "Star, Heart, Diamond, and Club",
+        "Pizza Slice, Donut, Pretzel, and Toast"
+      ]
+    },
+    {
+      "q": "In the original \"Pokémon Red\" and \"Pokémon Blue\" Game Boy games (1996–1998), which three starter Pokémon does Professor Oak let you choose from?",
+      "a": "Bulbasaur, Charmander, and Squirtle",
+      "choices": [
+        "Bulbasaur, Charmander, and Squirtle",
+        "Pikachu, Eevee, and Jigglypuff",
+        "Chikorita, Cyndaquil, and Totodile",
+        "Toastasaur, Noodlemander, and Puddleduck"
+      ]
+    },
+    {
+      "q": "Released by Atari in 1972 as one of the very first hit arcade video games, \"Pong\" was a simple black-and-white digital version of what real-life sport?",
+      "a": "Table tennis",
+      "choices": [
+        "Table tennis",
+        "Air hockey",
+        "Baseball",
+        "Competitive marshmallow tossing"
+      ]
+    },
+    {
+      "q": "Introduced in 1960, how do you erase a drawing on a classic red Etch A Sketch after twisting its two white knobs to make a picture?",
+      "a": "Turn it upside down and shake it",
+      "choices": [
+        "Turn it upside down and shake it",
+        "Slide a plastic bar across the bottom",
+        "Press a red reset button on the back",
+        "Politely ask it to forget what you drew"
+      ]
+    },
+    {
+      "q": "Invented by a naval engineer and debuted in 1945, what coiled metal spring toy became famous for \"walking\" down a flight of stairs all by itself?",
+      "a": "A Slinky",
+      "choices": [
+        "A Slinky",
+        "A Yo-Yo",
+        "A Pogo Stick",
+        "A very determined curly French fry"
+      ]
+    },
+    {
+      "q": "Before it was sold to kids as a colorful modeling clay in 1956, what surprising household job was Play-Doh originally invented to do?",
+      "a": "Clean soot off wallpaper",
+      "choices": [
+        "Clean soot off wallpaper",
+        "Plug tiny leaks in kitchen pipes",
+        "Polish tarnished silver spoons",
+        "Patch holes in runaway hot-air balloons"
+      ]
+    },
+    {
+      "q": "When Mattel launched Hot Wheels die-cast toy cars in 1968, what signature color were the flexible snap-together racing tracks built for them?",
+      "a": "Bright orange",
+      "choices": [
+        "Bright orange",
+        "Jet black",
+        "Neon green",
+        "Invisible polka-dot camouflage"
+      ]
+    },
+    {
+      "q": "During the 1990s toy craze started by Ty Warner in 1993, what recognizable tag did collectors refuse to remove from their Beanie Babies?",
+      "a": "A red heart-shaped tag",
+      "choices": [
+        "A red heart-shaped tag",
+        "A gold star-shaped sticker",
+        "A blue ribbon bow",
+        "A tiny handwritten passport from the North Pole"
+      ]
+    },
+    {
+      "q": "What electronic furry owl-like toy became the must-have Christmas craze of 1998 because it spoke its own gibberish language called \"Furbish\" before learning English?",
+      "a": "A Furby",
+      "choices": [
+        "A Furby",
+        "A Hatchimal",
+        "A Tickle Me Elmo",
+        "A battery-powered cupcake gremlin"
+      ]
+    },
+    {
+      "q": "Invented by NASA aerospace engineer Lonnie Johnson in 1989, what pressurized water blaster revolutionized backyard summer water fights?",
+      "a": "The Super Soaker",
+      "choices": [
+        "The Super Soaker",
+        "The Slip ’N Slide",
+        "The Nerf Blaster",
+        "The Mega-Sneeze Garden Hose"
+      ]
+    },
+    {
+      "q": "Before Wham-O started selling the plastic Frisbee in 1957, what everyday kitchen item were college students tossing around the yard that inspired its name?",
+      "a": "Metal pie tins",
+      "choices": [
+        "Metal pie tins",
+        "Wooden cutting boards",
+        "Paper dinner plates",
+        "Extra-chewy leftover pancakes"
+      ]
+    },
+    {
+      "q": "Published by Parker Brothers in 1935, the classic U.S. Monopoly board names its properties—including Boardwalk and Park Place—after real streets in what city?",
+      "a": "Atlantic City, New Jersey",
+      "choices": [
+        "Atlantic City, New Jersey",
+        "New York City, New York",
+        "Chicago, Illinois",
+        "Pickleville, Mustardland"
+      ]
+    },
+    {
+      "q": "What legendary New York Yankees slugger of the 1920s—nicknamed \"The Bambino\" and \"The Sultan of Swat\"—hit 714 career home runs?",
+      "a": "Babe Ruth",
+      "choices": [
+        "Babe Ruth",
+        "Lou Gehrig",
+        "Mickey Mantle",
+        "Barnaby \"Home-Run Badger\" McGee"
+      ]
+    },
+    {
+      "q": "In 1947, Brooklyn Dodgers hero Jackie Robinson broke Major League Baseball’s color barrier wearing what iconic jersey number that is now retired by every MLB team?",
+      "a": "42",
+      "choices": [
+        "42",
+        "24",
+        "7",
+        "9,000 and a half"
+      ]
+    },
+    {
+      "q": "Three-time heavyweight boxing champion Muhammad Ali famously described his lightning-fast fighting style with the rhyme, \"Float like a butterfly, sting like a ___\"?",
+      "a": "Bee",
+      "choices": [
+        "Bee",
+        "Wasp",
+        "Scorpion",
+        "Grumpy jellyfish in boxing gloves"
+      ]
+    },
+    {
+      "q": "Known as \"The Great One,\" legendary ice hockey superstar Wayne Gretzky wore what famous jersey number that is now retired across the entire NHL?",
+      "a": "99",
+      "choices": [
+        "99",
+        "88",
+        "10",
+        "Zero-point-seven-five"
+      ]
+    },
+    {
+      "q": "At the 1999 X Games, skateboarding legend Tony Hawk made history by landing the first-ever \"900\"—a mid-air trick where you spin around how many full times?",
+      "a": "Two and a half times",
+      "choices": [
+        "Two and a half times",
+        "Two full times",
+        "Three full times",
+        "Ninety times until you turn into a helicopter"
+      ]
+    },
+    {
+      "q": "Released in 1977, what iconic British rock band created the stadium anthem \"We Will Rock You,\" famous for its stomp-stomp-clap rhythm?",
+      "a": "Queen",
+      "choices": [
+        "Queen",
+        "AC/DC",
+        "Bon Jovi",
+        "The Marching Platypuses"
+      ]
+    },
+    {
+      "q": "In the 1990s, the hit British pop group behind \"Wannabe\" had five members nicknamed Scary, Sporty, Baby, Ginger, and Posh. What was the group called?",
+      "a": "The Spice Girls",
+      "choices": [
+        "The Spice Girls",
+        "Destiny’s Child",
+        "The Backstreet Boys",
+        "The Salt and Pepper Shakers"
+      ]
+    },
+    {
+      "q": "Which powerhouse pop singer released the holiday megahit \"All I Want for Christmas Is You\" in 1994, turning it into a Christmas tradition every December?",
+      "a": "Mariah Carey",
+      "choices": [
+        "Mariah Carey",
+        "Whitney Houston",
+        "Celine Dion",
+        "Santa’s Backup Yodeler"
+      ]
+    },
+    {
+      "q": "In 1958, which toy company from Denmark patented the interlocking stud-and-tube plastic brick design that still snaps onto brand-new bricks made today?",
+      "a": "LEGO",
+      "choices": [
+        "LEGO",
+        "Playmobil",
+        "Lincoln Logs",
+        "Ouch-My-Foot Brick Company"
+      ]
+    },
+    {
+      "q": "In 1932, aviator Amelia Earhart made history by becoming the first woman to fly solo nonstop across which ocean?",
+      "a": "The Atlantic Ocean",
+      "choices": [
+        "The Atlantic Ocean",
+        "The Pacific Ocean",
+        "The Indian Ocean",
+        "The Giant Backyard Kiddie Pool"
+      ]
+    },
+    {
+      "q": "In 1963, Dr. Martin Luther King Jr. delivered his famous \"I Have a Dream\" speech on the steps of which landmark in Washington, D.C.?",
+      "a": "The Lincoln Memorial",
+      "choices": [
+        "The Lincoln Memorial",
+        "The Washington Monument",
+        "The U.S. Capitol",
+        "The National Museum of Extra-Crunchy Nachos"
+      ]
+    },
+    {
+      "q": "In 1955, which brave civil rights activist in Montgomery, Alabama refused to give up her bus seat, helping launch a historic boycott?",
+      "a": "Rosa Parks",
+      "choices": [
+        "Rosa Parks",
+        "Harriet Tubman",
+        "Ruby Bridges",
+        "Mayor Pickles of Pancake Town"
+      ]
+    },
+    {
+      "q": "Which wild-haired, Nobel Prize-winning physicist became world-famous in the 1900s for the equation E = mc²?",
+      "a": "Albert Einstein",
+      "choices": [
+        "Albert Einstein",
+        "Isaac Newton",
+        "Nikola Tesla",
+        "Professor Noodle-Brain the Mad Baker"
+      ]
+    },
+    {
+      "q": "Completed in South Dakota in 1941, Mount Rushmore features the giant carved granite faces of how many U.S. presidents?",
+      "a": "Four",
+      "choices": [
+        "Four",
+        "Three",
+        "Five",
+        "Forty-seven and one grumpy moose"
+      ]
+    },
+    {
+      "q": "Opened in 1937, the famous reddish-orange Golden Gate Bridge spans the bay entrance of which California city?",
+      "a": "San Francisco",
+      "choices": [
+        "San Francisco",
+        "Los Angeles",
+        "San Diego",
+        "Cheeseburger Junction"
+      ]
+    },
+    {
+      "q": "Walt Disney opened the very first Disneyland theme park in 1955 in which U.S. state?",
+      "a": "California",
+      "choices": [
+        "California",
+        "Florida",
+        "Texas",
+        "The Great State of Marshmallowia"
+      ]
+    },
+    {
+      "q": "Sixteen years after Disneyland, Walt Disney World opened near Orlando, Florida in 1971 with which iconic theme park as its very first?",
+      "a": "Magic Kingdom",
+      "choices": [
+        "Magic Kingdom",
+        "EPCOT",
+        "Animal Kingdom",
+        "Broccoli World"
+      ]
+    },
+    {
+      "q": "Founded in 1958 to lead America’s exploration of outer space, what four-letter acronym stands for the National Aeronautics and Space Administration?",
+      "a": "NASA",
+      "choices": [
+        "NASA",
+        "NOAA",
+        "NATO",
+        "TACO"
+      ]
+    },
+    {
+      "q": "Launched into orbit around Earth in 1990, what famous space telescope has captured thousands of jaw-dropping photos of distant galaxies?",
+      "a": "The Hubble Space Telescope",
+      "choices": [
+        "The Hubble Space Telescope",
+        "The James Webb Space Telescope",
+        "The Kepler Space Telescope",
+        "The Giant Cardboard Paper-Towel Tube"
+      ]
+    },
+    {
+      "q": "In the 1990s, before Wi-Fi existed, families connected to the early World Wide Web through a noisy dial-up modem plugged into what?",
+      "a": "A home telephone line",
+      "choices": [
+        "A home telephone line",
+        "A television cable outlet",
+        "A radio antenna",
+        "A waffle iron"
+      ]
+    },
+    {
+      "q": "Introduced in 1982 to replace cassette tapes and vinyl records, what shiny silver round discs used a tiny laser beam to play music?",
+      "a": "Compact Discs (CDs)",
+      "choices": [
+        "Compact Discs (CDs)",
+        "Floppy disks",
+        "Blu-ray discs",
+        "Shiny Silver Frisbees for Raccoons"
+      ]
+    },
+    {
+      "q": "Before cell phones were everywhere, what did people have to drop into a public street-corner payphone to make a quick call?",
+      "a": "Coins like quarters",
+      "choices": [
+        "Coins like quarters",
+        "Postage stamps",
+        "Subway tokens",
+        "Three shiny jellybeans"
+      ]
+    },
+    {
+      "q": "Huge in the 1970s after debuting in 1948, what famous brand of instant camera popped out a paper photo that developed right before your eyes?",
+      "a": "Polaroid",
+      "choices": [
+        "Polaroid",
+        "Kodak",
+        "Canon",
+        "Snap-a-Doodle"
+      ]
+    },
+    {
+      "q": "In 1945, engineer Percy Spencer accidentally invented the microwave oven after radar waves melted what snack right inside his pocket?",
+      "a": "A chocolate bar",
+      "choices": [
+        "A chocolate bar",
+        "A stick of butter",
+        "A marshmallow",
+        "A frozen burrito wearing a sweater"
+      ]
+    },
+    {
+      "q": "In 1920, Earle Dickson invented a ready-to-use sticky bandage for his wife’s kitchen cuts and burns. What famous product did it become?",
+      "a": "Band-Aids",
+      "choices": [
+        "Band-Aids",
+        "Medical tape",
+        "Ace bandages",
+        "Sticker-Socks for Fingers"
+      ]
+    },
+    {
+      "q": "In 1938, Ruth Wakefield invented one of America’s favorite desserts at the Toll House Inn by chopping up a chocolate bar into cookie dough. What did she create?",
+      "a": "Chocolate chip cookies",
+      "choices": [
+        "Chocolate chip cookies",
+        "Fudge brownies",
+        "Snickerdoodles",
+        "Sardine-and-sprinkle muffins"
+      ]
+    },
+    {
+      "q": "In 1905, an 11-year-old boy named Frank Epperson accidentally left a cup of flavored water with a stirring stick outside overnight in freezing weather, inventing what treat?",
+      "a": "The Popsicle",
+      "choices": [
+        "The Popsicle",
+        "The ice cream cone",
+        "Cotton candy",
+        "The Frozen Soup Lollipop"
+      ]
+    },
+    {
+      "q": "Launched nationwide in 1980 after a scientist accidentally created a super-weak glue, what famous little yellow paper squares stick to surfaces and peel right off?",
+      "a": "Post-it Notes",
+      "choices": [
+        "Post-it Notes",
+        "Index cards",
+        "Bumper stickers",
+        "Magic Homework-Eating Squares"
+      ]
+    },
+    {
+      "q": "In Dr. Seuss’s classic 1957 book \"The Cat in the Hat,\" what are the names of the two chaotic red-suited creatures the Cat releases from a big red box?",
+      "a": "Thing 1 and Thing 2",
+      "choices": [
+        "Thing 1 and Thing 2",
+        "Tweedledum and Tweedledee",
+        "Huey and Dewey",
+        "Bloop and Blop the Laundry Goblins"
+      ]
+    },
+    {
+      "q": "In E.B. White’s beloved 1952 novel \"Charlotte’s Web,\" what kind of animal is Wilbur, the farm friend Charlotte saves by spinning words into her web?",
+      "a": "A pig",
+      "choices": [
+        "A pig",
+        "A lamb",
+        "A goose",
+        "A skateboarding alligator"
+      ]
+    },
+    {
+      "q": "Published in the U.K. in 1997 and the U.S. in 1998, what was the title of the very first Harry Potter book to introduce Hogwarts School of Witchcraft and Wizardry?",
+      "a": "Harry Potter and the Sorcerer’s Stone",
+      "choices": [
+        "Harry Potter and the Sorcerer’s Stone",
+        "Harry Potter and the Chamber of Secrets",
+        "Harry Potter and the Goblet of Fire",
+        "Harry Potter and the Missing Gym Shoe"
+      ]
+    },
+    {
+      "q": "In Eric Carle’s famous 1969 picture book \"The Very Hungry Caterpillar,\" what does the caterpillar finally transform into at the end of the story?",
+      "a": "A beautiful butterfly",
+      "choices": [
+        "A beautiful butterfly",
+        "A giant moth",
+        "A spotted ladybug",
+        "A neon disco kangaroo"
+      ]
+    },
+    {
+      "q": "In Maurice Sendak’s 1963 picture book \"Where the Wild Things Are,\" what kind of animal suit is Max wearing when he gets sent to his room and sails to the island of monsters?",
+      "a": "A wolf suit",
+      "choices": [
+        "A wolf suit",
+        "A bear suit",
+        "A lion suit",
+        "A glittery octopus tuxedo"
+      ]
+    },
+    {
+      "q": "Before Google and Wikipedia existed, what giant A-to-Z set of heavy hardcover books did 1900s kids flip through to research school reports?",
+      "a": "An encyclopedia set",
+      "choices": [
+        "An encyclopedia set",
+        "A telephone directory",
+        "A thesaurus",
+        "The Big Book of Wild Guesses"
       ]
     }
   ]
