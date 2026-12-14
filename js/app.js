@@ -17,7 +17,7 @@ import {
 } from './bracket.js';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=11';
 import { CategoryWheel } from './wheel.js?v=11';
-import { sound, FUNNY_MISS_MODES } from './sound.js?v=9';
+import { sound, FUNNY_MISS_MODES } from './sound.js?v=12';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
 const CATEGORIES_VERSION = 3;
@@ -227,11 +227,11 @@ function selectInitialMatch() {
   const current = liveRound.matchId ? t.matches[liveRound.matchId] : null;
   if (!current || current.status !== 'ready') {
     const next = getNextReadyMatch(t);
-    loadMatchIntoStage(next ? next.id : null);
+    loadMatchIntoStage(next ? next.id : null, { skipIntro: true });
   }
 }
 
-function loadMatchIntoStage(matchId) {
+function loadMatchIntoStage(matchId, opts = {}) {
   stopTurnTimer();
   clearMcTimers();
   liveRound.matchId = matchId;
@@ -253,6 +253,14 @@ function loadMatchIntoStage(matchId) {
   liveRound.overlayReveal = null;
   liveRound.overlayResult = null;
   renderStage();
+
+  // Automatically play the 2.8s dramatic Elimination Intro for Losers Bracket & Grand Finals matches!
+  if (!opts.skipIntro && matchId) {
+    const m = appData.tournament.matches[matchId];
+    if (m && (m.bracket === 'losers' || m.bracket === 'finals')) {
+      triggerEliminationIntro(m);
+    }
+  }
 }
 
 // ==================== Event Bindings ====================
@@ -422,6 +430,14 @@ function bindEvents() {
   document.getElementById('btn-test-correct').addEventListener('click', () => sound.playCorrect());
   document.getElementById('btn-test-wheel').addEventListener('click', () => sound.playWheelLand());
   document.getElementById('btn-test-fanfare').addEventListener('click', () => sound.playFanfare());
+  document.getElementById('btn-test-elim-intro').addEventListener('click', () => {
+    const m = liveRound.matchId ? appData.tournament.matches[liveRound.matchId] : null;
+    triggerEliminationIntro(
+      m || { id: 'L1-1', bracket: 'losers', roundName: 'Losers Round 1', playerA: 17, playerB: 10 },
+      true
+    );
+  });
+  document.getElementById('elim-intro-overlay').addEventListener('click', hideEliminationOverlay);
 
   // Result modal actions
   document.getElementById('btn-result-next').addEventListener('click', () => {
@@ -552,6 +568,65 @@ function broadcastWheelSpin(spinParams) {
     duration: spinParams.duration,
     categories: appData.categories,
   });
+}
+
+let elimOverlayTimer = null;
+
+function triggerEliminationIntro(match, isPreview = false) {
+  const sA = getStudent(match.playerA);
+  const sB = getStudent(match.playerB);
+  const isFinals = match.bracket === 'finals' && !isPreview;
+
+  const payload = {
+    type: 'ELIMINATION_INTRO',
+    kicker: isFinals ? '🏆 CHAMPIONSHIP MATCH 🏆' : '⚠️ WIN OR GO HOME ⚠️',
+    headline: isFinals
+      ? match.id === 'GF-2'
+        ? 'GRAND FINALS RESET'
+        : 'GRAND FINALS'
+      : 'ELIMINATION ROUND',
+    numA: `#${sA.number}`,
+    nameA: sA.name,
+    numB: `#${sB.number}`,
+    nameB: sB.name,
+    roundSub: isPreview
+      ? `Losers Bracket Elimination Preview • Match ${match.id}`
+      : `${match.roundName} • Match ${match.id}`,
+  };
+
+  sendSyncPayload(payload);
+  sound.playEliminationIntro();
+  showEliminationOverlay(payload);
+}
+
+function showEliminationOverlay(data) {
+  const overlay = document.getElementById('elim-intro-overlay');
+  if (!overlay) return;
+
+  clearTimeout(elimOverlayTimer);
+  document.getElementById('elim-kicker').textContent = data.kicker;
+  document.getElementById('elim-headline').textContent = data.headline;
+  document.getElementById('elim-num-a').textContent = data.numA;
+  document.getElementById('elim-name-a').textContent = data.nameA;
+  document.getElementById('elim-num-b').textContent = data.numB;
+  document.getElementById('elim-name-b').textContent = data.nameB;
+  document.getElementById('elim-round-sub').textContent = data.roundSub;
+
+  // Reset CSS animations cleanly so every trigger plays from 0.0s
+  overlay.classList.add('hidden');
+  void overlay.offsetWidth;
+  overlay.classList.remove('hidden');
+
+  elimOverlayTimer = setTimeout(() => {
+    hideEliminationOverlay();
+  }, 2850);
+}
+
+function hideEliminationOverlay() {
+  clearTimeout(elimOverlayTimer);
+  elimOverlayTimer = null;
+  const overlay = document.getElementById('elim-intro-overlay');
+  if (overlay) overlay.classList.add('hidden');
 }
 
 function broadcastState() {

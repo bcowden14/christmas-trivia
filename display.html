@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=12" />
   <link rel="stylesheet" href="display.css?v=9" />
 </head>
 <body class="display-body">
@@ -168,12 +168,36 @@
     </div>
   </div>
 
+  <!-- CINEMATIC ELIMINATION INTRO OVERLAY (2.8s) -->
+  <div id="elim-intro-overlay" class="elim-intro-overlay hidden" aria-live="assertive">
+    <div class="elim-letterbox top"></div>
+    <div class="elim-letterbox bottom"></div>
+    <div class="elim-sweeps" aria-hidden="true"></div>
+    <div class="elim-flash" aria-hidden="true"></div>
+    <div class="elim-content">
+      <div class="elim-kicker" id="elim-kicker">⚠️ WIN OR GO HOME ⚠️</div>
+      <h2 class="elim-headline" id="elim-headline">ELIMINATION ROUND</h2>
+      <div class="elim-matchup">
+        <div class="elim-fighter left">
+          <span class="elim-num" id="elim-num-a">#17</span>
+          <span class="elim-name" id="elim-name-a">Student 17</span>
+        </div>
+        <div class="elim-vs">VS</div>
+        <div class="elim-fighter right">
+          <span class="elim-num green" id="elim-num-b">#10</span>
+          <span class="elim-name" id="elim-name-b">Student 10</span>
+        </div>
+      </div>
+      <div class="elim-round-sub" id="elim-round-sub">Losers Bracket • Match L1-1</div>
+    </div>
+  </div>
+
   <!-- Subtle Floating Projector Controls -->
   <div class="disp-floating-controls">
     <span class="disp-sync-pill" id="disp-sync-pill">🟢 Synced with Host</span>
     <button id="btn-disp-fullscreen" class="disp-ctrl-btn" title="Toggle Fullscreen">⛶ Fullscreen</button>
   </div>
 
-  <script type="module" src="js/display.js?v=11"></script>
+  <script type="module" src="js/display.js?v=12"></script>
 </body>
 </html>

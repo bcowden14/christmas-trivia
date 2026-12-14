@@ -648,6 +648,87 @@ class SoundManager {
       });
     });
   }
+
+  /**
+   * 2.8-second dramatic cinematic movie-trailer score for Elimination Rounds:
+   * Deep brass "BWAAAH!" drop + booming timpani + rising tension + final epic hit!
+   */
+  playEliminationIntro() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+
+    // Helper: booming cinematic timpani / war-drum hit
+    const playDrumHit = (offset, startFreq = 135, endFreq = 38, vol = 0.34, dur = 0.42) => {
+      const t = now + offset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(startFreq, t);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, t + dur * 0.75);
+
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(vol, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.03);
+
+      // Punchy transient slap
+      this.playNoiseBurst(ctx, t, 0.07, 420, 'lowpass', vol * 0.45, 1.2);
+    };
+
+    // Helper: cinematic brass horn swell/stab
+    const playBrass = (freqs, offset, dur, peakVol = 0.09, filterPeak = 1400) => {
+      const t = now + offset;
+      freqs.forEach((f) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(f, t);
+
+        filter.type = 'lowpass';
+        filter.Q.setValueAtTime(2.5, t);
+        filter.frequency.setValueAtTime(220, t);
+        filter.frequency.exponentialRampToValueAtTime(filterPeak, t + Math.min(0.22, dur * 0.4));
+        filter.frequency.exponentialRampToValueAtTime(280, t + dur);
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(peakVol, t + 0.06);
+        gain.gain.setValueAtTime(peakVol * 0.85, t + dur * 0.7);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.04);
+      });
+    };
+
+    // 1. Opening movie-trailer "BWAAAH!" sub-bass brass impact (0.0s - 0.9s)
+    playDrumHit(0.0, 150, 34, 0.38, 0.55);
+    playBrass([73.42, 110.0, 146.83], 0.02, 0.85, 0.085, 1100); // D2, A2, D3
+
+    // 2. Urgent war-drum pulse (0.65s - 1.5s)
+    playDrumHit(0.65, 125, 42, 0.25, 0.28);
+    playDrumHit(0.92, 132, 42, 0.28, 0.28);
+    playDrumHit(1.18, 145, 44, 0.32, 0.32);
+
+    // 3. Rising dark minor brass tension (0.85s - 1.55s)
+    playBrass([174.61, 220.0, 293.66], 0.85, 0.65, 0.075, 1500); // F3, A3, D4
+
+    // 4. Final EPIC clash impact + cymbal crash + dramatic resolving chord (1.52s - 2.75s)
+    playDrumHit(1.52, 165, 32, 0.42, 0.65);
+    playBrass([73.42, 146.83, 220.0, 293.66, 349.23], 1.52, 1.25, 0.08, 2200); // Full D minor cinematic chord
+    this.playNoiseBurst(ctx, now + 1.52, 0.95, 5200, 'highpass', 0.11, 1.2); // Cymbal crash shimmer
+    this.playSleighBells(ctx, now + 1.6, 0.55, 0.05); // Subtle Christmas metallic sparkle
+  }
 }
 
 export const sound = new SoundManager();

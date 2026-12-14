@@ -162,10 +162,39 @@ function handleSyncMessage(msg) {
     return;
   }
 
+  if (msg.type === 'ELIMINATION_INTRO') {
+    showDisplayEliminationIntro(msg);
+    return;
+  }
+
   if (msg.type === 'STATE_SYNC') {
     lastState = msg;
     renderFromState(msg);
   }
+}
+
+let dispElimTimer = null;
+
+function showDisplayEliminationIntro(data) {
+  const overlay = document.getElementById('elim-intro-overlay');
+  if (!overlay) return;
+
+  clearTimeout(dispElimTimer);
+  document.getElementById('elim-kicker').textContent = data.kicker || '⚠️ WIN OR GO HOME ⚠️';
+  document.getElementById('elim-headline').textContent = data.headline || 'ELIMINATION ROUND';
+  document.getElementById('elim-num-a').textContent = data.numA || '#1';
+  document.getElementById('elim-name-a').textContent = data.nameA || '';
+  document.getElementById('elim-num-b').textContent = data.numB || '#2';
+  document.getElementById('elim-name-b').textContent = data.nameB || '';
+  document.getElementById('elim-round-sub').textContent = data.roundSub || '';
+
+  overlay.classList.add('hidden');
+  void overlay.offsetWidth;
+  overlay.classList.remove('hidden');
+
+  dispElimTimer = setTimeout(() => {
+    overlay.classList.add('hidden');
+  }, 2850);
 }
 
 function showStage(stageName) {

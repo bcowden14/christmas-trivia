@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <!-- Subtle falling snow backdrop -->
@@ -339,6 +339,7 @@
               <button id="btn-test-correct" class="btn btn-sm btn-evergreen">✨ Test Correct</button>
               <button id="btn-test-wheel" class="btn btn-sm btn-gold">🔔 Test Wheel Land</button>
               <button id="btn-test-fanfare" class="btn btn-sm btn-outline-dark">🏆 Test Holiday Fanfare</button>
+              <button id="btn-test-elim-intro" class="btn btn-sm btn-crimson" style="grid-column: 1 / -1;">🎬 Preview Elimination Intro Video</button>
             </div>
           </div>
 
@@ -475,9 +476,33 @@
     </div>
   </div>
 
+  <!-- ==================== CINEMATIC ELIMINATION INTRO OVERLAY (2.8s) ==================== -->
+  <div id="elim-intro-overlay" class="elim-intro-overlay hidden" aria-live="assertive" title="Click to skip">
+    <div class="elim-letterbox top"></div>
+    <div class="elim-letterbox bottom"></div>
+    <div class="elim-sweeps" aria-hidden="true"></div>
+    <div class="elim-flash" aria-hidden="true"></div>
+    <div class="elim-content">
+      <div class="elim-kicker" id="elim-kicker">⚠️ WIN OR GO HOME ⚠️</div>
+      <h2 class="elim-headline" id="elim-headline">ELIMINATION ROUND</h2>
+      <div class="elim-matchup">
+        <div class="elim-fighter left">
+          <span class="elim-num" id="elim-num-a">#17</span>
+          <span class="elim-name" id="elim-name-a">Student 17</span>
+        </div>
+        <div class="elim-vs">VS</div>
+        <div class="elim-fighter right">
+          <span class="elim-num green" id="elim-num-b">#10</span>
+          <span class="elim-name" id="elim-name-b">Student 10</span>
+        </div>
+      </div>
+      <div class="elim-round-sub" id="elim-round-sub">Losers Bracket • Match L1-1</div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=11"></script>
+  <script type="module" src="js/app.js?v=12"></script>
 </body>
 </html>
