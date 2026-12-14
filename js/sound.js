@@ -593,6 +593,61 @@ class SoundManager {
 
     this.playSleighBells(ctx, now + 0.35, 0.4, 0.06);
   }
+
+  /** Crisp clock tick for the final 5 seconds of the 15-second turn timer */
+  playTimerTick(secondsLeft = 5) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    // Higher urgency pitch as countdown nears 1
+    const freq = secondsLeft <= 2 ? 1180 : 880;
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.65, now + 0.06);
+
+    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.08);
+  }
+
+  /** Dramatic game-show "TIME'S UP!" double-horn buzzer */
+  playTimeUp() {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    [0, 0.24].forEach((offset, idx) => {
+      const t = now + offset;
+      const dur = idx === 0 ? 0.18 : 0.48;
+      [155, 163].forEach((freq) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, t);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(950, t);
+
+        gain.gain.setValueAtTime(0.13, t);
+        gain.gain.setValueAtTime(0.12, t + dur * 0.75);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.03);
+      });
+    });
+  }
 }
 
 export const sound = new SoundManager();

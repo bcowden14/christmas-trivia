@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Screen — 5th Grade Christmas Trivia</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="display.css?v=9" />
+</head>
+<body class="display-body">
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Festive Garland Lights -->
+  <div class="garland-bar" aria-hidden="true">
+    <div class="garland-lights" id="garland-lights"></div>
+  </div>
+
+  <!-- Big Screen Main Shell -->
+  <div class="disp-shell">
+    <!-- Top Match & Contenders Header -->
+    <header class="disp-header">
+      <div class="disp-player-pill" id="disp-player-a">
+        <span class="disp-num" id="disp-num-a">#16</span>
+        <div class="disp-player-meta">
+          <span class="disp-name" id="disp-name-a">Student 16</span>
+          <span class="disp-sub" id="disp-sub-a">0W–0L • 🍎 Ready</span>
+        </div>
+      </div>
+
+      <div class="disp-center-title">
+        <span class="bracket-tag winners" id="disp-bracket-tag">Winners Bracket</span>
+        <h1 class="disp-round-title" id="disp-round-title">Play-In Round • Match W1-1</h1>
+      </div>
+
+      <div class="disp-player-pill" id="disp-player-b">
+        <span class="disp-num green" id="disp-num-b">#17</span>
+        <div class="disp-player-meta">
+          <span class="disp-name" id="disp-name-b">Student 17</span>
+          <span class="disp-sub" id="disp-sub-b">0W–0L • 🍎 Ready</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- STAGE A: WHEEL & CATEGORY VIEW -->
+    <main id="disp-wheel-stage" class="disp-stage">
+      <div class="disp-wheel-layout">
+        <div class="disp-wheel-wrap">
+          <div class="disp-wheel-pointer" aria-hidden="true">▼</div>
+          <canvas id="disp-wheel-canvas" width="460" height="460" aria-label="Christmas Trivia Category Wheel"></canvas>
+        </div>
+
+        <div class="disp-category-callout" id="disp-category-callout">
+          <div class="disp-cat-emoji" id="disp-cat-emoji">🎄</div>
+          <p class="disp-cat-kicker" id="disp-cat-kicker">Up Next at the Front</p>
+          <h2 class="disp-cat-heading" id="disp-cat-heading">Spin the Wheel!</h2>
+          <p class="disp-cat-instruction" id="disp-cat-instruction">
+            Waiting for the host to spin the category wheel…
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- STAGE B: ACTIVE STUDENT TURN (QUESTION + 4 CHOICES + 15s TIMER) -->
+    <main id="disp-question-stage" class="disp-stage hidden">
+      <!-- 15-Second Countdown Banner -->
+      <div class="disp-timer-bar-wrap" id="disp-timer-wrap">
+        <div class="disp-timer-left">
+          <span class="disp-turn-chip" id="disp-turn-chip">⭐ #16 Answering</span>
+          <span class="disp-cat-chip" id="disp-q-cat-chip">🎮 Video Games</span>
+        </div>
+
+        <div class="disp-timer-track">
+          <div class="disp-timer-fill" id="disp-timer-fill" style="width: 100%"></div>
+        </div>
+
+        <div class="disp-timer-clock" id="disp-timer-clock">15s</div>
+      </div>
+
+      <!-- Huge Question & 4 Choices Card -->
+      <div class="disp-question-card">
+        <p class="disp-question-text" id="disp-question-text"></p>
+        <div class="disp-choices-grid" id="disp-choices-grid"></div>
+        <div class="disp-outcome-banner hidden" id="disp-outcome-banner"></div>
+      </div>
+    </main>
+
+    <!-- STAGE C: TOURNAMENT CHAMPION CELEBRATION -->
+    <main id="disp-champion-stage" class="disp-stage hidden">
+      <div class="disp-champion-card">
+        <div class="disp-champ-trophy">🏆</div>
+        <p class="disp-champ-kicker">5th Grade Christmas Trivia Champion!</p>
+        <h2 class="disp-champ-name" id="disp-champ-name">#1 — Student 1</h2>
+        <p class="disp-champ-runner" id="disp-champ-runner">Runner-Up: #2</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- SYNCED OVERLAY 1: ASK YOUR TEACHER LIFELINE -->
+  <div id="disp-lifeline-modal" class="modal-backdrop hidden">
+    <div class="lifeline-modal-card disp-wide-modal">
+      <div class="lifeline-rays" aria-hidden="true"></div>
+      <div class="lifeline-top-bar" style="justify-content:center;">
+        <span class="lifeline-alert-pill">🚨 LIFELINE ACTIVATED — TIMER PAUSED 🚨</span>
+      </div>
+      <div class="lifeline-body">
+        <div class="lifeline-hero" aria-hidden="true">
+          <span class="lifeline-pulse-ring ring-1"></span>
+          <span class="lifeline-pulse-ring ring-2"></span>
+          <span class="lifeline-pulse-ring ring-3"></span>
+          <div class="lifeline-emblem">
+            <span class="lifeline-apple">🍎</span>
+            <span class="lifeline-bell">🔔</span>
+          </div>
+        </div>
+        <h2 class="lifeline-title">Ask your Teacher!</h2>
+        <p id="disp-lifeline-callout" class="lifeline-callout"></p>
+        <div class="lifeline-question-card">
+          <div id="disp-lifeline-cat" class="lifeline-cat-tag">🎄</div>
+          <p id="disp-lifeline-q" class="lifeline-question-text"></p>
+          <div id="disp-lifeline-choices" class="lifeline-choices-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYNCED OVERLAY 2: DRAMATIC GIFT-BOX ANSWER REVEAL -->
+  <div id="disp-reveal-modal" class="modal-backdrop hidden">
+    <div class="reveal-modal-card disp-wide-modal">
+      <div class="reveal-spotlight" aria-hidden="true"></div>
+      <div id="disp-reveal-confetti" class="reveal-confetti" aria-hidden="true"></div>
+      <div class="reveal-header" style="justify-content:center;">
+        <span id="disp-reveal-cat" class="reveal-cat-pill">🎄 Christmas Trivia</span>
+      </div>
+      <div class="reveal-body">
+        <p id="disp-reveal-q" class="reveal-question-echo"></p>
+        <div id="disp-reveal-suspense" class="reveal-suspense">
+          <div class="gift-box-stage">
+            <div class="gift-emoji">🎁</div>
+            <div class="gift-glow"></div>
+          </div>
+          <p class="suspense-text">🥁 Drumroll please… unwrapping the answer!</p>
+        </div>
+        <div id="disp-reveal-answer-stage" class="reveal-answer-stage hidden">
+          <p class="reveal-kicker">✨ The Correct Answer Is ✨</p>
+          <div id="disp-reveal-answer-text" class="reveal-answer-text"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYNCED OVERLAY 3: ROUND RESULT / MATCH WINNER -->
+  <div id="disp-result-modal" class="modal-backdrop hidden">
+    <div class="modal-card disp-result-card">
+      <div class="modal-ribbon" id="disp-result-ribbon">🎉 Round Complete!</div>
+      <div class="modal-body">
+        <div class="result-winner-badge" id="disp-result-num">#16</div>
+        <h2 class="result-title" id="disp-result-title">Student 16 Wins!</h2>
+        <p class="result-subtitle" id="disp-result-sub"></p>
+        <div class="result-movements">
+          <div class="movement-row win"><span class="move-icon">⬆️</span><span id="disp-move-win"></span></div>
+          <div class="movement-row loss"><span class="move-icon">⬇️</span><span id="disp-move-loss"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Projector Controls -->
+  <div class="disp-floating-controls">
+    <span class="disp-sync-pill" id="disp-sync-pill">🟢 Synced with Host</span>
+    <button id="btn-disp-fullscreen" class="disp-ctrl-btn" title="Toggle Fullscreen">⛶ Fullscreen</button>
+  </div>
+
+  <script type="module" src="js/display.js?v=9"></script>
+</body>
+</html>

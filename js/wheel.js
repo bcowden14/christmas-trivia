@@ -66,16 +66,19 @@ export class CategoryWheel {
     return Math.floor(normalized / sliceArc) % count;
   }
 
-  spin() {
-    if (this.isSpinning || this.categories.length === 0) return;
+  spin(opts = {}) {
+    if (this.isSpinning || this.categories.length === 0) return null;
     this.isSpinning = true;
 
-    const startAngle = this.angle;
-    // Spin between 5 and 8 full rotations + random landing angle
-    const extraSpins = (5 + Math.random() * 3) * Math.PI * 2;
-    const randomOffset = Math.random() * Math.PI * 2;
-    const totalDelta = extraSpins + randomOffset;
-    const duration = 4200 + Math.random() * 800; // 4.2s - 5.0s
+    const startAngle = typeof opts.startAngle === 'number' ? opts.startAngle : this.angle;
+    this.angle = startAngle;
+    // Spin between 5 and 8 full rotations + random landing angle (or deterministic sync params)
+    const totalDelta =
+      typeof opts.totalDelta === 'number'
+        ? opts.totalDelta
+        : (5 + Math.random() * 3) * Math.PI * 2 + Math.random() * Math.PI * 2;
+    const duration = typeof opts.duration === 'number' ? opts.duration : 4200 + Math.random() * 800;
+    const silent = Boolean(opts.silent);
     const startTime = performance.now();
 
     this.lastSliceIndex = this.getSliceIndexAtAngle(this.angle);
@@ -96,7 +99,7 @@ export class CategoryWheel {
       const currentSlice = this.getSliceIndexAtAngle(this.angle);
       if (currentSlice !== this.lastSliceIndex) {
         this.lastSliceIndex = currentSlice;
-        sound.playTick();
+        if (!silent) sound.playTick();
       }
 
       this.draw();
@@ -109,7 +112,7 @@ export class CategoryWheel {
         this.draw();
         const winningIndex = this.getSliceIndexAtAngle(this.angle);
         const category = this.categories[winningIndex];
-        sound.playWheelLand();
+        if (!silent) sound.playWheelLand();
         if (this.onResult && category) {
           this.onResult(category);
         }
@@ -117,6 +120,7 @@ export class CategoryWheel {
     };
 
     this.rafId = requestAnimationFrame(animate);
+    return { startAngle, totalDelta, duration };
   }
 
   draw() {

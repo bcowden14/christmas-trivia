@@ -16,11 +16,14 @@ import {
   recomputeStatuses,
 } from './bracket.js';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=8';
-import { CategoryWheel } from './wheel.js';
-import { sound, FUNNY_MISS_MODES } from './sound.js?v=6';
+import { CategoryWheel } from './wheel.js?v=9';
+import { sound, FUNNY_MISS_MODES } from './sound.js?v=9';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
 const CATEGORIES_VERSION = 2;
+const SYNC_CHANNEL = 'christmas-trivia-sync';
+const SYNC_STORAGE_KEY = 'christmas-trivia-live-sync';
+const TURN_DURATION_SECONDS = 15;
 
 // ==================== App State ====================
 let appData = loadState();
@@ -31,6 +34,9 @@ let currentBracketFilter = 'all';
 let liveRound = {
   matchId: null,
   activeTurn: 'A', // 'A' or 'B'
+  frameStarter: 'A', // Who went first in each paired exchange
+  frameNumber: 1, // Exchange 1, Exchange 2, ...
+  frameFirstResult: null, // null | 'correct' | 'missed' (result of the 1st student in this exchange)
   questionNumber: 1,
   selectedCategory: null,
   currentQuestion: null,
@@ -40,10 +46,23 @@ let liveRound = {
   answerVisible: false,
   lastCompletedMatchId: null,
   activeLifelineStudent: null,
+  // 2-Screen & 15-second turn timer state
+  turnStarted: false,
+  timerSeconds: TURN_DURATION_SECONDS,
+  timerRunning: false,
+  timerPausedByLifeline: false,
+  // Overlay snapshots for Big Screen sync
+  overlayLifeline: null,
+  overlayReveal: null,
+  overlayResult: null,
 };
 
 let mcScanInterval = null;
 let mcRevealTimeout = null;
+let turnTimerInterval = null;
+let syncChannel = null;
+let displayWindowRef = null;
+let displayConnected = false;
 
 let wheel = null;
 let toastTimer = null;
@@ -139,6 +158,7 @@ function init() {
 
   // Ensure an active match is selected if tournament isn't over
   selectInitialMatch();
+  initBigScreenSync();
 
   bindEvents();
   renderAll();
@@ -212,12 +232,26 @@ function selectInitialMatch() {
 }
 
 function loadMatchIntoStage(matchId) {
+  stopTurnTimer();
+  clearMcTimers();
   liveRound.matchId = matchId;
   liveRound.activeTurn = 'A';
+  liveRound.frameStarter = 'A';
+  liveRound.frameNumber = 1;
+  liveRound.frameFirstResult = null;
   liveRound.questionNumber = 1;
   liveRound.selectedCategory = null;
   liveRound.currentQuestion = null;
+  liveRound.shuffledChoices = [];
+  liveRound.mcState = 'idle';
+  liveRound.selectedChoiceIndex = null;
   liveRound.answerVisible = false;
+  liveRound.turnStarted = false;
+  liveRound.timerSeconds = TURN_DURATION_SECONDS;
+  liveRound.timerRunning = false;
+  liveRound.overlayLifeline = null;
+  liveRound.overlayReveal = null;
+  liveRound.overlayResult = null;
   renderStage();
 }
 
@@ -227,6 +261,9 @@ function bindEvents() {
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     btn.addEventListener('click', () => switchView(btn.dataset.view));
   });
+
+  // Open Big Screen Display
+  document.getElementById('btn-open-display').addEventListener('click', openBigScreen);
 
   // Sound toggle
   document.getElementById('btn-sound-toggle').addEventListener('click', () => {
@@ -240,12 +277,23 @@ function bindEvents() {
   const triggerSpin = () => {
     if (!liveRound.matchId) return;
     if (wheel.isSpinning) return;
+    stopTurnTimer();
+    liveRound.turnStarted = false;
+    liveRound.timerSeconds = TURN_DURATION_SECONDS;
     document.getElementById('btn-spin-wheel').disabled = true;
-    wheel.spin();
+    const spinParams = wheel.spin();
+    if (spinParams) {
+      broadcastWheelSpin(spinParams);
+    }
   };
   document.getElementById('btn-spin-wheel').addEventListener('click', triggerSpin);
   document.getElementById('btn-respin').addEventListener('click', triggerSpin);
   document.getElementById('wheel-canvas').addEventListener('click', triggerSpin);
+
+  // 15-Second Turn Timer controls
+  document.getElementById('btn-start-turn').addEventListener('click', startStudentTurn);
+  document.getElementById('btn-timer-pause').addEventListener('click', togglePauseTimer);
+  document.getElementById('btn-timer-reset').addEventListener('click', resetTurnTimer);
 
   // Built-in questions toggle
   const qToggle = document.getElementById('toggle-builtin-questions');
@@ -261,6 +309,7 @@ function bindEvents() {
     if (liveRound.selectedCategory) {
       pickQuestionForCategory(liveRound.selectedCategory.id);
       renderQuestionArea();
+      broadcastState();
       showToast('⏭️ Skipped to a new question!');
     }
   });
@@ -321,7 +370,12 @@ function bindEvents() {
   document.getElementById('btn-mark-missed').addEventListener('click', () => handleMissedAnswer());
 
   document.getElementById('btn-swap-starter').addEventListener('click', () => {
+    if (liveRound.frameFirstResult !== null) {
+      showToast('Finish this exchange before switching who goes first!');
+      return;
+    }
     liveRound.activeTurn = liveRound.activeTurn === 'A' ? 'B' : 'A';
+    liveRound.frameStarter = liveRound.activeTurn;
     renderStage();
   });
 
@@ -434,6 +488,228 @@ function updateSoundButton() {
   btn.title = appData.muted ? 'Sound muted (click to unmute)' : 'Sound on (click to mute)';
 }
 
+// ==================== Big Screen Sync & 15-Second Turn Timer ====================
+function initBigScreenSync() {
+  if ('BroadcastChannel' in window) {
+    syncChannel = new BroadcastChannel(SYNC_CHANNEL);
+    syncChannel.onmessage = (e) => {
+      const msg = e.data;
+      if (!msg) return;
+      if (msg.type === 'DISPLAY_HELLO') {
+        displayConnected = true;
+        updateBigScreenButton();
+        broadcastState();
+      } else if (msg.type === 'DISPLAY_BYE') {
+        displayConnected = false;
+        updateBigScreenButton();
+      }
+    };
+  }
+}
+
+function openBigScreen() {
+  if (displayWindowRef && !displayWindowRef.closed) {
+    displayWindowRef.focus();
+    broadcastState();
+    return;
+  }
+  displayWindowRef = window.open('display.html', 'christmas_trivia_big_screen', 'noopener=no');
+  if (!displayWindowRef) {
+    showToast('Please allow popups for this site so the Big Screen window can open!');
+    return;
+  }
+  setTimeout(() => broadcastState(), 400);
+}
+
+function updateBigScreenButton() {
+  const btn = document.getElementById('btn-open-display');
+  if (!btn) return;
+  if (displayConnected) {
+    btn.textContent = '🟢 Big Screen Live';
+    btn.className = 'btn btn-sm btn-evergreen';
+  } else {
+    btn.textContent = '📺 Open Big Screen';
+    btn.className = 'btn btn-sm btn-gold';
+  }
+}
+
+function sendSyncPayload(payload) {
+  if (syncChannel) {
+    try {
+      syncChannel.postMessage(payload);
+    } catch {}
+  }
+  try {
+    localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify({ ...payload, _ts: Date.now() }));
+  } catch {}
+}
+
+function broadcastWheelSpin(spinParams) {
+  sendSyncPayload({
+    type: 'WHEEL_SPIN',
+    startAngle: spinParams.startAngle,
+    totalDelta: spinParams.totalDelta,
+    duration: spinParams.duration,
+    categories: appData.categories,
+  });
+}
+
+function broadcastState() {
+  const t = appData.tournament;
+  const stats = getStudentStats(t);
+  const match = liveRound.matchId ? t.matches[liveRound.matchId] : null;
+  const activeNum = match
+    ? liveRound.activeTurn === 'A'
+      ? match.playerA
+      : match.playerB
+    : null;
+
+  let matchPayload = null;
+  if (match) {
+    const sA = stats[match.playerA];
+    const sB = stats[match.playerB];
+    matchPayload = {
+      id: match.id,
+      bracket: match.bracket,
+      roundName: match.roundName,
+      playerA: {
+        number: sA.number,
+        name: sA.name,
+        wins: sA.wins,
+        losses: sA.losses,
+        lifelineUsed: hasUsedTeacherLifeline(sA.number),
+      },
+      playerB: {
+        number: sB.number,
+        name: sB.name,
+        wins: sB.wins,
+        losses: sB.losses,
+        lifelineUsed: hasUsedTeacherLifeline(sB.number),
+      },
+    };
+  }
+
+  sendSyncPayload({
+    type: 'STATE_SYNC',
+    categories: appData.categories,
+    champion: t.champion ? { number: t.champion, label: `#${t.champion} — ${getStudent(t.champion).name}` } : null,
+    runnerUp: t.runnerUp ? { number: t.runnerUp, label: `#${t.runnerUp} — ${getStudent(t.runnerUp).name}` } : null,
+    match: matchPayload,
+    activeTurn: liveRound.activeTurn,
+    activeStudentLabel: activeNum != null ? formatStudent(activeNum) : '',
+    selectedCategory: liveRound.selectedCategory,
+    turnStarted: liveRound.turnStarted,
+    timerSeconds: liveRound.timerSeconds,
+    timerTotal: TURN_DURATION_SECONDS,
+    timerRunning: liveRound.timerRunning,
+    question: liveRound.currentQuestion,
+    shuffledChoices: liveRound.shuffledChoices,
+    mcState: liveRound.mcState,
+    selectedChoiceIndex: liveRound.selectedChoiceIndex,
+    overlays: {
+      lifeline: liveRound.overlayLifeline,
+      reveal: liveRound.overlayReveal,
+      result: liveRound.overlayResult,
+    },
+  });
+}
+
+function stopTurnTimer() {
+  if (turnTimerInterval) {
+    clearInterval(turnTimerInterval);
+    turnTimerInterval = null;
+  }
+  liveRound.timerRunning = false;
+}
+
+function startTurnInterval() {
+  stopTurnTimer();
+  if (liveRound.timerSeconds <= 0) return;
+  liveRound.timerRunning = true;
+
+  turnTimerInterval = setInterval(() => {
+    liveRound.timerSeconds = Math.max(0, liveRound.timerSeconds - 1);
+
+    if (liveRound.timerSeconds > 0 && liveRound.timerSeconds <= 5) {
+      sound.playTimerTick(liveRound.timerSeconds);
+    } else if (liveRound.timerSeconds === 0) {
+      stopTurnTimer();
+      sound.playTimeUp();
+      showToast("⏰ Time's up! 15 seconds expired.");
+    }
+
+    renderHostTurnBar();
+    broadcastState();
+  }, 1000);
+}
+
+function startStudentTurn() {
+  if (!liveRound.currentQuestion || liveRound.mcState !== 'idle') return;
+  liveRound.turnStarted = true;
+  liveRound.timerSeconds = TURN_DURATION_SECONDS;
+  liveRound.timerPausedByLifeline = false;
+  startTurnInterval();
+  renderHostTurnBar();
+  broadcastState();
+}
+
+function togglePauseTimer() {
+  if (!liveRound.turnStarted || liveRound.mcState !== 'idle') return;
+  if (liveRound.timerRunning) {
+    stopTurnTimer();
+  } else if (liveRound.timerSeconds > 0) {
+    startTurnInterval();
+  }
+  renderHostTurnBar();
+  broadcastState();
+}
+
+function resetTurnTimer() {
+  if (!liveRound.turnStarted || liveRound.mcState !== 'idle') return;
+  liveRound.timerSeconds = TURN_DURATION_SECONDS;
+  startTurnInterval();
+  renderHostTurnBar();
+  broadcastState();
+}
+
+function renderHostTurnBar() {
+  const bar = document.getElementById('host-turn-bar');
+  const statusEl = document.getElementById('host-turn-status');
+  const clockEl = document.getElementById('host-timer-clock');
+  const startBtn = document.getElementById('btn-start-turn');
+  const pauseBtn = document.getElementById('btn-timer-pause');
+  const resetBtn = document.getElementById('btn-timer-reset');
+  if (!bar) return;
+
+  const isRevealed = liveRound.mcState !== 'idle';
+  const secs = liveRound.timerSeconds;
+
+  bar.classList.toggle('live', liveRound.turnStarted && secs > 5);
+  bar.classList.toggle('urgent', liveRound.turnStarted && secs <= 5);
+
+  if (!liveRound.turnStarted) {
+    statusEl.textContent = '🙈 Hidden on Big Screen — read aloud, then start turn';
+    clockEl.classList.add('hidden');
+    startBtn.classList.remove('hidden');
+    startBtn.disabled = !liveRound.currentQuestion || isRevealed;
+    pauseBtn.classList.add('hidden');
+    resetBtn.classList.add('hidden');
+  } else {
+    statusEl.textContent =
+      secs <= 0
+        ? "⏰ Time's Up!"
+        : liveRound.timerRunning
+        ? '📺 Live on Big Screen!'
+        : '⏸ Timer Paused';
+    clockEl.classList.remove('hidden');
+    clockEl.textContent = secs <= 0 ? '⏰ 0s' : `⏱️ ${secs}s`;
+    startBtn.classList.add('hidden');
+    pauseBtn.classList.toggle('hidden', isRevealed || secs <= 0);
+    pauseBtn.textContent = liveRound.timerRunning ? '⏸ Pause' : '▶ Resume';
+    resetBtn.classList.toggle('hidden', isRevealed);
+  }
+}
+
 // ==================== Wheel & Question Flow ====================
 function handleWheelLanded(category) {
   document.getElementById('btn-spin-wheel').disabled = false;
@@ -441,6 +717,7 @@ function handleWheelLanded(category) {
   pickQuestionForCategory(category.id);
   renderCategoryDisplay();
   renderQuestionArea();
+  broadcastState();
   showToast(`🎡 Category: ${category.name}!`);
 }
 
@@ -466,6 +743,11 @@ function shuffleArray(arr) {
 
 function pickQuestionForCategory(catId) {
   clearMcTimers();
+  stopTurnTimer();
+  liveRound.turnStarted = false;
+  liveRound.timerSeconds = TURN_DURATION_SECONDS;
+  liveRound.timerPausedByLifeline = false;
+
   const pool = QUESTION_BANK[catId] || QUESTION_BANK.christmas;
   if (!appData.usedQuestions) appData.usedQuestions = {};
   if (!appData.removedQuestions) appData.removedQuestions = {};
@@ -528,16 +810,22 @@ function handleRemoveCurrentQuestion() {
   pickQuestionForCategory(catId);
   renderQuestionArea();
   renderSetup();
+  broadcastState();
   showToast('🗑️ Removed forever — this question won’t appear again!');
 }
 
 function handleChoiceClick(index) {
   if (!liveRound.currentQuestion || liveRound.mcState !== 'idle') return;
   clearMcTimers();
+  stopTurnTimer();
 
+  // If teacher clicks a choice directly, show it on Big Screen too
+  liveRound.turnStarted = true;
   liveRound.mcState = 'animating';
   liveRound.selectedChoiceIndex = index;
+  renderHostTurnBar();
   renderMcChoices();
+  broadcastState();
 
   // Play suspense drumroll while spotlight scans across A -> B -> C -> D!
   sound.playDrumroll(1050);
@@ -564,43 +852,91 @@ function handleChoiceClick(index) {
     }
 
     renderQuestionArea();
+    broadcastState();
   }, 1150);
 }
 
 function handleCorrectAnswer(opts = {}) {
-  clearMcTimers();
-  const match = appData.tournament.matches[liveRound.matchId];
-  if (!match || match.status !== 'ready') return;
-
-  if (!opts.silent) {
-    sound.playCorrect();
-  }
-  liveRound.activeTurn = liveRound.activeTurn === 'A' ? 'B' : 'A';
-  liveRound.questionNumber += 1;
-
-  // Automatically draw a fresh question from the current category for the opponent
-  if (liveRound.selectedCategory) {
-    pickQuestionForCategory(liveRound.selectedCategory.id);
-  }
-  renderStage();
+  resolveStudentAnswer('correct', opts);
 }
 
 function handleMissedAnswer(opts = {}) {
+  resolveStudentAnswer('missed', opts);
+}
+
+/**
+ * Paired-Exchange Sudden-Death Rule:
+ * - Each exchange consists of BOTH students answering 1 question.
+ * - If the 1st student misses, the 2nd student MUST answer correctly to win;
+ *   if the 2nd student also misses, the round continues to the next exchange!
+ * - If the 1st student answers correctly, the 2nd student must also answer correctly
+ *   to keep the round going; if the 2nd student misses, the 1st student wins!
+ */
+function resolveStudentAnswer(result, opts = {}) {
   clearMcTimers();
+  stopTurnTimer();
   const match = appData.tournament.matches[liveRound.matchId];
   if (!match || match.status !== 'ready') return;
 
   if (!opts.silent) {
-    sound.playMiss();
+    if (result === 'correct') sound.playCorrect();
+    else sound.playMiss();
   }
 
-  const loserNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
-  const winnerNum = liveRound.activeTurn === 'A' ? match.playerB : match.playerA;
+  const currentNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
+  const opponentSide = liveRound.activeTurn === 'A' ? 'B' : 'A';
+  const opponentNum = opponentSide === 'A' ? match.playerA : match.playerB;
+
+  // CASE 1: First student of this paired exchange just answered
+  if (liveRound.frameFirstResult === null) {
+    liveRound.frameFirstResult = result;
+    liveRound.activeTurn = opponentSide;
+    liveRound.questionNumber += 1;
+
+    if (liveRound.selectedCategory) {
+      pickQuestionForCategory(liveRound.selectedCategory.id);
+    }
+    renderStage();
+
+    if (result === 'missed') {
+      showToast(`🔥 ${formatStudent(currentNum)} missed! ${formatStudent(opponentNum)} can WIN by answering correctly!`);
+    } else {
+      showToast(`⭐ ${formatStudent(currentNum)} got it right! ${formatStudent(opponentNum)} must answer correctly to stay alive!`);
+    }
+    return;
+  }
+
+  // CASE 2: Second student of this paired exchange just answered
+  const firstResult = liveRound.frameFirstResult;
+
+  // 2A: Both got it right OR both missed -> TIE! Round continues to next exchange!
+  if (result === firstResult) {
+    liveRound.frameNumber += 1;
+    liveRound.frameFirstResult = null;
+    liveRound.activeTurn = liveRound.frameStarter;
+    liveRound.questionNumber += 1;
+
+    if (liveRound.selectedCategory) {
+      pickQuestionForCategory(liveRound.selectedCategory.id);
+    }
+    renderStage();
+
+    if (result === 'missed') {
+      showToast(`😅 Both students missed! Round continues — Exchange #${liveRound.frameNumber}!`);
+    } else {
+      showToast(`🎉 Both answered correctly! Round continues — Exchange #${liveRound.frameNumber}!`);
+    }
+    return;
+  }
+
+  // 2B: One got it right and one missed -> We have a winner!
+  const winnerNum = result === 'correct' ? currentNum : opponentNum;
+  const loserNum = result === 'correct' ? opponentNum : currentNum;
   const catName = liveRound.selectedCategory ? liveRound.selectedCategory.name : 'Christmas Trivia';
 
   const ok = recordMatchResult(appData.tournament, match.id, winnerNum, {
     category: catName,
-    exchanges: liveRound.questionNumber,
+    exchanges: liveRound.frameNumber,
   });
 
   if (!ok) return;
@@ -608,7 +944,6 @@ function handleMissedAnswer(opts = {}) {
   liveRound.lastCompletedMatchId = match.id;
   saveState();
 
-  // Let the funny wrong-answer sound play cleanly in full; play holiday fanfare after if a champion is crowned
   if (appData.tournament.champion) {
     setTimeout(() => sound.playFanfare(), 1650);
   }
@@ -628,7 +963,7 @@ function openResultModal(match, winnerNum, loserNum, catName) {
     ? `🏆 ${winner.name} is the Champion!`
     : `${winner.name} Wins!`;
   document.getElementById('result-subtitle').textContent =
-    `${formatStudent(loserNum)} missed on Question #${liveRound.questionNumber} (${catName}).`;
+    `${formatStudent(winnerNum)} answered right while ${formatStudent(loserNum)} missed in Exchange #${liveRound.frameNumber} (${catName}).`;
 
   // Describe exact bracket movements
   const winMoveEl = document.getElementById('move-winner-text');
@@ -658,10 +993,22 @@ function openResultModal(match, winnerNum, loserNum, catName) {
 
   document.getElementById('btn-result-next').textContent = t.champion ? 'See Champion 🏆' : 'Next Match ▶';
   document.getElementById('result-modal').classList.remove('hidden');
+
+  liveRound.overlayResult = {
+    ribbon: document.getElementById('result-ribbon').textContent,
+    winnerNum,
+    title: document.getElementById('result-title').textContent,
+    subtitle: document.getElementById('result-subtitle').textContent,
+    moveWin: winMoveEl.textContent,
+    moveLoss: lossMoveEl.textContent,
+  };
+  broadcastState();
 }
 
 function closeResultModal() {
   document.getElementById('result-modal').classList.add('hidden');
+  liveRound.overlayResult = null;
+  broadcastState();
 }
 
 // ==================== Roster & Reset Actions ====================
@@ -760,7 +1107,8 @@ function renderStage() {
       : 'Grand Finals';
 
   document.getElementById('stage-round-label').textContent = `${match.roundName} • Match ${match.id}`;
-  document.getElementById('stage-rally-badge').textContent = `Question #${liveRound.questionNumber}`;
+  document.getElementById('stage-rally-badge').textContent =
+    `Exchange #${liveRound.frameNumber} • Q${liveRound.questionNumber}`;
 
   // Contender cards
   const stats = getStudentStats(t);
@@ -788,21 +1136,51 @@ function renderStage() {
     cardA.classList.add('active-turn');
     cardB.classList.remove('active-turn');
     turnA.textContent = '⭐ Answering Now';
-    turnB.textContent = 'Waiting Turn';
+    turnB.textContent =
+      liveRound.frameFirstResult === 'correct'
+        ? '✓ Answered Correctly'
+        : liveRound.frameFirstResult === 'missed'
+        ? '✗ Missed — Needs You to Miss'
+        : 'Waiting Turn';
   } else {
     cardB.classList.add('active-turn');
     cardA.classList.remove('active-turn');
     turnB.textContent = '⭐ Answering Now';
-    turnA.textContent = 'Waiting Turn';
+    turnA.textContent =
+      liveRound.frameFirstResult === 'correct'
+        ? '✓ Answered Correctly'
+        : liveRound.frameFirstResult === 'missed'
+        ? '✗ Missed — Needs You to Miss'
+        : 'Waiting Turn';
   }
 
-  // Judging prompt
+  // Judging prompt & dynamic paired-exchange stakes
   const activeNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
+  const oppNum = liveRound.activeTurn === 'A' ? match.playerB : match.playerA;
   document.getElementById('prompt-player-name').textContent = formatStudent(activeNum);
+
+  const ruleEl = document.getElementById('judge-rule');
+  const subCorrect = document.getElementById('sub-mark-correct');
+  const subMissed = document.getElementById('sub-mark-missed');
+
+  if (liveRound.frameFirstResult === null) {
+    if (ruleEl) ruleEl.textContent = `Exchange #${liveRound.frameNumber} (1st turn): Both students answer before a winner is decided.`;
+    if (subCorrect) subCorrect.textContent = `Pass turn to ${formatStudent(oppNum)}`;
+    if (subMissed) subMissed.textContent = `${formatStudent(oppNum)} must answer right to win`;
+  } else if (liveRound.frameFirstResult === 'missed') {
+    if (ruleEl) ruleEl.textContent = `🔥 ${formatStudent(oppNum)} MISSED! Answer correctly to WIN, or miss to continue!`;
+    if (subCorrect) subCorrect.textContent = `${formatStudent(activeNum)} WINS the round!`;
+    if (subMissed) subMissed.textContent = `Both missed — round continues!`;
+  } else {
+    if (ruleEl) ruleEl.textContent = `⚡ ${formatStudent(oppNum)} answered RIGHT! Answer correctly to stay alive!`;
+    if (subCorrect) subCorrect.textContent = `Both right — round continues!`;
+    if (subMissed) subMissed.textContent = `${formatStudent(oppNum)} WINS the round!`;
+  }
 
   renderCategoryDisplay();
   renderQuestionArea();
   renderReadyQueue();
+  broadcastState();
 }
 
 function renderCategoryDisplay() {
@@ -867,6 +1245,7 @@ function renderQuestionArea() {
           : '🍎 Ask your Teacher (1 Left)';
       }
 
+      renderHostTurnBar();
       renderMcChoices(activeNum);
     } else {
       document.getElementById('question-text').textContent =
@@ -878,6 +1257,7 @@ function renderQuestionArea() {
       if (lifelineBtn) lifelineBtn.classList.add('hidden');
       skipBtn.disabled = true;
       removeBtn.disabled = true;
+      renderHostTurnBar();
     }
   } else {
     qBox.classList.add('hidden');
@@ -911,6 +1291,12 @@ function handleUseTeacherLifeline() {
     return;
   }
 
+  // Pause the 15-second timer while the teacher gives advice
+  if (liveRound.timerRunning) {
+    stopTurnTimer();
+    liveRound.timerPausedByLifeline = true;
+  }
+
   // Mark as used permanently for the rest of this tournament
   if (!Array.isArray(appData.teacherLifelineUsed)) {
     appData.teacherLifelineUsed = [];
@@ -921,9 +1307,8 @@ function handleUseTeacherLifeline() {
 
   // Populate Lifeline Popup with the question and all 4 choices (without spoiling the answer!)
   const cat = liveRound.selectedCategory;
-  document.getElementById('lifeline-cat-tag').textContent = cat
-    ? `${cat.icon || '🎄'} ${cat.name}`
-    : '🎄 Christmas Trivia';
+  const catLabel = cat ? `${cat.icon || '🎄'} ${cat.name}` : '🎄 Christmas Trivia';
+  document.getElementById('lifeline-cat-tag').textContent = catLabel;
   document.getElementById('lifeline-student-callout').innerHTML =
     `<strong>${formatStudent(activeNum)}</strong> is using their ONE tournament lifeline!`;
   document.getElementById('lifeline-question-text').textContent = liveRound.currentQuestion.q;
@@ -947,6 +1332,13 @@ function handleUseTeacherLifeline() {
     choicesEl.appendChild(item);
   });
 
+  liveRound.overlayLifeline = {
+    studentLabel: formatStudent(activeNum),
+    categoryLabel: catLabel,
+    question: liveRound.currentQuestion.q,
+    choices: liveRound.shuffledChoices || [],
+  };
+
   document.getElementById('lifeline-modal').classList.remove('hidden');
   sound.playLifelineActivated();
 
@@ -956,6 +1348,13 @@ function handleUseTeacherLifeline() {
 
 function closeLifelineModal() {
   document.getElementById('lifeline-modal').classList.add('hidden');
+  liveRound.overlayLifeline = null;
+  if (liveRound.timerPausedByLifeline && liveRound.mcState === 'idle' && liveRound.timerSeconds > 0) {
+    liveRound.timerPausedByLifeline = false;
+    startTurnInterval();
+  }
+  renderHostTurnBar();
+  broadcastState();
 }
 
 function handleRefundLifeline() {
@@ -1042,14 +1441,29 @@ function renderMcChoices(activeNum) {
     resultBar.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
 
     const playerLabel = activeNum != null ? formatStudent(activeNum) : 'Student';
-    if (isCorrect) {
-      resultMsg.textContent = `🎉 Correct! ${playerLabel} nailed it!`;
+    const resultStr = isCorrect ? 'correct' : 'missed';
+
+    if (liveRound.frameFirstResult === null) {
+      // 1st student of exchange -> match NEVER ends yet!
+      resultMsg.textContent = isCorrect
+        ? `🎉 Correct! ${playerLabel} nailed it!`
+        : `😅 Missed! Correct answer: ${correctLetter}. Opponent can now answer to win!`;
       continueBtn.textContent = 'Next Turn ▶';
-      continueBtn.className = 'btn btn-sm btn-evergreen';
+      continueBtn.className = 'btn btn-sm btn-gold';
+    } else if (resultStr === liveRound.frameFirstResult) {
+      // 2nd student tied the 1st student -> round continues!
+      resultMsg.textContent = isCorrect
+        ? `🎉 Both answered right! Round continues!`
+        : `😅 Both missed! Correct answer: ${correctLetter}. Round continues!`;
+      continueBtn.textContent = `Continue to Exchange #${liveRound.frameNumber + 1} ▶`;
+      continueBtn.className = 'btn btn-sm btn-gold';
     } else {
-      resultMsg.textContent = `😅 Missed! The correct answer was ${correctLetter}.`;
+      // 2nd student broke the tie -> match winner decided!
+      resultMsg.textContent = isCorrect
+        ? `🏆 Correct! ${playerLabel} WINS the round!`
+        : `😅 Missed! Correct answer: ${correctLetter}. Opponent WINS the round!`;
       continueBtn.textContent = 'End Round & Update Bracket ▶';
-      continueBtn.className = 'btn btn-sm btn-crimson';
+      continueBtn.className = isCorrect ? 'btn btn-sm btn-evergreen' : 'btn btn-sm btn-crimson';
     }
   } else {
     resultBar.classList.add('hidden');
@@ -1064,6 +1478,7 @@ function openAnswerRevealModal() {
   const match = appData.tournament.matches[liveRound.matchId];
   if (!match) return;
 
+  stopTurnTimer();
   const activeNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
   const modal = document.getElementById('answer-reveal-modal');
   const card = modal.querySelector('.reveal-modal-card');
@@ -1073,9 +1488,8 @@ function openAnswerRevealModal() {
 
   // Populate modal content
   const cat = liveRound.selectedCategory;
-  document.getElementById('reveal-cat-pill').textContent = cat
-    ? `${cat.icon || '🎄'} ${cat.name}`
-    : '🎄 Christmas Trivia';
+  const catLabel = cat ? `${cat.icon || '🎄'} ${cat.name}` : '🎄 Christmas Trivia';
+  document.getElementById('reveal-cat-pill').textContent = catLabel;
   document.getElementById('reveal-question-echo').textContent = liveRound.currentQuestion.q;
   document.getElementById('reveal-answer-text').textContent = liveRound.currentQuestion.a;
   document.getElementById('reveal-player-name').textContent = formatStudent(activeNum);
@@ -1086,6 +1500,14 @@ function openAnswerRevealModal() {
   suspense.classList.remove('hidden');
   answerStage.classList.add('hidden');
   confetti.innerHTML = '';
+
+  liveRound.overlayReveal = {
+    phase: 'suspense',
+    categoryLabel: catLabel,
+    question: liveRound.currentQuestion.q,
+    answer: liveRound.currentQuestion.a,
+  };
+  broadcastState();
 
   modal.classList.remove('hidden');
   sound.playDrumroll(1100);
@@ -1118,7 +1540,11 @@ function finishAnswerReveal() {
 
   liveRound.mcState = 'revealed';
   liveRound.answerVisible = true;
+  if (liveRound.overlayReveal) {
+    liveRound.overlayReveal.phase = 'revealed';
+  }
   renderQuestionArea();
+  broadcastState();
 
   sound.playRevealTaDa();
   spawnRevealConfetti();
@@ -1151,7 +1577,9 @@ function spawnRevealConfetti() {
 function closeAnswerRevealModal() {
   clearTimeout(revealTimer);
   revealTimer = null;
+  liveRound.overlayReveal = null;
   document.getElementById('answer-reveal-modal').classList.add('hidden');
+  broadcastState();
 }
 
 function renderReadyQueue() {

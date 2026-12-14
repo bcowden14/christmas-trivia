@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <!-- Subtle falling snow backdrop -->
@@ -44,6 +44,9 @@
       </nav>
 
       <div class="header-actions">
+        <button id="btn-open-display" class="btn btn-sm btn-gold" title="Open the classroom Big Screen display in a second window">
+          📺 Open Big Screen
+        </button>
         <div class="progress-pill" id="header-progress" title="Tournament progress">
           <span id="progress-text">0 / 38 Matches</span>
         </div>
@@ -165,6 +168,19 @@
               </div>
               <p id="question-text" class="question-text"></p>
 
+              <!-- Host Turn Control & 15-Second Countdown Bar -->
+              <div id="host-turn-bar" class="host-turn-bar">
+                <div class="host-turn-left">
+                  <span id="host-turn-status" class="host-turn-status">🙈 Hidden on Big Screen</span>
+                  <span id="host-timer-clock" class="host-timer-clock hidden">⏱️ 15s</span>
+                </div>
+                <div class="host-turn-actions">
+                  <button id="btn-start-turn" class="btn btn-sm btn-evergreen">⏱️ Start Student’s Turn (15s)</button>
+                  <button id="btn-timer-pause" class="btn btn-sm btn-subtle hidden">⏸ Pause</button>
+                  <button id="btn-timer-reset" class="btn btn-sm btn-subtle hidden" title="Reset countdown back to 15 seconds">↺ 15s</button>
+                </div>
+              </div>
+
               <!-- 4 Multiple-Choice Answers (A, B, C, D) -->
               <div id="mc-choices" class="mc-choices" role="group" aria-label="Multiple choice answers"></div>
 
@@ -191,21 +207,21 @@
               <p class="judge-prompt" id="judge-prompt">
                 Did <strong id="prompt-player-name">#16 (Student 16)</strong> answer correctly?
               </p>
-              <p class="judge-rule">First student to miss a question loses the round.</p>
+              <p class="judge-rule" id="judge-rule">Both students answer each exchange — to win, one must answer right while the other misses!</p>
 
               <div class="judge-buttons">
                 <button id="btn-mark-correct" class="btn btn-evergreen btn-xl">
                   <span class="btn-big-icon">✓</span>
                   <span>
                     <strong>Correct!</strong>
-                    <small>Pass turn to opponent</small>
+                    <small id="sub-mark-correct">Pass turn to opponent</small>
                   </span>
                 </button>
                 <button id="btn-mark-missed" class="btn btn-crimson btn-xl">
                   <span class="btn-big-icon">✗</span>
                   <span>
                     <strong>Missed</strong>
-                    <small>Opponent wins round</small>
+                    <small id="sub-mark-missed">Opponent can answer to win</small>
                   </span>
                 </button>
               </div>
@@ -462,6 +478,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=8"></script>
+  <script type="module" src="js/app.js?v=10"></script>
 </body>
 </html>

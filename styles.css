@@ -2203,3 +2203,71 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== Host 15-Second Turn Timer Bar ==================== */
+.host-turn-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--snow-100);
+  border: 1.5px solid var(--snow-300);
+  border-radius: 12px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+
+.host-turn-bar.live {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+
+.host-turn-bar.urgent {
+  background: #fef2f2;
+  border-color: #f87171;
+}
+
+.host-turn-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.host-turn-status {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-700);
+}
+
+.host-turn-bar.live .host-turn-status {
+  color: #065f46;
+}
+
+.host-turn-bar.urgent .host-turn-status {
+  color: #991b1b;
+}
+
+.host-timer-clock {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--pine-800);
+  background: #ffffff;
+  border: 1.5px solid var(--snow-300);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.host-turn-bar.urgent .host-timer-clock {
+  color: #ffffff;
+  background: var(--crimson-600);
+  border-color: var(--crimson-700);
+}
+
+.host-turn-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
