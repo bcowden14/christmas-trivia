@@ -1,2095 +1,2100 @@
 /**
- * 5th Grade Christmas Trivia — 8 Categories & 200 Hand-Crafted Multiple-Choice Questions (25 per category)
+ * 5th Grade Christmas Pop Culture Trivia — 8 Categories & 200 Hand-Crafted Multiple-Choice Questions (25 per category)
  *
- * Every question is custom-written for 5th graders with:
- * - 1 accurate correct answer (matches `a`)
- * - 2 genuinely plausible, context-matched distractors
- * - 1 one-of-a-kind, never-repeated funny pop-culture answer
+ * Categories:
+ * 1. Christmas Pop Culture
+ * 2. Video Games
+ * 3. Movies & Animation
+ * 4. Pop Music & Hits
+ * 5. TV & Cartoons
+ * 6. Superheroes & Sci-Fi
+ * 7. Books & Comics
+ * 8. Sports, YouTube & Trends
  *
- * Choices are shuffled into A, B, C, D automatically when displayed.
+ * Every question includes 1 correct answer, 2 genuinely plausible distractors, and 1 unique funny option.
  */
 
 export const DEFAULT_CATEGORIES = [
   {
-    "id": "movies",
-    "name": "Christmas Movies",
-    "shortName": "Movies",
-    "icon": "🎬",
+    "id": "christmas",
+    "name": "Christmas Pop Culture",
+    "shortName": "Christmas",
+    "icon": "🎄",
     "color": "#B91C1C",
     "textColor": "#FFFDF7"
   },
   {
-    "id": "songs",
-    "name": "Holiday Songs",
-    "shortName": "Songs",
-    "icon": "🎵",
+    "id": "videogames",
+    "name": "Video Games",
+    "shortName": "Video Games",
+    "icon": "🎮",
     "color": "#166534",
     "textColor": "#FFFDF7"
   },
   {
-    "id": "santa",
-    "name": "Santa & Reindeer",
-    "shortName": "Santa",
-    "icon": "🦌",
+    "id": "movies",
+    "name": "Movies & Animation",
+    "shortName": "Movies",
+    "icon": "🎬",
     "color": "#B45309",
     "textColor": "#FFFDF7"
   },
   {
-    "id": "traditions",
-    "name": "World Traditions",
-    "shortName": "Traditions",
-    "icon": "🌍",
+    "id": "music",
+    "name": "Pop Music & Hits",
+    "shortName": "Pop Music",
+    "icon": "🎵",
     "color": "#1D4ED8",
     "textColor": "#FFFDF7"
   },
   {
-    "id": "treats",
-    "name": "Holiday Treats",
-    "shortName": "Treats",
-    "icon": "🍪",
+    "id": "tv",
+    "name": "TV & Cartoons",
+    "shortName": "TV Shows",
+    "icon": "📺",
     "color": "#9F1239",
     "textColor": "#FFFDF7"
   },
   {
-    "id": "winter",
-    "name": "Winter & Snow",
-    "shortName": "Winter",
-    "icon": "❄️",
+    "id": "superheroes",
+    "name": "Superheroes & Sci-Fi",
+    "shortName": "Heroes",
+    "icon": "🦸",
     "color": "#0F766E",
     "textColor": "#FFFDF7"
   },
   {
-    "id": "stories",
-    "name": "Christmas Stories",
-    "shortName": "Stories",
-    "icon": "📖",
+    "id": "books",
+    "name": "Books & Comics",
+    "shortName": "Books",
+    "icon": "📚",
     "color": "#7C2D12",
     "textColor": "#FFFDF7"
   },
   {
-    "id": "northpole",
-    "name": "North Pole Fun",
-    "shortName": "North Pole",
-    "icon": "🎁",
+    "id": "trends",
+    "name": "Sports, YouTube & Trends",
+    "shortName": "Trends",
+    "icon": "🏆",
     "color": "#15803D",
     "textColor": "#FFFDF7"
   }
 ];
 
 export const QUESTION_BANK = {
-  "movies": [
+  "christmas": [
     {
-      "q": "In the movie \"Elf,\" what are the four main food groups according to Buddy?",
+      "q": "In the movie Elf, what are the four main food groups that Buddy says elves stick to?",
       "a": "Candy, candy canes, candy corns, and syrup",
       "choices": [
         "Candy, candy canes, candy corns, and syrup",
-        "Gingerbread, hot cocoa, marshmallows, and frosting",
-        "Peppermints, fudge, sugar cookies, and eggnog",
-        "Golden apples, suspicious stew, cooked porkchops, and Minecraft cake"
+        "Cookies, cocoa, marshmallows, and gingerbread",
+        "Fudge, peppermint, hot chocolate, and frosting",
+        "Glitter glue, gym socks, pencil shavings, and ranch dressing"
       ]
     },
     {
-      "q": "In \"Elf,\" what is the name of the New York department store where Buddy works in the North Pole display?",
+      "q": "In Elf, what is the name of the famous New York City department store where Buddy gets a job and decorates overnight?",
       "a": "Gimbels",
       "choices": [
         "Gimbels",
         "Macy's",
         "Bloomingdale's",
-        "The Roblox Dress to Impress VIP Boutique"
+        "Grandpa's Discount Sock Emporium"
       ]
     },
     {
-      "q": "In \"Home Alone,\" where is the McCallister family flying for Christmas vacation when they accidentally leave Kevin behind?",
-      "a": "Paris, France",
+      "q": "In the first Home Alone movie, what city is the McCallister family flying to when they accidentally leave Kevin behind?",
+      "a": "Paris",
       "choices": [
-        "Paris, France",
-        "London, England",
-        "Miami, Florida",
-        "Tilted Towers on the Fortnite Battle Bus"
+        "Paris",
+        "London",
+        "Miami",
+        "A giant floating bounce house in Antarctica"
       ]
     },
     {
-      "q": "In \"Home Alone 2: Lost in New York,\" what is the name of the giant toy store Kevin visits?",
+      "q": "In Home Alone 2: Lost in New York, what is the name of the toy store that Harry and Marv plan to rob on Christmas Eve?",
       "a": "Duncan's Toy Chest",
       "choices": [
         "Duncan's Toy Chest",
         "FAO Schwarz",
-        "Henson's Holiday Emporium",
-        "A giant LEGO brick warehouse with no shoes allowed"
+        "Murphy's Magic Toys",
+        "Sir Reginald's Slightly Haunted Rubber Duck Shop"
       ]
     },
     {
-      "q": "What nickname do burglars Harry and Marv give themselves in the first \"Home Alone\" movie?",
-      "a": "The Wet Bandits",
-      "choices": [
-        "The Wet Bandits",
-        "The Sticky Bandits",
-        "The Midnight Burglars",
-        "The Sussy Impostors Who Forgot to Vent"
-      ]
-    },
-    {
-      "q": "In \"The Polar Express,\" what is the \"first gift of Christmas\" that Santa gives to the Hero Boy?",
-      "a": "A silver sleigh bell from Santa's sleigh",
-      "choices": [
-        "A silver sleigh bell from Santa's sleigh",
-        "A golden pocket watch from the Conductor",
-        "A brass train whistle carved at the North Pole",
-        "A Master Ball with a sleepy Snorlax inside"
-      ]
-    },
-    {
-      "q": "In \"The Polar Express,\" what word does the Conductor punch into the Hero Boy's golden train ticket?",
-      "a": "BELIEVE",
-      "choices": [
-        "BELIEVE",
-        "LEADER",
-        "FRIEND",
-        "ERAS TOUR"
-      ]
-    },
-    {
-      "q": "In \"How the Grinch Stole Christmas,\" by how many sizes does the Grinch's heart grow on Christmas morning?",
+      "q": "How many sizes does the Grinch's heart grow at the end of How the Grinch Stole Christmas?",
       "a": "Three sizes",
       "choices": [
         "Three sizes",
         "Two sizes",
         "Five sizes",
-        "Big enough to inhale a whole Kirby warp star"
+        "Forty-seven sizes, requiring a forklift"
       ]
     },
     {
-      "q": "What is the name of the mountain overlooking Whoville where the Grinch lives with his dog Max?",
+      "q": "In How the Grinch Stole Christmas, what is the name of the snowy mountain just north of Whoville where the Grinch lives?",
       "a": "Mount Crumpit",
       "choices": [
         "Mount Crumpit",
+        "Mount Whoville",
         "Mount Frostbite",
-        "Mount Whoberry",
-        "Shrek's swamp right next to Lord Farquaad's castle"
+        "Mount Homework-Is-Due-Tomorrow"
       ]
     },
     {
-      "q": "In the classic 1964 \"Rudolph the Red-Nosed Reindeer,\" what job does Hermey the Elf dream of having instead of making toys?",
-      "a": "Being a dentist",
+      "q": "In The Polar Express, what word does the Conductor punch into the Hero Boy's golden ticket at the end of the journey?",
+      "a": "BELIEVE",
       "choices": [
-        "Being a dentist",
-        "Being a baker",
-        "Being a sleigh mechanic",
-        "Flipping Krabby Patties alongside SpongeBob"
+        "BELIEVE",
+        "MAGIC",
+        "LEAD",
+        "NAPTIME"
       ]
     },
     {
-      "q": "In \"Rudolph the Red-Nosed Reindeer,\" who is the prospector searching for silver and gold who helps Rudolph?",
+      "q": "In The Polar Express, what is the \"First Gift of Christmas\" that the Hero Boy asks Santa Claus for?",
+      "a": "A silver bell from Santa's sleigh",
+      "choices": [
+        "A silver bell from Santa's sleigh",
+        "A golden train whistle",
+        "A wooden toy locomotive",
+        "A coupon for unlimited recess and zero math tests"
+      ]
+    },
+    {
+      "q": "In the animated movie Klaus, what is Jesper's job when he is sent to the frozen island town of Smeerensburg?",
+      "a": "A postman",
+      "choices": [
+        "A postman",
+        "A carpenter",
+        "A schoolteacher",
+        "A professional penguin tickler"
+      ]
+    },
+    {
+      "q": "In The Santa Clause, what is the name of the head elf who gives Scott Calvin a magical snow globe and explains the rules of being Santa?",
+      "a": "Bernard",
+      "choices": [
+        "Bernard",
+        "Curtis",
+        "Hermey",
+        "Kevin the Talking Broccoli"
+      ]
+    },
+    {
+      "q": "In The Nightmare Before Christmas, what is the name of Jack Skellington's loyal ghost dog with a glowing pumpkin nose?",
+      "a": "Zero",
+      "choices": [
+        "Zero",
+        "Bones",
+        "Shadow",
+        "Barnaby the Tax-Filing Golden Retriever"
+      ]
+    },
+    {
+      "q": "In the classic 1964 Rudolph the Red-Nosed Reindeer TV special, what job does Hermey the elf dream of having instead of making toys?",
+      "a": "A dentist",
+      "choices": [
+        "A dentist",
+        "A baker",
+        "A sleigh pilot",
+        "A squirrel wrangler wearing tiny sunglasses"
+      ]
+    },
+    {
+      "q": "In the 1964 Rudolph the Red-Nosed Reindeer special, what is the name of the prospector who searches for silver and gold?",
       "a": "Yukon Cornelius",
       "choices": [
         "Yukon Cornelius",
-        "King Moonracer",
-        "Sam the Snowman",
-        "Wario hunting for floating gold Mario coins"
+        "Klondike Pete",
+        "Grizzly Gus",
+        "Captain Wobble-Knees the Lost Tour Guide"
       ]
     },
     {
-      "q": "In the 1969 animated \"Frosty the Snowman,\" what is the name of the magician who owns the magic silk hat?",
+      "q": "In the 1969 Frosty the Snowman TV special, who is the bumbling magician who originally owned Frosty's magic silk hat?",
       "a": "Professor Hinkle",
       "choices": [
         "Professor Hinkle",
-        "Professor Twinkle",
-        "Captain Winter",
-        "Doctor Strange opening a portal to gym class"
+        "Professor Sprout",
+        "The Great Humbug",
+        "Your principal doing a backflip on a skateboard"
       ]
     },
     {
-      "q": "In \"A Charlie Brown Christmas,\" which Peanuts character explains the true meaning of Christmas onstage under a spotlight?",
-      "a": "Linus",
+      "q": "In A Charlie Brown Christmas, what item does Linus wrap around the base of Charlie Brown's tiny tree to help it stand up?",
+      "a": "His blue security blanket",
       "choices": [
-        "Linus",
-        "Schroeder",
-        "Lucy",
-        "Bluey's dad Bandit doing a dramatic puppet show"
+        "His blue security blanket",
+        "His red winter scarf",
+        "Snoopy's dog leash",
+        "Three hundred feet of neon green duct tape"
       ]
     },
     {
-      "q": "In \"The Santa Clause,\" what is the name of Scott Calvin's young son who convinces him to put on the Santa suit?",
-      "a": "Charlie",
+      "q": "In A Charlie Brown Christmas, what job does Lucy assign to Charlie Brown for the school Christmas play?",
+      "a": "Director",
       "choices": [
-        "Charlie",
-        "Bernard",
-        "Curtis",
-        "Greg Heffley trying to dodge the Cheese Touch"
+        "Director",
+        "Innkeeper",
+        "Piano player",
+        "Chief glitter-vacuuming supervisor"
       ]
     },
     {
-      "q": "In the animated movie \"Klaus,\" what is the name of the spoiled postman sent to the frozen island town of Smeerensburg?",
-      "a": "Jesper",
-      "choices": [
-        "Jesper",
-        "Mogens",
-        "Alva",
-        "Sonic the Hedgehog delivering mail at Mach 5"
-      ]
-    },
-    {
-      "q": "In \"Arthur Christmas,\" what is the name of Santa's high-tech, mile-wide stealth spaceship sleigh?",
-      "a": "The S-1",
-      "choices": [
-        "The S-1",
-        "The North Star Express",
-        "The Turbo Sleigh 3000",
-        "The Millennium Falcon piloted by Chewbacca"
-      ]
-    },
-    {
-      "q": "In \"A Christmas Story,\" what specific gift does nine-year-old Ralphie Parker desperately want for Christmas?",
-      "a": "A Red Ryder BB gun",
-      "choices": [
-        "A Red Ryder BB gun",
-        "A silver Lionel electric train set",
-        "A Little Orphan Annie secret decoder ring",
-        "A MrBeast challenge where the last kid holding a fruitcake wins $10,000"
-      ]
-    },
-    {
-      "q": "In \"The Nightmare Before Christmas,\" what is Jack Skellington's official title in Halloween Town?",
-      "a": "The Pumpkin King",
-      "choices": [
-        "The Pumpkin King",
-        "The Shadow Mayor",
-        "The Skeleton Prince",
-        "Chief of Police right next to Dog Man and Lil' Petey"
-      ]
-    },
-    {
-      "q": "In \"The Muppet Christmas Carol,\" which Muppet plays Bob Cratchit, the kind-hearted clerk who works for Ebenezer Scrooge?",
+      "q": "In The Muppet Christmas Carol, which Muppet plays Bob Cratchit, the hardworking clerk for Ebenezer Scrooge?",
       "a": "Kermit the Frog",
       "choices": [
         "Kermit the Frog",
         "Fozzie Bear",
-        "The Great Gonzo",
-        "Kevin the Minion wearing a tiny top hat and yelling \"BANANA!\""
+        "Gonzo",
+        "A very confused pigeon holding a clipboard"
       ]
     },
     {
-      "q": "In \"Rise of the Guardians,\" which winter spirit is chosen by the Man in the Moon to join Santa and the other Guardians?",
-      "a": "Jack Frost",
-      "choices": [
-        "Jack Frost",
-        "Father Time",
-        "The Nutcracker Prince",
-        "Buzz Lightyear insisting he can fly to the North Pole"
-      ]
-    },
-    {
-      "q": "In \"The Christmas Chronicles,\" what are the names of the brother and sister who accidentally crash Santa's sleigh in Chicago?",
-      "a": "Teddy and Kate Pierce",
-      "choices": [
-        "Teddy and Kate Pierce",
-        "Kevin and Megan McCallister",
-        "Max and Holly Bennett",
-        "Mike Wazowski and Sulley on a Scare Floor field trip"
-      ]
-    },
-    {
-      "q": "In Illumination's 2018 movie \"The Grinch,\" what is the name of the oversized reindeer the Grinch recruits to pull his sleigh?",
-      "a": "Fred",
-      "choices": [
-        "Fred",
-        "Buster",
-        "Barnaby",
-        "A shiny Pikachu charging the sleigh with Thunderbolt"
-      ]
-    },
-    {
-      "q": "In \"Elf,\" what bottle of topping does Buddy pour generously all over his spaghetti at the Hobbs family breakfast table?",
-      "a": "Maple syrup",
-      "choices": [
-        "Maple syrup",
-        "Melted butterscotch",
-        "Warm vanilla icing",
-        "Patrick Star's secret mayonnaise-and-jellyfish-jam sauce"
-      ]
-    },
-    {
-      "q": "In \"The Polar Express,\" what warm drink do the dancing waiters serve to all the children on the train?",
-      "a": "Hot chocolate",
-      "choices": [
-        "Hot chocolate",
-        "Warm apple cider",
-        "Peppermint eggnog",
-        "Yoshi's Super Starfruit Smoothie"
-      ]
-    },
-    {
-      "q": "In \"Santa Claus Is Comin' to Town\" (1970), what is the name of the grumpy mayor of Sombertown who outlaws all toys?",
-      "a": "Burgermeister Meisterburger",
-      "choices": [
-        "Burgermeister Meisterburger",
-        "Winter Warlock",
-        "Governor Grump",
-        "A Minecraft Villager who only trades emeralds for dirt"
-      ]
-    }
-  ],
-  "songs": [
-    {
-      "q": "In \"The Twelve Days of Christmas,\" what gift is given on the eighth day?",
-      "a": "Eight maids a-milking",
-      "choices": [
-        "Eight maids a-milking",
-        "Eight swans a-swimming",
-        "Eight ladies dancing",
-        "Eight Creepers a-hissing outside your wooden house"
-      ]
-    },
-    {
-      "q": "How many French hens are given on the third day in \"The Twelve Days of Christmas\"?",
-      "a": "Three",
-      "choices": [
-        "Three",
-        "Two",
-        "Four",
-        "Zero, because they cost 10,000 Robux each"
-      ]
-    },
-    {
-      "q": "According to \"Jingle Bells,\" what kind of sleigh are we dashing through the snow in?",
-      "a": "A one-horse open sleigh",
-      "choices": [
-        "A one-horse open sleigh",
-        "A two-horse silver sleigh",
-        "A reindeer-pulled royal sleigh",
-        "A Rainbow Road Mario Kart with three red shells"
-      ]
-    },
-    {
-      "q": "Originally published in 1857 by James Lord Pierpont, what holiday was \"Jingle Bells\" written for first?",
-      "a": "Thanksgiving",
-      "choices": [
-        "Thanksgiving",
-        "New Year's Eve",
-        "Valentine's Day",
-        "The grand finale of a Fortnite Live Event"
-      ]
-    },
-    {
-      "q": "In the song \"Rudolph the Red-Nosed Reindeer,\" what does Santa ask Rudolph to do on one foggy Christmas Eve?",
-      "a": "Guide his sleigh tonight",
-      "choices": [
-        "Guide his sleigh tonight",
-        "Ring the silver bells tonight",
-        "Deliver the first gift tonight",
-        "Use Flash to light up a dark Pokémon cave"
-      ]
-    },
-    {
-      "q": "According to the song \"Frosty the Snowman,\" what are Frosty's eyes made out of?",
-      "a": "Two eyes made out of coal",
-      "choices": [
-        "Two eyes made out of coal",
-        "Two shiny black buttons",
-        "Two polished river pebbles",
-        "Two round black LEGO studs stuck on sideways"
-      ]
-    },
-    {
-      "q": "In the song \"Frosty the Snowman,\" who yells \"Stop!\" as Frosty runs right down the village square?",
-      "a": "A traffic cop",
-      "choices": [
-        "A traffic cop",
-        "A school crossing guard",
-        "The town mayor",
-        "A crewmate calling an Emergency Meeting in Cafeteria"
-      ]
-    },
-    {
-      "q": "In \"Winter Wonderland,\" who do the singers pretend the snowman in the meadow is?",
-      "a": "Parson Brown",
-      "choices": [
-        "Parson Brown",
-        "Old Saint Nick",
-        "Jack Frost",
-        "Donkey making waffles in the morning"
-      ]
-    },
-    {
-      "q": "According to \"Jingle Bell Rock,\" what is the right time to \"rock the night away\"?",
-      "a": "Jingle bell time",
-      "choices": [
-        "Jingle bell time",
-        "Mistletoe time",
-        "Snowfall time",
-        "Midnight when a surprise Taylor Swift album drops"
-      ]
-    },
-    {
-      "q": "In \"Rockin' Around the Christmas Tree,\" what classic holiday dessert do singers plan to have later on?",
-      "a": "Pumpkin pie",
-      "choices": [
-        "Pumpkin pie",
-        "Gingerbread cake",
-        "Peppermint bark",
-        "Plankton's chum-on-a-stick from the Chum Bucket"
-      ]
-    },
-    {
-      "q": "In what European country was the famous Christmas carol \"Silent Night\" first performed in 1818?",
-      "a": "Austria",
-      "choices": [
-        "Austria",
-        "Germany",
-        "Switzerland",
-        "A galaxy far, far away on the snow planet Hoth"
-      ]
-    },
-    {
-      "q": "In the traditional carol \"Deck the Halls,\" what are you supposed to deck the halls with?",
-      "a": "Boughs of holly",
-      "choices": [
-        "Boughs of holly",
-        "Strings of tinsel",
-        "Garlands of pine",
-        "100,000 glowing neon signs from a MrBeast studio"
-      ]
-    },
-    {
-      "q": "According to the classic song \"Silver Bells,\" where is it Christmas time?",
-      "a": "In the city",
-      "choices": [
-        "In the city",
-        "In the meadow",
-        "On the mountain",
-        "Inside Avengers Tower after Thor breaks the chimney"
-      ]
-    },
-    {
-      "q": "In \"Let It Snow! Let It Snow! Let It Snow!,\" what snack does the singer say they have brought?",
-      "a": "Some corn for popping",
-      "choices": [
-        "Some corn for popping",
-        "Chestnuts for roasting",
-        "Marshmallows for toasting",
-        "A Maxim Tomato that Kirby already swallowed whole"
-      ]
-    },
-    {
-      "q": "What traditional British dessert do carolers playfully ask for in \"We Wish You a Merry Christmas\"?",
-      "a": "Figgy pudding",
-      "choices": [
-        "Figgy pudding",
-        "Plum cake",
-        "Mince pie",
-        "A duck cake that Bandit accidentally dropped on the floor"
-      ]
-    },
-    {
-      "q": "In \"Up on the Housetop,\" who receives a hammer and lots of tacks, plus a ball and a whip that cracks?",
-      "a": "Little Will",
-      "choices": [
-        "Little Will",
-        "Little Tim",
-        "Little Nell",
-        "Rodrick Heffley for his band Löded Diper"
-      ]
-    },
-    {
-      "q": "What percussion instrument creates the famous \"clip-clop\" horse-hoof sound in \"Sleigh Ride\"?",
-      "a": "Temple blocks (or woodblocks)",
-      "choices": [
-        "Temple blocks (or woodblocks)",
-        "Castanets",
-        "Maracas",
-        "Two Minions clapping coconuts together off-beat"
-      ]
-    },
-    {
-      "q": "What does the Spanish holiday song title \"Feliz Navidad\" mean in English?",
-      "a": "Merry Christmas",
-      "choices": [
-        "Merry Christmas",
-        "Happy New Year",
-        "Joyful Winter",
-        "Gotta Go Fast to the Chili Dog Stand"
-      ]
-    },
-    {
-      "q": "According to \"Santa Claus Is Comin' to Town,\" how many times is Santa checking his list?",
-      "a": "Twice",
-      "choices": [
-        "Twice",
-        "Three times",
-        "Once before takeoff",
-        "Every five minutes because Petey the Cat stole the clipboard"
-      ]
-    },
-    {
-      "q": "In \"The Christmas Song\" (\"Chestnuts Roasting on an Open Fire\"), who is \"nipping at your nose\"?",
-      "a": "Jack Frost",
-      "choices": [
-        "Jack Frost",
-        "Old Man Winter",
-        "The North Wind",
-        "Olaf trying to figure out what a nose-nip feels like"
-      ]
-    },
-    {
-      "q": "According to \"Here Comes Santa Claus,\" what is the name of the street Santa is riding right down?",
-      "a": "Santa Claus Lane",
-      "choices": [
-        "Santa Claus Lane",
-        "Candy Cane Way",
-        "Mistletoe Avenue",
-        "Bowser's Lava Boulevard without a Fire Flower"
-      ]
-    },
-    {
-      "q": "In \"You're a Mean One, Mr. Grinch,\" what part of the Grinch is said to be \"full of unwashed socks\"?",
-      "a": "His heart",
-      "choices": [
-        "His heart",
-        "His stocking",
-        "His sled bag",
-        "His Minecraft Ender Chest after a three-hour mining trip"
-      ]
-    },
-    {
-      "q": "Which pop superstar co-wrote and sang the 1994 holiday hit \"All I Want for Christmas Is You\"?",
+      "q": "Which pop superstar wrote and recorded the 1994 holiday mega-hit \"All I Want for Christmas Is You\"?",
       "a": "Mariah Carey",
       "choices": [
         "Mariah Carey",
         "Whitney Houston",
         "Celine Dion",
-        "Squidward Tentacles performing a solo clarinet concert"
+        "A yodeling hamster in a glittery tracksuit"
       ]
     },
     {
-      "q": "In the carol \"Good King Wenceslas,\" on which holiday feast does the king look out over the deep, crisp snow?",
-      "a": "The Feast of Stephen",
+      "q": "In Brenda Lee's classic song \"Rockin' Around the Christmas Tree,\" what holiday dessert do the singers say they will have later?",
+      "a": "Pumpkin pie",
       "choices": [
-        "The Feast of Stephen",
-        "Christmas Eve",
-        "Twelfth Night",
-        "The Grand Opening of Adopt Me Winter Island"
+        "Pumpkin pie",
+        "Apple crisp",
+        "Figgy pudding",
+        "Pickled jellyfish on a cracker"
       ]
     },
     {
-      "q": "If you add up every single gift given across all 12 verses of \"The Twelve Days of Christmas,\" how many total gifts is it?",
-      "a": "364",
+      "q": "Which 1980s pop duo released the famous holiday hit song \"Last Christmas\"?",
+      "a": "Wham!",
       "choices": [
-        "364",
-        "78",
-        "144",
-        "More droids than the entire Rebel Alliance can fit on Yavin 4"
+        "Wham!",
+        "Hall & Oates",
+        "Tears for Fears",
+        "Two raccoons banging on trash can lids"
+      ]
+    },
+    {
+      "q": "In \"The Chipmunk Song (Christmas Don't Be Late),\" what gift does Alvin specifically ask for?",
+      "a": "A hula hoop",
+      "choices": [
+        "A hula hoop",
+        "A red bicycle",
+        "A toy train",
+        "A rocket-powered pogo stick with dual cup holders"
+      ]
+    },
+    {
+      "q": "In the song \"The Twelve Days of Christmas,\" what gift is given on the eighth day?",
+      "a": "Eight maids a-milking",
+      "choices": [
+        "Eight maids a-milking",
+        "Eight swans a-swimming",
+        "Eight ladies dancing",
+        "Eight llamas a-juggling flaming marshmallows"
+      ]
+    },
+    {
+      "q": "In A Christmas Story, what specific Christmas gift does Ralphie desperately want despite everyone warning him he will shoot his eye out?",
+      "a": "A Red Ryder BB gun",
+      "choices": [
+        "A Red Ryder BB gun",
+        "A Daisy slingshot",
+        "A Little Orphan Annie decoder ring",
+        "A catapult that launches mashed potatoes across the backyard"
+      ]
+    },
+    {
+      "q": "In the animated movie Arthur Christmas, what is the name of the massive, high-tech, mile-wide sleigh used by Santa's family?",
+      "a": "The S-1",
+      "choices": [
+        "The S-1",
+        "The North Star Express",
+        "The Turbo Sleigh 3000",
+        "The Mega-Zoomy Pancake-Powered Minivan"
+      ]
+    },
+    {
+      "q": "In the SpongeBob SquarePants holiday special \"Christmas Who?,\" who teaches Bikini Bottom about Christmas for the very first time?",
+      "a": "Sandy Cheeks",
+      "choices": [
+        "Sandy Cheeks",
+        "Patrick Star",
+        "Mr. Krabs",
+        "A giant goldfish wearing earmuffs and roller skates"
       ]
     }
   ],
-  "santa": [
+  "videogames": [
     {
-      "q": "Two of Santa's reindeer, Donner and Blitzen, have German names. What do their names mean in English?",
-      "a": "Thunder and Lightning",
+      "q": "In Minecraft, which dark-colored block is required to build the frame of a Nether Portal?",
+      "a": "Obsidian",
       "choices": [
-        "Thunder and Lightning",
-        "Snow and Ice",
-        "Wind and Frost",
-        "Lasagna and Monday Naps (Garfield's translation)"
+        "Obsidian",
+        "Bedrock",
+        "Deepslate",
+        "Stale gingerbread bricks held together with toothpaste"
       ]
     },
     {
-      "q": "What makes real reindeer unique among all other members of the deer family?",
-      "a": "Both males and females grow antlers",
+      "q": "In Minecraft, which explosive green mob was accidentally created when the developer mixed up the height and length of a pig?",
+      "a": "Creeper",
       "choices": [
-        "Both males and females grow antlers",
-        "They shed their hooves every spring",
-        "They hibernate underground all winter",
-        "They secretly take flying lessons from Appa the Sky Bison"
+        "Creeper",
+        "Slime",
+        "Zombie",
+        "An angry cucumber wearing hiking boots"
       ]
     },
     {
-      "q": "How did the NORAD Tracks Santa tradition accidentally begin in 1955?",
-      "a": "A newspaper ad misprinted Santa's phone number as a military hotline",
+      "q": "In Minecraft, what item do you throw into the air to locate a Stronghold and activate the End Portal?",
+      "a": "Eye of Ender",
       "choices": [
-        "A newspaper ad misprinted Santa's phone number as a military hotline",
-        "A weather satellite spotted an unidentified sleigh over Alaska",
-        "A radio host made up a fake radar broadcast as an April Fools' joke",
-        "Dr. Doofenshmirtz accidentally aimed his Track-Santa-Inator at the North Pole"
+        "Eye of Ender",
+        "Ender Pearl",
+        "Nether Star",
+        "A lucky eraser you borrowed in third grade"
       ]
     },
     {
-      "q": "Canada Post assigns a special, real postal code to letters addressed to Santa Claus. What is it?",
-      "a": "H0H 0H0",
+      "q": "What is the name of the virtual currency used to buy avatar items and game passes in Roblox?",
+      "a": "Robux",
       "choices": [
-        "H0H 0H0",
-        "N0P 0L3",
-        "S4N 7A0",
-        "MY5 73RY (Dipper Pines's secret journal code)"
+        "Robux",
+        "V-Bucks",
+        "Minecoins",
+        "Shiny buttons found under the couch cushions"
       ]
     },
     {
-      "q": "Before Rudolph became a famous song and TV special, why was he originally created in 1939?",
-      "a": "As a free coloring-book story for Montgomery Ward department store",
+      "q": "In Roblox, what does the popular game genre abbreviation \"Obby\" stand for?",
+      "a": "Obstacle course",
       "choices": [
-        "As a free coloring-book story for Montgomery Ward department store",
-        "As a mascot for a New York City Thanksgiving parade float",
-        "As a character in a newspaper comic strip about the North Pole",
-        "As a marketing stunt by Tom Nook to charge extra bells"
+        "Obstacle course",
+        "Object builder",
+        "Open battle",
+        "Overly bouncy banana yacht"
       ]
     },
     {
-      "q": "What is Santa Claus called in France?",
-      "a": "Père Noël",
+      "q": "In Fortnite Battle Royale, what flying vehicle carries all 100 players over the island at the start of a match?",
+      "a": "The Battle Bus",
       "choices": [
-        "Père Noël",
-        "Monsieur Hiver",
-        "Roi des Neiges",
-        "Monsieur Gru and His Festive Minions"
+        "The Battle Bus",
+        "The Storm Chopper",
+        "The Victory Jet",
+        "A flying school desk pulled by six geese"
       ]
     },
     {
-      "q": "How do real Arctic reindeer eyes adapt to the extreme darkness of winter?",
-      "a": "They change color from golden in summer to blue in winter",
+      "q": "In Fortnite, what colorful pinata creature can players find around the map to open for extra loot and materials?",
+      "a": "Supply Llama",
       "choices": [
-        "They change color from golden in summer to blue in winter",
-        "They grow a second set of clear eyelids to block snow glare",
-        "They glow bright red at night to help the herd stay together",
-        "They flip down tiny night-vision goggles built by Batman"
+        "Supply Llama",
+        "Loot Alpaca",
+        "Treasure Donkey",
+        "A disco-dancing hippo stuffed with pretzels"
       ]
     },
     {
-      "q": "In the famous 1823 poem 'A Visit from St. Nicholas,' how many reindeer originally pulled Santa's sleigh?",
-      "a": "Eight",
+      "q": "In the Super Mario series, what is the name of the green dinosaur who can swallow enemies with his long tongue and turn them into eggs?",
+      "a": "Yoshi",
       "choices": [
-        "Eight",
-        "Six",
-        "Nine",
-        "To infinity and beyond, according to Buzz Lightyear"
+        "Yoshi",
+        "Bowser Jr.",
+        "Koopa Troopa",
+        "Mr. Snuggles the Homework-Eating Iguana"
       ]
     },
     {
-      "q": "Which of Santa's original eight reindeer has a name that is also the English word for a female fox?",
-      "a": "Vixen",
+      "q": "What power-up transforms Mario into Fire Mario so he can throw bouncing fireballs at enemies?",
+      "a": "Fire Flower",
       "choices": [
-        "Vixen",
-        "Prancer",
-        "Dancer",
-        "Scooby-Doo wearing a reindeer antler headband"
+        "Fire Flower",
+        "Super Star",
+        "Super Leaf",
+        "A jalapeno pepper dipped in hot sauce"
       ]
     },
     {
-      "q": "The historical Saint Nicholas, who inspired the legend of Santa Claus, lived in the 4th century in what modern-day country?",
-      "a": "Turkey",
+      "q": "In Mario Kart, which dreaded item flies straight to the racer in first place and explodes on impact?",
+      "a": "Spiny Shell (Blue Shell)",
       "choices": [
-        "Turkey",
-        "Norway",
-        "Germany",
-        "Hyrule, right next door to Link's house"
+        "Spiny Shell (Blue Shell)",
+        "Red Shell",
+        "Bullet Bill",
+        "A giant rolling meatball chasing your kart"
       ]
     },
     {
-      "q": "In North America, wild reindeer are known by what other name?",
-      "a": "Caribou",
+      "q": "Which notoriously tricky, guardrail-free Mario Kart track is usually the final course of the Special Cup?",
+      "a": "Rainbow Road",
       "choices": [
-        "Caribou",
-        "Elk",
-        "Moose",
-        "Blast-Ended Skrewts, if you ask Hagrid"
+        "Rainbow Road",
+        "Bowser's Castle",
+        "Moo Moo Meadows",
+        "The Great Slippery Banana-Peel Speedway"
       ]
     },
     {
-      "q": "Which Arctic region of Finland is home to Rovaniemi, the official hometown of Santa Claus?",
-      "a": "Lapland",
+      "q": "In Pokémon, what does Pikachu evolve into when you use a Thunder Stone on it?",
+      "a": "Raichu",
       "choices": [
-        "Lapland",
-        "Greenland",
-        "Svalbard",
-        "Arendelle, right across the fjord from Elsa's ice palace"
+        "Raichu",
+        "Pichu",
+        "Jolteon",
+        "Sparky the Over-Caffeinated Gerbil"
       ]
     },
     {
-      "q": "Real reindeer make a loud clicking sound when they walk in the snow. What causes it?",
-      "a": "Tendons snapping over bones in their feet",
+      "q": "In the original Pokémon Red and Blue games, which three starter Pokémon can you choose from Professor Oak?",
+      "a": "Bulbasaur, Charmander, and Squirtle",
       "choices": [
-        "Tendons snapping over bones in their feet",
-        "Hollow ice crystals rattling inside their antlers",
-        "Special air sacs popping in their noses",
-        "Tiny ninja flip-flops gifted by Master Wu"
+        "Bulbasaur, Charmander, and Squirtle",
+        "Chikorita, Cyndaquil, and Totodile",
+        "Treecko, Torchic, and Mudkip",
+        "A grumpy toaster, a wet sock, and a rubber chicken"
       ]
     },
     {
-      "q": "Which of Santa's reindeer shares a name with the Roman god of love?",
-      "a": "Cupid",
+      "q": "In the Sonic the Hedgehog games, what shiny objects protect Sonic from losing a life when he gets hit by an enemy or spike?",
+      "a": "Gold Rings",
       "choices": [
-        "Cupid",
-        "Comet",
-        "Dasher",
-        "Grover Underwood, protector of the wild and tin cans"
+        "Gold Rings",
+        "Chaos Emeralds",
+        "Power Stars",
+        "Crunchy onion rings from the drive-thru"
       ]
     },
     {
-      "q": "The American name 'Santa Claus' evolved from 'Sinterklaas,' a holiday figure from which country?",
-      "a": "The Netherlands",
+      "q": "What is the nickname of Sonic the Hedgehog's yellow two-tailed fox sidekick who can fly like a helicopter?",
+      "a": "Tails",
       "choices": [
-        "The Netherlands",
-        "Switzerland",
-        "Denmark",
-        "The Mystery Shack, trademarked by Grunkle Stan"
+        "Tails",
+        "Knuckles",
+        "Shadow",
+        "Wiggles the Propeller-Powered Ferret"
       ]
     },
     {
-      "q": "Why do real reindeer have densely packed blood vessels in their noses, sometimes making them look pinkish-red?",
-      "a": "To warm up freezing Arctic air before it reaches their lungs",
+      "q": "What is the signature ability of Nintendo's pink puffball hero, Kirby?",
+      "a": "Inhaling enemies and copying their powers",
       "choices": [
-        "To warm up freezing Arctic air before it reaches their lungs",
-        "To help them smell buried berries through six feet of ice",
-        "To signal the leader of the herd during blizzards",
-        "To let Anger from Inside Out steam up their noses"
+        "Inhaling enemies and copying their powers",
+        "Bouncing off walls like a pinball",
+        "Turning invisible whenever he sneezes",
+        "Winning every spelling bee by eating the dictionary"
       ]
     },
     {
-      "q": "Instead of milk and cookies, what traditional baked treat do many children in the United Kingdom leave out for Father Christmas?",
-      "a": "Mince pies",
+      "q": "In Among Us, what secret passageways can Impostors jump into to travel quickly between rooms on the map?",
+      "a": "Vents",
       "choices": [
-        "Mince pies",
-        "Scones with clotted cream",
-        "Gingerbread muffins",
-        "A triple-decker Scooby Snack sandwich made by Shaggy"
+        "Vents",
+        "Teleporters",
+        "Escape pods",
+        "Giant laundry chutes filled with marshmallow fluff"
       ]
     },
     {
-      "q": "What is Santa Claus called in Italy?",
-      "a": "Babbo Natale",
+      "q": "In The Legend of Zelda series, what is the name of the green-tunic-wearing hero you actually play as?",
+      "a": "Link",
       "choices": [
-        "Babbo Natale",
-        "Signor Neve",
-        "Papa Festa",
-        "Bowser in a red velvet racing suit"
+        "Link",
+        "Zelda",
+        "Ganondorf",
+        "Duke Sprout of the Lost Gym Shorts"
       ]
     },
     {
-      "q": "Which company's 1930s magazine ads by artist Haddon Sundblom helped cement the modern image of a rosy-cheeked Santa in a red suit?",
-      "a": "Coca-Cola",
+      "q": "In Super Smash Bros., how do you score a KO against an opponent?",
+      "a": "Launch them past the blast zone off the edge of the stage",
       "choices": [
-        "Coca-Cola",
-        "Hershey's",
-        "Campbell's Soup",
-        "Dude Perfect's North Pole Trick Shot Studios"
+        "Launch them past the blast zone off the edge of the stage",
+        "Drain their health bar all the way down to zero",
+        "Pin them to the floor for a three-second count",
+        "Challenge them to a staring contest until they blink"
       ]
     },
     {
-      "q": "Which American professor is most famously credited with writing the 1823 poem ''Twas the Night Before Christmas'?",
-      "a": "Clement Clarke Moore",
+      "q": "In Animal Crossing: New Horizons, who is the tanuki entrepreneur who runs Resident Services and charges you Bells for your house loan?",
+      "a": "Tom Nook",
       "choices": [
-        "Clement Clarke Moore",
-        "Washington Irving",
-        "Charles Dickens",
-        "Snoopy typing furiously on top of his doghouse"
+        "Tom Nook",
+        "Blathers",
+        "K.K. Slider",
+        "A grumpy badger demanding fifty shiny pebbles by Friday"
       ]
     },
     {
-      "q": "Santa's nickname 'Kris Kringle' comes from the German word 'Christkindl.' What does 'Christkindl' mean?",
-      "a": "Christ Child",
+      "q": "What real-world sport is Rocket League famously combined with using rocket-powered cars?",
+      "a": "Soccer",
       "choices": [
-        "Christ Child",
-        "Christmas Bell",
-        "Winter King",
-        "What's Up, Doc, according to Bugs Bunny"
+        "Soccer",
+        "Ice hockey",
+        "Tennis",
+        "Extreme underwater synchronized thumb wrestling"
       ]
     },
     {
-      "q": "Which of Santa's reindeer shares a name with a ball of ice and dust that orbits the Sun?",
-      "a": "Comet",
+      "q": "In Brawl Stars, what is the name of the classic 3-on-3 game mode where teams race to collect and hold 10 purple gems to win?",
+      "a": "Gem Grab",
       "choices": [
-        "Comet",
-        "Blitzen",
-        "Dasher",
-        "Yahaha, the hidden Korok under a rock"
+        "Gem Grab",
+        "Brawl Ball",
+        "Showdown",
+        "The Great Dodgeball Panic of Fifth Period"
       ]
     },
     {
-      "q": "Real reindeer are surprisingly speedy! About how fast can an adult reindeer sprint when escaping predators?",
-      "a": "Up to 50 miles per hour",
+      "q": "In Geometry Dash, what shape is your default character icon when you start jumping over spikes to the beat of the music?",
+      "a": "A square cube",
       "choices": [
-        "Up to 50 miles per hour",
-        "Up to 15 miles per hour",
-        "Up to 95 miles per hour",
-        "Up to the speed of a Mario Kart Blue Shell on lap three"
+        "A square cube",
+        "A glowing triangle",
+        "A bouncing circle",
+        "A confused waffle trying to escape the syrup bottle"
       ]
     },
     {
-      "q": "Because male reindeer shed their antlers in late autumn while females keep theirs through winter, what do scientists joke about Santa's antlered sleigh team?",
-      "a": "All of Santa's reindeer are probably female",
+      "q": "In the classic arcade game Pac-Man, what happens when Pac-Man eats one of the four big flashing Power Pellets?",
+      "a": "The ghosts turn blue and Pac-Man can eat them",
       "choices": [
-        "All of Santa's reindeer are probably female",
-        "Santa glues wooden antlers onto his reindeer in December",
-        "Santa only recruits baby reindeer under one year old",
-        "Dumbledore uses a Transfiguration spell to keep their antlers on"
+        "The ghosts turn blue and Pac-Man can eat them",
+        "Pac-Man doubles in size and smashes through walls",
+        "The ghosts freeze in place for ten seconds",
+        "The ghosts stop chasing him and open a taco truck"
       ]
     },
     {
-      "q": "According to the classic legend of Saint Nicholas, what did he toss down a poor family's chimney that landed inside drying stockings?",
-      "a": "Bags of gold coins",
+      "q": "In the arcade game Pac-Man, what are the famous nicknames of the four colorful ghosts who chase Pac-Man through the maze?",
+      "a": "Blinky, Pinky, Inky, and Clyde",
       "choices": [
-        "Bags of gold coins",
-        "Sweet oranges and walnuts",
-        "Silver bells and wool mittens",
-        "Tiny fedoras left behind by Perry the Platypus"
+        "Blinky, Pinky, Inky, and Clyde",
+        "Blinky, Winky, Stinky, and Clyde",
+        "Zippy, Bouncy, Sneaky, and Grumpy",
+        "Squiggles, Pickles, Waffles, and Professor Honk"
       ]
     }
   ],
-  "traditions": [
+  "movies": [
     {
-      "q": "Thanks to a famous 1974 marketing campaign, millions of families in Japan order what fast-food meal for Christmas dinner?",
-      "a": "KFC fried chicken",
+      "q": "Which four brand-new emotions arrive at Headquarters in Pixar's \"Inside Out 2\"?",
+      "a": "Anxiety, Envy, Ennui, and Embarrassment",
       "choices": [
-        "KFC fried chicken",
-        "McDonald's cheeseburgers",
-        "Domino's pepperoni pizza",
-        "A giant bucket of Mr. Ping's secret-ingredient noodle soup"
+        "Anxiety, Envy, Ennui, and Embarrassment",
+        "Curiosity, Pride, Confusion, and Jealousy",
+        "Bravery, Patience, Surprise, and Determination",
+        "Hangry, Naptime, Brainfreeze, and Taco Tuesday"
       ]
     },
     {
-      "q": "Which European country is widely credited with starting the modern tradition of bringing an evergreen Christmas tree indoors in the 1500s?",
-      "a": "Germany",
+      "q": "In \"Inside Out,\" what is the name of Riley's cotton-candy imaginary friend who is part cat, part elephant, and part dolphin?",
+      "a": "Bing Bong",
       "choices": [
-        "Germany",
-        "Scotland",
-        "Ireland",
-        "The Fire Nation, right after Uncle Iroh finishes his jasmine tea"
+        "Bing Bong",
+        "Bongo",
+        "Mr. Whiskers",
+        "Sir Honks-a-Lot the Disco Walrus"
       ]
     },
     {
-      "q": "In Mexico, what is the nine-night December celebration that re-enacts Mary and Joseph's search for shelter and ends with breaking a star-shaped piñata?",
-      "a": "Las Posadas",
+      "q": "In \"Toy Story,\" what is the name of the arcade-style pizza restaurant where Buzz and Woody get trapped in a claw machine?",
+      "a": "Pizza Planet",
       "choices": [
-        "Las Posadas",
-        "Cinco de Mayo",
-        "Día de los Muertos",
-        "The Tournament of Elements hosted by Kai the Red Ninja"
+        "Pizza Planet",
+        "Galaxy Slice",
+        "Cosmic Crust",
+        "Cheesy Crater's All-You-Can-Slurp Noodle Dome"
       ]
     },
     {
-      "q": "In Iceland, 'Jólabókaflóð' translates to 'Christmas Book Flood.' What do people traditionally do on Christmas Eve during this cozy custom?",
-      "a": "Exchange books and spend the night reading with hot chocolate",
+      "q": "In \"Finding Nemo,\" what exact address is written on the diver's goggles that Marlin and Dory must remember?",
+      "a": "P. Sherman, 42 Wallaby Way, Sydney",
       "choices": [
-        "Exchange books and spend the night reading with hot chocolate",
-        "Donate old encyclopedias to build a giant library tree",
-        "Write holiday stories and float them down icy rivers",
-        "Give Dobby a single mismatched sock and watch him celebrate"
+        "P. Sherman, 42 Wallaby Way, Sydney",
+        "Dr. Sherman, 24 Kangaroo Lane, Sydney",
+        "P. Sherman, 88 Harbor Road, Sydney",
+        "Captain Crabby, 999 Soggy Waffle Street, Atlantis"
       ]
     },
     {
-      "q": "According to an old Norwegian folklore tradition, what household item do people hide on Christmas Eve so mischievous spirits and witches can't steal it?",
-      "a": "Brooms",
+      "q": "In \"The Incredibles,\" what is Edna Mode's strict, famous rule when designing superhero suits?",
+      "a": "No capes",
       "choices": [
-        "Brooms",
-        "Silver spoons",
-        "Teapots",
-        "Mabel Pines's grappling hook and glitter cannon"
+        "No capes",
+        "No shiny metallic boots",
+        "No bright yellow masks",
+        "No built-in popcorn poppers in the sleeves"
       ]
     },
     {
-      "q": "In Italy, children wait for gifts on January 6 (Epiphany) from La Befana. Who is La Befana?",
-      "a": "A kind old witch who flies on a broomstick",
+      "q": "In Pixar's \"Coco,\" what is the name of the loyal dog who becomes a glowing spirit guide and joins Miguel in the Land of the Dead?",
+      "a": "Dante",
       "choices": [
-        "A kind old witch who flies on a broomstick",
-        "A cheerful baker who rides a white donkey",
-        "A snow queen who sails a glass gondola",
-        "Kevin the Minion wearing a fake white beard and shouting \"Banana\""
+        "Dante",
+        "Pepita",
+        "Mateo",
+        "Barktholomew the Undercover Burrito Inspector"
       ]
     },
     {
-      "q": "On December 13 in Sweden, children celebrate St. Lucia Day by wearing white robes and what iconic headpiece?",
-      "a": "A crown of candles",
+      "q": "In \"Ratatouille,\" what is the name of the strict food critic whose childhood memories are unlocked by Remy's ratatouille dish?",
+      "a": "Anton Ego",
       "choices": [
-        "A crown of candles",
-        "A wreath of holly berries",
-        "A tall red wool cone hat",
-        "Sheriff Woody's cowboy hat with a snake in the boot"
+        "Anton Ego",
+        "Auguste Gusteau",
+        "Chef Skinner",
+        "Lord Pickypants the Professional Soup Sniffer"
       ]
     },
     {
-      "q": "At British Christmas dinners, guests pull apart cardboard tubes called Christmas crackers that pop open to reveal a joke, a tiny toy, and what wearable item?",
-      "a": "A colorful paper crown",
+      "q": "In Disney's \"Frozen,\" what is the name of the royal kingdom where Elsa and Anna live?",
+      "a": "Arendelle",
       "choices": [
-        "A colorful paper crown",
-        "A clip-on bow tie",
-        "A felt elf hat",
-        "Percy Jackson's bronze sword disguised as a ballpoint pen"
+        "Arendelle",
+        "Corona",
+        "Weselton",
+        "Chillsville, Population: Three Penguins in a Trench Coat"
       ]
     },
     {
-      "q": "In Caracas, Venezuela, streets are closed to cars on Christmas mornings so families can travel to church in what unusual way?",
-      "a": "On roller skates",
+      "q": "In \"Moana,\" what magical object did the demigod Maui steal from the island goddess Te Fiti?",
+      "a": "The Heart of Te Fiti",
       "choices": [
-        "On roller skates",
-        "On pogo sticks",
-        "In horse-drawn canoes",
-        "On Yoshi's back while dodging red shells"
+        "The Heart of Te Fiti",
+        "The Shell of Motunui",
+        "The Star of Lalotai",
+        "A Glow-in-the-Dark Rubber Duck Named Kevin"
       ]
     },
     {
-      "q": "Because Australia is in the Southern Hemisphere, what season is it there on December 25?",
-      "a": "Summer",
+      "q": "In Disney's \"Encanto,\" which member of the Madrigal family is the only one who does not receive a magical gift?",
+      "a": "Mirabel",
       "choices": [
-        "Summer",
-        "Spring",
-        "Autumn",
-        "Olaf's favorite season, \"Puddle Time\""
+        "Mirabel",
+        "Isabela",
+        "Luisa",
+        "Cousin Gerald, who is actually two ferrets in a poncho"
       ]
     },
     {
-      "q": "The city of San Fernando in the Philippines is famous for its dazzling December festival celebrating massive, colorful star-shaped lanterns called what?",
-      "a": "Parols",
+      "q": "In \"Zootopia,\" what species of animal runs the Department of Mammal Vehicles (DMV) at painfully slow speed?",
+      "a": "Sloths",
       "choices": [
-        "Parols",
-        "Origami stars",
-        "Pinwheels",
-        "Core Memory Orbs straight from Joy's headquarters"
-      ]
-    },
-    {
-      "q": "Based on a folktale about a poor family whose tree was magically turned to silver and gold, what surprising ornament is considered good luck on Ukrainian Christmas trees?",
-      "a": "A spider web",
-      "choices": [
-        "A spider web",
-        "A tiny wooden shoe",
-        "A glass pickle",
-        "An ACME giant magnet ordered by Wile E. Coyote"
-      ]
-    },
-    {
-      "q": "In New Zealand, the coastal Pōhutukawa tree is known as the 'New Zealand Christmas tree' because of what feature it shows every December?",
-      "a": "Bright crimson-red blossoms",
-      "choices": [
-        "Bright crimson-red blossoms",
-        "Snow-white pinecones",
-        "Peppermint-scented bark",
-        "Five-star island ratings personally stamped by Isabelle"
-      ]
-    },
-    {
-      "q": "Reflecting its long seafaring history, Greece has a traditional Christmas custom of decorating model wooden what with lights?",
-      "a": "Boats",
-      "choices": [
-        "Boats",
-        "Windmills",
-        "Chariots",
-        "Mystery Machines parked right next to the fireplace"
-      ]
-    },
-    {
-      "q": "During Poland's Wigilia (Christmas Eve) dinner, why do families traditionally set one extra empty place at the table?",
-      "a": "To welcome an unexpected guest or remember loved ones",
-      "choices": [
-        "To welcome an unexpected guest or remember loved ones",
-        "To leave room for the family cat to eat fish",
-        "To hold a bowl of melting snow for good weather",
-        "To give Odie a spot after he knocks over the gravy boat"
-      ]
-    },
-    {
-      "q": "In the Netherlands, how does Sinterklaas traditionally arrive in mid-November to kick off the holiday season?",
-      "a": "By steamboat from Spain",
-      "choices": [
-        "By steamboat from Spain",
-        "By hot-air balloon from Belgium",
-        "By express train from Switzerland",
-        "By backyard roller coaster built by Phineas and Ferb"
-      ]
-    },
-    {
-      "q": "In France, families traditionally finish their Christmas Eve feast with a 'Bûche de Noël.' What is this famous dessert shaped to look like?",
-      "a": "A wooden Yule log",
-      "choices": [
-        "A wooden Yule log",
-        "The Eiffel Tower",
-        "A giant snow globe",
-        "Rex the Dinosaur trying not to knock over the Christmas tree"
-      ]
-    },
-    {
-      "q": "In the United Kingdom, Canada, and Australia, what is December 26 traditionally called?",
-      "a": "Boxing Day",
-      "choices": [
-        "Boxing Day",
-        "Wrapping Day",
-        "Leftovers Day",
-        "Rabbit Season, according to Daffy Duck"
-      ]
-    },
-    {
-      "q": "In Spain, while some gifts are opened on Christmas, which January 6 holiday is traditionally the biggest day for children to receive presents?",
-      "a": "Three Kings Day",
-      "choices": [
-        "Three Kings Day",
-        "Twelfth Night Eve",
-        "Winter Solstice Day",
-        "Hyrule Castle Day, declared by Princess Zelda"
-      ]
-    },
-    {
-      "q": "Instead of just one Santa Claus, Icelandic folklore features 13 mischievous holiday pranksters who visit children one by one before Christmas. What are they called?",
-      "a": "The Yule Lads",
-      "choices": [
-        "The Yule Lads",
-        "The Frost Trolls",
-        "The Snow Sprites",
-        "Vector and twelve clones committing crimes with direction and magnitude"
-      ]
-    },
-    {
-      "q": "The bright red holiday plant known in English as the poinsettia is native to Mexico, where it is called 'Flor de Nochebuena.' What does that name mean?",
-      "a": "Christmas Eve Flower",
-      "choices": [
-        "Christmas Eve Flower",
-        "Star of the Desert",
-        "Winter Flame Leaf",
-        "Sokka's Boomerang Blossom, because it always comes back"
-      ]
-    },
-    {
-      "q": "Which country invented the printed Advent calendar with little numbered doors to count down the days until Christmas?",
-      "a": "Germany",
-      "choices": [
-        "Germany",
-        "France",
-        "Austria",
-        "The Nightmare Realm, designed by Bill Cipher"
-      ]
-    },
-    {
-      "q": "In the famous Australian Christmas song 'Six White Boomers,' what native Australian animals pull Santa's sleigh in the summer heat?",
-      "a": "Kangaroos",
-      "choices": [
-        "Kangaroos",
+        "Sloths",
+        "Tortoises",
         "Koalas",
-        "Emus",
-        "Charlie Brown's beagle squad in tiny sunglasses"
+        "Sleepy potatoes wearing tiny clip-on ties"
       ]
     },
     {
-      "q": "Every December since 1966, the Swedish town of Gävle builds a giant 42-foot-tall holiday statue made of straw. What animal is it?",
-      "a": "A goat",
+      "q": "In \"Big Hero 6,\" what was the inflatable robot Baymax originally invented by Tadashi Hamada to be?",
+      "a": "A personal healthcare companion",
       "choices": [
-        "A goat",
-        "A reindeer",
-        "A polar bear",
-        "A giant Bat-Signal polished daily by Alfred Pennyworth"
+        "A personal healthcare companion",
+        "A city search-and-rescue firefighter",
+        "A competitive underground bot-fighter",
+        "A giant marshmallow that grades math homework"
       ]
     },
     {
-      "q": "In a quirky holiday game popular in the American Midwest, what green ornament is hidden in the Christmas tree for the first finder to win a prize?",
-      "a": "A pickle",
+      "q": "In \"Shrek,\" what food does Shrek compare ogres to when explaining to Donkey that ogres have layers?",
+      "a": "Onions",
       "choices": [
-        "A pickle",
-        "A frog",
-        "A pear",
-        "Lloyd Garmadon, the Green Ninja, hiding in plain sight"
+        "Onions",
+        "Parfaits",
+        "Cakes",
+        "A seven-layer nacho tower guarded by a grumpy goose"
+      ]
+    },
+    {
+      "q": "In \"Kung Fu Panda,\" what legendary martial arts title does Master Oogway unexpectedly choose Po to hold?",
+      "a": "The Dragon Warrior",
+      "choices": [
+        "The Dragon Warrior",
+        "The Jade Master",
+        "The Golden Lotus",
+        "The Supreme Dumpling Flipper of Pancake Peak"
+      ]
+    },
+    {
+      "q": "In \"How to Train Your Dragon,\" what rare species of dragon is Toothless?",
+      "a": "Night Fury",
+      "choices": [
+        "Night Fury",
+        "Deadly Nadder",
+        "Monstrous Nightmare",
+        "A Turbo-Charged Pickle Lizard"
+      ]
+    },
+    {
+      "q": "In DreamWorks' \"The Bad Guys,\" which member of the crew is Mr. Wolf's best friend and an expert safe-cracker?",
+      "a": "Mr. Snake",
+      "choices": [
+        "Mr. Snake",
+        "Mr. Shark",
+        "Mr. Piranha",
+        "Professor Hamster in a Squeaky Jet Pack"
+      ]
+    },
+    {
+      "q": "In DreamWorks' \"The Wild Robot,\" what kind of baby animal does the stranded robot Roz accidentally adopt and raise?",
+      "a": "A gosling",
+      "choices": [
+        "A gosling",
+        "A fox kit",
+        "A baby opossum",
+        "A tiny tyrannosaurus wearing rain boots"
+      ]
+    },
+    {
+      "q": "In \"Despicable Me,\" what giant object in space does Gru plan to shrink and steal in his ultimate heist?",
+      "a": "The Moon",
+      "choices": [
+        "The Moon",
+        "The International Space Station",
+        "The planet Mars",
+        "A giant floating wheel of cheddar cheese"
+      ]
+    },
+    {
+      "q": "In the \"Despicable Me\" and \"Minions\" movies, what fruit are the Minions most hilariously obsessed with?",
+      "a": "Bananas",
+      "choices": [
+        "Bananas",
+        "Pineapples",
+        "Apples",
+        "Pickled cucumbers stuffed with bubblegum"
+      ]
+    },
+    {
+      "q": "In \"The Super Mario Bros. Movie,\" which character is captured by Bowser and locked in a cage over the Dark Lands?",
+      "a": "Luigi",
+      "choices": [
+        "Luigi",
+        "Princess Peach",
+        "Toad",
+        "A dramatic llama in a green plumber hat"
+      ]
+    },
+    {
+      "q": "In \"Spider-Man: Into the Spider-Verse,\" which Brooklyn teenager gets bitten by a radioactive spider and becomes a new Spider-Man?",
+      "a": "Miles Morales",
+      "choices": [
+        "Miles Morales",
+        "Peter B. Parker",
+        "Miguel O'Hara",
+        "Greg the Pigeon Who Learned Karate"
+      ]
+    },
+    {
+      "q": "In \"Spider-Man: Into the Spider-Verse,\" what is the cartoon pig version of Spider-Man named?",
+      "a": "Spider-Ham",
+      "choices": [
+        "Spider-Ham",
+        "Spider-Pig",
+        "Porker-Man",
+        "Captain Bacon-Bits of the Barnyard Brigade"
+      ]
+    },
+    {
+      "q": "In \"The LEGO Movie,\" what is the super-catchy song that plays nonstop in Bricksburg?",
+      "a": "\"Everything Is Awesome\"",
+      "choices": [
+        "\"Everything Is Awesome\"",
+        "\"Build It Up Together\"",
+        "\"Master Builder Blues\"",
+        "\"Help, I Just Stepped on a Barefoot Brick\""
+      ]
+    },
+    {
+      "q": "In \"The LEGO Movie,\" what everyday real-world object is the terrifying superweapon Lord Business calls \"The Kragle\"?",
+      "a": "A tube of Krazy Glue",
+      "choices": [
+        "A tube of Krazy Glue",
+        "A roll of duct tape",
+        "A bottle of nail polish remover",
+        "A haunted stapler powered by expired mayonnaise"
+      ]
+    },
+    {
+      "q": "In the original \"Toy Story,\" what name is written in black marker on the bottom of Woody's boot?",
+      "a": "ANDY",
+      "choices": [
+        "ANDY",
+        "BONNIE",
+        "SID",
+        "PROPERTY OF A VERY CONFUSED SQUIRREL"
       ]
     }
   ],
-  "treats": [
+  "music": [
     {
-      "q": "In France, the traditional Christmas cake called Bûche de Noël is shaped and decorated to look like what?",
-      "a": "A frosted Yule log",
+      "q": "What is the official nickname for Taylor Swift's devoted fanbase?",
+      "a": "Swifties",
       "choices": [
-        "A frosted Yule log",
-        "A snowy mountain chalet",
-        "A golden holiday sleigh",
-        "A giant slice of Remy’s ratatouille"
+        "Swifties",
+        "Taylors",
+        "Sparklers",
+        "The Secret Society of Glittery Hedgehogs"
       ]
     },
     {
-      "q": "Panettone, a tall, dome-shaped Christmas sweet bread studded with raisins and candied citrus peel, comes from which country?",
-      "a": "Italy",
+      "q": "What is the name of Taylor Swift's record-breaking concert tour that celebrates all of her different musical albums?",
+      "a": "The Eras Tour",
       "choices": [
-        "Italy",
-        "Spain",
-        "Austria",
-        "The Candy Kingdom from Adventure Time"
+        "The Eras Tour",
+        "The Folklore Tour",
+        "The Midnight Sky Tour",
+        "The Great Backyard Kazoo Extravaganza"
       ]
     },
     {
-      "q": "What traditional German Christmas bread is packed with dried fruit, marzipan, and spices, then coated in powdered sugar?",
-      "a": "Stollen",
+      "q": "Which Imagine Dragons hit song opens with the famous line \"First things first, I'ma say all the words inside my head\"?",
+      "a": "\"Believer\"",
       "choices": [
-        "Stollen",
-        "Brioche",
-        "Challah",
-        "Jake the Dog’s Bacon Pancakes"
+        "\"Believer\"",
+        "\"Thunder\"",
+        "\"Radioactive\"",
+        "\"My Homework Was Eaten by a Tap-Dancing Frog\""
       ]
     },
     {
-      "q": "Why do bakers use royal icing instead of regular buttercream frosting to glue gingerbread houses together?",
-      "a": "It dries rock-hard like edible cement",
+      "q": "Which upbeat 2014 chart-topper did Mark Ronson release featuring Bruno Mars on lead vocals?",
+      "a": "\"Uptown Funk\"",
       "choices": [
-        "It dries rock-hard like edible cement",
-        "It stays soft so walls can bend",
-        "It melts smoothly in the oven",
-        "It contains Fix-It Felix’s golden hammer glue"
+        "\"Uptown Funk\"",
+        "\"24K Magic\"",
+        "\"Locked Out of Heaven\"",
+        "\"Downtown Polka for Confused Seagulls\""
       ]
     },
     {
-      "q": "Which thick, dark syrup gives traditional gingerbread cookies their deep brown color and rich, slightly smoky sweetness?",
-      "a": "Molasses",
+      "q": "What was the title of Olivia Rodrigo's breakout #1 hit song about finally being able to drive?",
+      "a": "\"drivers license\"",
       "choices": [
-        "Molasses",
-        "Maple syrup",
-        "Corn syrup",
-        "Elixir from Clash Royale"
+        "\"drivers license\"",
+        "\"good 4 u\"",
+        "\"vampire\"",
+        "\"shopping cart permit\""
       ]
     },
     {
-      "q": "Which warm, aromatic spice is traditionally freshly grated on top of a cup of holiday eggnog?",
-      "a": "Nutmeg",
+      "q": "Which empowering Katy Perry hit song encourages listeners to let their colors burst across the sky?",
+      "a": "\"Firework\"",
       "choices": [
-        "Nutmeg",
-        "Cardamom",
-        "Allspice",
-        "Crushed-up Rare Candy from Pokémon"
+        "\"Firework\"",
+        "\"Roar\"",
+        "\"Dark Horse\"",
+        "\"Exploding Macaroni\""
       ]
     },
     {
-      "q": "According to popular holiday history, a 17th-century German choirmaster bent white sugar sticks into hooks to resemble what?",
-      "a": "A shepherd’s crook",
+      "q": "What country is the globally famous seven-member pop group BTS from?",
+      "a": "South Korea",
       "choices": [
-        "A shepherd’s crook",
-        "A winter icicle",
-        "A sleigh runner",
-        "Subway Surfers’ Jake’s curved hoverboard"
+        "South Korea",
+        "Japan",
+        "Singapore",
+        "The Floating Archipelago of Yodeling Alpacas"
       ]
     },
     {
-      "q": "Gingerbread houses became wildly popular in Germany during the 1800s after the Brothers Grimm published which fairy tale?",
-      "a": "Hansel and Gretel",
+      "q": "Which mathematical symbol is the title of Ed Sheeran's 2017 album that includes the megahit \"Shape of You\"?",
+      "a": "Divide (÷)",
       "choices": [
-        "Hansel and Gretel",
-        "Snow White and the Seven Dwarfs",
-        "The Elves and the Shoemaker",
-        "The Legend of GingerBrave’s Great Escape"
+        "Divide (÷)",
+        "Multiply (×)",
+        "Plus (+)",
+        "Spaghetti Squiggle (~)"
       ]
     },
     {
-      "q": "Why do fresh cranberries bounce when dropped and float in flooded harvest bogs?",
-      "a": "They have tiny air pockets inside them",
+      "q": "Who is Billie Eilish's older brother who co-writes and produces almost all of her hit songs?",
+      "a": "Finneas",
       "choices": [
-        "They have tiny air pockets inside them",
-        "Their skins are coated in natural wax",
-        "They contain hollow woody seeds",
-        "They are secretly Angry Birds waiting to launch"
+        "Finneas",
+        "Jack Antonoff",
+        "Charlie Puth",
+        "Sir Bongo the Talking Microwave"
       ]
     },
     {
-      "q": "Before roasting whole chestnuts over an open fire or in an oven, why must cooks cut an X into each shell?",
-      "a": "To keep steam from making them burst",
+      "q": "Which cheerful Justin Timberlake song from the movie \"Trolls\" became a massive #1 dance hit?",
+      "a": "\"Can't Stop the Feeling!\"",
       "choices": [
-        "To keep steam from making them burst",
-        "To help the salty butter soak inside",
-        "To let the outer shell turn bright red",
-        "So a Minecraft Creeper doesn’t spawn inside"
+        "\"Can't Stop the Feeling!\"",
+        "\"Mirrors\"",
+        "\"Better Place\"",
+        "\"Can't Stop the Sneeze Attack!\""
       ]
     },
     {
-      "q": "In the song \"We Wish You a Merry Christmas,\" traditional British figgy pudding is actually closer to what type of dessert?",
-      "a": "A dense, steamed fruitcake",
+      "q": "Which feel-good Pharrell Williams song from \"Despicable Me 2\" tells listeners to \"clap along if you feel like a room without a roof\"?",
+      "a": "\"Happy\"",
       "choices": [
-        "A dense, steamed fruitcake",
-        "A chilled vanilla custard",
-        "A crispy pastry tart",
-        "Willy Wonka’s Three-Course Dinner Chewing Gum"
+        "\"Happy\"",
+        "\"Freedom\"",
+        "\"Get Lucky\"",
+        "\"Mildly Confused About Tuesdays\""
       ]
     },
     {
-      "q": "In many Mexican and Latin American families, holiday tamales are made from seasoned masa dough and steamed inside what?",
-      "a": "Dried corn husks or banana leaves",
+      "q": "In Disney's \"Zootopia,\" Shakira voices the pop-star gazelle and sings which upbeat anthem?",
+      "a": "\"Try Everything\"",
       "choices": [
-        "Dried corn husks or banana leaves",
-        "Flaky puff pastry sheets",
-        "Crisp baked flour tortillas",
-        "Michelangelo’s leftover pizza boxes"
+        "\"Try Everything\"",
+        "\"Waka Waka\"",
+        "\"Whenever, Wherever\"",
+        "\"Nap Whenever Possible\""
       ]
     },
     {
-      "q": "During Hanukkah, crispy golden pancakes called latkes are made from shredded potatoes and fried in oil to symbolize what?",
-      "a": "The temple oil that burned for eight days",
+      "q": "Which songwriter wrote \"We Don't Talk About Bruno\" and all the original songs for Disney's \"Encanto\"?",
+      "a": "Lin-Manuel Miranda",
       "choices": [
-        "The temple oil that burned for eight days",
-        "The golden coins shared with neighbors",
-        "The warm winter sun returning early",
-        "Flint Lockwood’s pancake rainstorm in Swallow Falls"
+        "Lin-Manuel Miranda",
+        "Alan Menken",
+        "Randy Newman",
+        "A singing toaster with a tiny conductor baton"
       ]
     },
     {
-      "q": "During Hanukkah, foil-wrapped chocolate candies shaped like coins are called what?",
-      "a": "Gelt",
+      "q": "Which Broadway star voices Elsa and sings the powerhouse hit \"Let It Go\" in Disney's \"Frozen\"?",
+      "a": "Idina Menzel",
       "choices": [
-        "Gelt",
-        "Sufganiyot",
-        "Rugelach",
-        "Robux from a Roblox Tycoon"
+        "Idina Menzel",
+        "Kristen Bell",
+        "Auli'i Cravalho",
+        "A beatboxing polar bear on roller skates"
       ]
     },
     {
-      "q": "Modern British Christmas mince pies are filled with spiced dried fruits and apples, but centuries ago they also contained what?",
-      "a": "Chopped meat such as beef or mutton",
+      "q": "Which actor and musician plays Bowser and performs the viral piano ballad \"Peaches\" in \"The Super Mario Bros. Movie\"?",
+      "a": "Jack Black",
       "choices": [
-        "Chopped meat such as beef or mutton",
-        "Roasted pumpkin and maple butter",
-        "Sweetened ricotta and pistachio cream",
-        "Minecraft Suspicious Stew"
+        "Jack Black",
+        "Chris Pratt",
+        "Seth Rogen",
+        "An operatic snapping turtle wearing a powdered wig"
       ]
     },
     {
-      "q": "Classic holiday peppermint bark is typically made by layering dark chocolate, white chocolate, and what crunchy topping?",
-      "a": "Crushed candy canes",
+      "q": "What famous golden award is given each year for outstanding achievements in the music industry?",
+      "a": "A Grammy Award",
       "choices": [
-        "Crushed candy canes",
-        "Toasted slivered almonds",
-        "Crystallized ginger bits",
-        "Pac-Man’s glowing Power Pellets"
+        "A Grammy Award",
+        "An Oscar",
+        "A Tony Award",
+        "The Golden Tambourine of Eternal Volume"
       ]
     },
     {
-      "q": "Despite their name, the traditional \"sugar plums\" mentioned in \"The Night Before Christmas\" were originally made from what?",
-      "a": "Sugar-coated seeds, nuts, or spices",
-      "choices": [
-        "Sugar-coated seeds, nuts, or spices",
-        "Freeze-dried purple orchard plums",
-        "Marshmallow cubes rolled in purple sugar",
-        "Willy Wonka’s Snozzberries"
-      ]
-    },
-    {
-      "q": "What is traditional holiday wassail, the festive drink celebrated in the carol \"Here We Come A-Wassailing\"?",
-      "a": "A hot spiced apple cider punch",
-      "choices": [
-        "A hot spiced apple cider punch",
-        "A thick salted caramel milkshake",
-        "A frothy whipped peppermint cocoa",
-        "A Fizzy Lifting Drink from Wonka’s factory"
-      ]
-    },
-    {
-      "q": "Because Christmas falls in summer in Australia and New Zealand, many families celebrate with pavlova, a crisp meringue dessert topped with what?",
-      "a": "Whipped cream and fresh fruit",
-      "choices": [
-        "Whipped cream and fresh fruit",
-        "Hot fudge and roasted chestnuts",
-        "Caramel sauce and crushed pretzels",
-        "Lou’s icy snow cones from Brawl Stars"
-      ]
-    },
-    {
-      "q": "In Mexico and Spain, families slice a ring-shaped sweet bread called Rosca de Reyes on January 6th to see who finds what hidden inside?",
-      "a": "A tiny figurine of Baby Jesus",
-      "choices": [
-        "A tiny figurine of Baby Jesus",
-        "A whole roasted almond",
-        "A shiny silver lucky coin",
-        "A miniature Lightning McQueen toy car"
-      ]
-    },
-    {
-      "q": "The cocoa powder used to make hot chocolate comes from roasting and grinding the beans of which tropical tree?",
-      "a": "The cacao tree",
-      "choices": [
-        "The cacao tree",
-        "The carob tree",
-        "The nutmeg tree",
-        "Dark Cacao Cookie’s royal orchard"
-      ]
-    },
-    {
-      "q": "Why can a traditional holiday fruitcake stay fresh for months without spoiling?",
-      "a": "High sugar and dried fruit lock out moisture",
-      "choices": [
-        "High sugar and dried fruit lock out moisture",
-        "Baking it in tin cans removes all air",
-        "Freezing the batter kills every yeast cell",
-        "It was preserved aboard the Axiom in WALL-E"
-      ]
-    },
-    {
-      "q": "Which expensive spice gives Swedish Saint Lucia Christmas buns (Lussekatter) their bright golden-yellow color?",
-      "a": "Saffron",
-      "choices": [
-        "Saffron",
-        "Turmeric",
-        "Ginger",
-        "Golden Apple dust from Minecraft"
-      ]
-    },
-    {
-      "q": "Thanks to a famous 1974 marketing campaign, millions of families in Japan pre-order what unexpected meal for Christmas dinner?",
-      "a": "A bucket of KFC fried chicken",
-      "choices": [
-        "A bucket of KFC fried chicken",
-        "A giant platter of tempura shrimp",
-        "A boxed bento of teriyaki salmon",
-        "A raining cheeseburger from the FLDSMDFR"
-      ]
-    },
-    {
-      "q": "Marzipan, the sweet, moldable paste often sculpted into miniature fruits or baked inside European holiday pastries, is made primarily from sugar and what ground ingredient?",
-      "a": "Almonds",
-      "choices": [
-        "Almonds",
-        "Hazelnuts",
-        "Walnuts",
-        "Ground-up Pokémon Lava Cookies"
-      ]
-    }
-  ],
-  "winter": [
-    {
-      "q": "Because of the way water molecules bond when they freeze, every natural snow crystal forms with how many sides?",
+      "q": "How many strings does a standard acoustic or electric guitar have?",
       "a": "6",
       "choices": [
         "6",
+        "4",
         "8",
-        "5",
-        "100, just like a Roblox Obby"
+        "47, plus one emergency rubber band"
       ]
     },
     {
-      "q": "At standard sea-level air pressure, at what temperature does pure liquid water freeze into solid ice?",
-      "a": "32°F (0°C)",
+      "q": "How many total keys (black and white combined) are on a full-size standard piano?",
+      "a": "88",
       "choices": [
-        "32°F (0°C)",
-        "0°F (-18°C)",
-        "28°F (-2°C)",
-        "Whatever temperature Frozone’s super suit is set to"
+        "88",
+        "64",
+        "100",
+        "12, if a raccoon chewed off the rest"
       ]
     },
     {
-      "q": "In the Northern Hemisphere, the Winter Solstice around December 21 marks what astronomical event?",
-      "a": "The shortest day and longest night of the year",
+      "q": "In music, what does the Italian word \"tempo\" measure?",
+      "a": "The speed of a song",
       "choices": [
-        "The shortest day and longest night of the year",
-        "The exact midpoint of the winter season",
-        "The day Earth is farthest from the Sun",
-        "The day the Ice King steals the Sun"
+        "The speed of a song",
+        "The loudness of a song",
+        "The number of instruments in a band",
+        "How many snacks the drummer eats backstage"
       ]
     },
     {
-      "q": "Polar bears look white because of their clear, hollow fur, but what color is the skin underneath to help absorb heat from the Sun?",
-      "a": "Black",
+      "q": "What is it called when a group of singers performs music using only their voices and no instruments?",
+      "a": "A cappella",
       "choices": [
-        "Black",
-        "Pale pink",
-        "Silvery gray",
-        "Neon green like Mike Wazowski"
+        "A cappella",
+        "Crescendo",
+        "Staccato",
+        "Buncha-Mouth-Noises Symphony"
       ]
     },
     {
-      "q": "Why will you never see a wild polar bear hunting a wild penguin?",
-      "a": "Polar bears live in the Arctic and penguins live in the Southern Hemisphere",
+      "q": "What is the official name of BTS's global fanbase?",
+      "a": "ARMY",
       "choices": [
-        "Polar bears live in the Arctic and penguins live in the Southern Hemisphere",
-        "Penguins swim too fast for polar bears to catch",
-        "Polar bears hibernate during the entire penguin season",
-        "Dory forgot to give them directions to each other"
+        "ARMY",
+        "BLINK",
+        "Beliebers",
+        "The Polka-Dot Jellybean Patrol"
       ]
     },
     {
-      "q": "What causes the glowing green, pink, and purple ribbons of the Aurora Borealis (Northern Lights) in the winter sky?",
-      "a": "Charged particles from the Sun colliding with Earth’s atmosphere",
+      "q": "Which instrument family does the saxophone belong to, even though its body is made of brass?",
+      "a": "Woodwinds",
       "choices": [
-        "Charged particles from the Sun colliding with Earth’s atmosphere",
-        "Sunlight reflecting off giant floating Arctic icebergs",
-        "Static electricity building up inside winter snowstorms",
-        "Vanellope von Schweetz glitching across the night sky"
+        "Woodwinds",
+        "Brass",
+        "Percussion",
+        "Honking Kitchen Appliances"
       ]
     },
     {
-      "q": "What is the difference between sleet and freezing rain?",
-      "a": "Sleet freezes into ice pellets before hitting the ground, while freezing rain freezes on contact",
+      "q": "What famous music chart ranks the top 100 most popular songs in the United States every week?",
+      "a": "The Billboard Hot 100",
       "choices": [
-        "Sleet freezes into ice pellets before hitting the ground, while freezing rain freezes on contact",
-        "Sleet only falls at night, while freezing rain falls during the day",
-        "Sleet is made of salt water, while freezing rain is made of fresh water",
-        "Sleet is cast by the Clash Royale Ice Wizard, while freezing rain is a Freeze Spell"
+        "The Billboard Hot 100",
+        "The Grammy Top 50",
+        "The American Melody Index",
+        "The Official Recess Humming Leaderboard"
       ]
     },
     {
-      "q": "Roughly what fraction of a floating iceberg sits hidden beneath the ocean’s surface?",
-      "a": "About 90 percent",
+      "q": "In a pop song, what is the catchy, repeated main section that everyone sings along to called?",
+      "a": "The chorus",
       "choices": [
-        "About 90 percent",
-        "About 50 percent",
-        "About 25 percent",
-        "Only the part where Bruce the shark hides"
+        "The chorus",
+        "The verse",
+        "The bridge",
+        "The Emergency Dance-Break Siren"
       ]
     },
     {
-      "q": "Known as the \"unicorn of the sea,\" the Arctic narwhal’s long spiral tusk is actually what body part?",
-      "a": "An overgrown front tooth",
+      "q": "Which Pixar movie features the Oscar-winning song \"Remember Me\"?",
+      "a": "\"Coco\"",
       "choices": [
-        "An overgrown front tooth",
-        "A hardened bone horn",
-        "A fused cartilage fin",
-        "A frozen Mater tow hook"
-      ]
-    },
-    {
-      "q": "During the brutal Antarctic winter, which parent balances the single Emperor penguin egg on top of its feet for about two months to keep it warm?",
-      "a": "The father",
-      "choices": [
-        "The father",
-        "The mother",
-        "Both parents switch every hour",
-        "Master Splinter while training the Ninja Turtles"
-      ]
-    },
-    {
-      "q": "How does wind chill make a freezing winter day feel even colder to your skin?",
-      "a": "Blowing wind strips away the thin layer of warm air around your body",
-      "choices": [
-        "Blowing wind strips away the thin layer of warm air around your body",
-        "Moving air turns water vapor directly into dry ice",
-        "Strong gusts lower the actual temperature measured by a thermometer",
-        "Gale from Brawl Stars is aiming his snowblower at you"
-      ]
-    },
-    {
-      "q": "In the Winter Olympic sport of curling, why do players vigorously sweep the ice in front of the sliding granite stone with brooms?",
-      "a": "To slightly melt the ice, reducing friction so the stone glides farther and straighter",
-      "choices": [
-        "To slightly melt the ice, reducing friction so the stone glides farther and straighter",
-        "To brush away loose snowflakes that blow onto the rink",
-        "To carve deep grooves that stop the stone immediately",
-        "To polish the ice for Radiator Springs’ winter drift race"
-      ]
-    },
-    {
-      "q": "Which North American mammal is a \"true hibernator\" whose body temperature drops to near freezing and heart rate slows to just a few beats per minute all winter?",
-      "a": "The groundhog",
-      "choices": [
-        "The groundhog",
-        "The red fox",
-        "The gray wolf",
-        "Snorlax blocking Route 12"
-      ]
-    },
-    {
-      "q": "How does the Arctic fox camouflage itself as the seasons change from summer to winter?",
-      "a": "Its brown summer fur sheds and grows back thick and white",
-      "choices": [
-        "Its brown summer fur sheds and grows back thick and white",
-        "It rolls in powdery snow to coat its dark fur",
-        "Its skin changes color instantly like a chameleon",
-        "It equips a rare winter skin in Brookhaven"
-      ]
-    },
-    {
-      "q": "Why are evergreen conifers like pine and spruce trees able to keep their needles all winter without freezing?",
-      "a": "Their narrow needles have a waxy coating that holds in water",
-      "choices": [
-        "Their narrow needles have a waxy coating that holds in water",
-        "Their roots pump warm underground water up the trunk",
-        "Their bark generates heat like a wooden blanket",
-        "They are built in a Minecraft Snowy Taiga biome"
-      ]
-    },
-    {
-      "q": "What makes reindeer (also called caribou) unique among all species of deer in the world?",
-      "a": "Both males and females grow antlers",
-      "choices": [
-        "Both males and females grow antlers",
-        "Their antlers never fall off and grow forever",
-        "Only baby calves grow antlers in winter",
-        "Their antlers double as Pac-Man maze walls"
-      ]
-    },
-    {
-      "q": "To be officially classified as a blizzard by the National Weather Service, a snowstorm must last at least 3 hours and have what?",
-      "a": "Winds of 35 mph or higher and visibility under a quarter mile",
-      "choices": [
-        "Winds of 35 mph or higher and visibility under a quarter mile",
-        "At least 24 inches of snowfall and temperatures below zero",
-        "Thunder, lightning, and hail mixed with freezing rain",
-        "Frost Queen Cookie casting a map-wide freeze"
-      ]
-    },
-    {
-      "q": "Even though individual ice crystals are clear, why does a blanket of fresh snow look bright white?",
-      "a": "Countless crystal surfaces scatter and reflect all colors of sunlight equally",
-      "choices": [
-        "Countless crystal surfaces scatter and reflect all colors of sunlight equally",
-        "Frozen air bubbles inside snow glow under winter clouds",
-        "Cold temperatures bleach the blue color out of rainwater",
-        "The Abominable Snowman painted it so nobody eats the yellow snow"
-      ]
-    },
-    {
-      "q": "What is a glacier?",
-      "a": "A massive, slow-moving river of compacted snow and ice",
-      "choices": [
-        "A massive, slow-moving river of compacted snow and ice",
-        "A frozen lake that melts completely every July",
-        "A tall pillar of icicles hanging from a mountain cliff",
-        "A giant Avalugg sliding down a snowy hill"
-      ]
-    },
-    {
-      "q": "How do wide, flat snowshoes keep hikers from sinking up to their knees in deep snow?",
-      "a": "They spread a person’s weight over a larger surface area",
-      "choices": [
-        "They spread a person’s weight over a larger surface area",
-        "They heat up the snow underneath to form an icy crust",
-        "They trap pockets of warm air like inflatable rafts",
-        "They activate Dash’s super-speed from The Incredibles"
-      ]
-    },
-    {
-      "q": "In the far northern tundra, what is the name for ground that stays completely frozen for at least two years in a row?",
-      "a": "Permafrost",
-      "choices": [
-        "Permafrost",
-        "Rime ice",
-        "Glacial drift",
-        "Minecraft Powder Snow"
-      ]
-    },
-    {
-      "q": "Which challenging Winter Olympic sport combines cross-country skiing with target shooting?",
-      "a": "Biathlon",
-      "choices": [
-        "Biathlon",
-        "Nordic combined",
-        "Skeleton",
-        "Slingshot Snowball Launching from Angry Birds"
-      ]
-    },
-    {
-      "q": "Why do road crews spread rock salt on snowy winter streets?",
-      "a": "Salt lowers the freezing point of water so ice melts at colder temperatures",
-      "choices": [
-        "Salt lowers the freezing point of water so ice melts at colder temperatures",
-        "Salt absorbs sunlight and heats up the asphalt like a stove",
-        "Salt reacts with snow to create warm steam",
-        "Chef Gusteau said every road needs a little seasoning"
-      ]
-    },
-    {
-      "q": "How does \"lake-effect snow\" dump huge amounts of snow on cities near the Great Lakes?",
-      "a": "Freezing Arctic air picks up warm moisture over unfrozen lakes and drops it as snow on shore",
-      "choices": [
-        "Freezing Arctic air picks up warm moisture over unfrozen lakes and drops it as snow on shore",
-        "High waves splash onto freezing beaches and instantly turn into snowflakes",
-        "Frozen lake ice cracks and sends clouds of frost into the sky",
-        "WALL-E accidentally compacted a whole cloud of snowflakes"
-      ]
-    },
-    {
-      "q": "What is the real scientific reason Earth experiences winter in the Northern Hemisphere during December?",
-      "a": "Earth’s axis is tilted away from the Sun, making sunlight less direct",
-      "choices": [
-        "Earth’s axis is tilted away from the Sun, making sunlight less direct",
-        "Earth moves millions of miles farther away from the Sun in December",
-        "The Moon blocks part of the Sun’s warmth during winter months",
-        "Syndrome aimed a giant freeze ray at the North Pole"
+        "\"Coco\"",
+        "\"Soul\"",
+        "\"Luca\"",
+        "\"Finding My Missing Left Sock\""
       ]
     }
   ],
-  "stories": [
+  "tv": [
     {
-      "q": "In Charles Dickens’s \"A Christmas Carol,\" whose ghost visits Ebenezer Scrooge first wearing heavy chains forged of cashboxes and ledgers?",
-      "a": "Jacob Marley",
+      "q": "In \"SpongeBob SquarePants,\" what is the name of Plankton's rival restaurant across the street from the Krusty Krab?",
+      "a": "The Chum Bucket",
       "choices": [
-        "Jacob Marley",
-        "Bob Cratchit",
-        "Mr. Fezziwig",
-        "Captain Underpants in a bathmat cape"
+        "The Chum Bucket",
+        "The Salty Spitoon",
+        "Weenie Hut Jr's",
+        "A haunted waffle truck run by three raccoons"
       ]
     },
     {
-      "q": "In \"A Christmas Carol,\" who is Scrooge’s cheerful nephew who invites him to Christmas dinner every single year?",
-      "a": "Fred",
+      "q": "What musical instrument does Squidward Tentacles love to play in \"SpongeBob SquarePants\"?",
+      "a": "The clarinet",
       "choices": [
-        "Fred",
-        "Peter",
-        "Timothy",
-        "Goofy holding a slightly melted fruitcake"
+        "The clarinet",
+        "The oboe",
+        "The saxophone",
+        "A giant kazoo powered by leaf blowers"
       ]
     },
     {
-      "q": "Which spirit in \"A Christmas Carol\" never speaks a single word and only points silently with a bony hand?",
-      "a": "The Ghost of Christmas Yet to Come",
+      "q": "In the animated show \"Bluey,\" what breed of dog is Bluey and her family?",
+      "a": "Blue Heeler",
       "choices": [
-        "The Ghost of Christmas Yet to Come",
-        "The Ghost of Christmas Past",
-        "The Ghost of Christmas Present",
-        "Gromit silently judging Wallace’s cheese choices"
+        "Blue Heeler",
+        "Border Collie",
+        "Australian Shepherd",
+        "A marshmallow wearing rain boots"
       ]
     },
     {
-      "q": "In \"A Christmas Carol,\" what is the name of Scrooge’s jolly former boss who threw a lively holiday party when Scrooge was young?",
-      "a": "Mr. Fezziwig",
+      "q": "What is the name of Bluey's younger sister in \"Bluey\"?",
+      "a": "Bingo",
       "choices": [
-        "Mr. Fezziwig",
-        "Mr. Bumble",
-        "Mr. Pickwick",
-        "Mr. Wolf from The Bad Guys planning a cookie heist"
+        "Bingo",
+        "Muffin",
+        "Socks",
+        "Captain Noodle the Disco Penguin"
       ]
     },
     {
-      "q": "Who is traditionally credited with writing the famous 1823 poem \"A Visit from St. Nicholas,\" better known as \"The Night Before Christmas\"?",
-      "a": "Clement Clarke Moore",
+      "q": "In \"Phineas and Ferb,\" what is Perry the Platypus's secret agent codename?",
+      "a": "Agent P",
       "choices": [
-        "Clement Clarke Moore",
-        "Hans Christian Andersen",
-        "Robert Louis Stevenson",
-        "Donald Duck quacking furiously at a typewriter"
+        "Agent P",
+        "Agent O",
+        "Agent D",
+        "Commander Burrito Supreme"
       ]
     },
     {
-      "q": "In \"The Night Before Christmas,\" what sweet treats dance in the sleeping children’s heads?",
-      "a": "Sugar-plums",
+      "q": "What is the name of Dr. Doofenshmirtz's evil company in \"Phineas and Ferb\"?",
+      "a": "Doofenshmirtz Evil Incorporated",
       "choices": [
-        "Sugar-plums",
-        "Peppermint sticks",
-        "Gingerbread stars",
-        "Paddington’s emergency marmalade sandwiches"
+        "Doofenshmirtz Evil Incorporated",
+        "Doofenshmirtz Gadget Industries",
+        "Tri-State Villain Enterprises",
+        "Grumpy Pickle's Discount Roller Skates"
       ]
     },
     {
-      "q": "In \"The Night Before Christmas,\" what gesture does St. Nicholas make right before rising back up the chimney?",
-      "a": "He lays a finger aside of his nose and gives a nod",
+      "q": "In \"Gravity Falls,\" what is the name of the quirky tourist trap run by Grunkle Stan?",
+      "a": "The Mystery Shack",
       "choices": [
-        "He lays a finger aside of his nose and gives a nod",
-        "He tips his fur cap and clicks his boots twice",
-        "He rings a tiny brass bell three times",
-        "He does a Rocket League flip-reset off the fireplace mantel"
+        "The Mystery Shack",
+        "The Oddity Cabin",
+        "The Gravity Lodge",
+        "A bouncy castle full of confused llamas"
       ]
     },
     {
-      "q": "In Dr. Seuss’s book \"How the Grinch Stole Christmas!,\" what is the name of the mountain north of Whoville where the Grinch lives?",
-      "a": "Mount Crumpit",
+      "q": "What does the main villain Bill Cipher look like in \"Gravity Falls\"?",
+      "a": "A yellow triangle with one eye",
       "choices": [
-        "Mount Crumpit",
-        "Mount Frostbite",
-        "Mount Shiverpeak",
-        "Jade Mountain from Wings of Fire"
+        "A yellow triangle with one eye",
+        "A floating purple cube with three eyes",
+        "A glowing green diamond with horns",
+        "A grumpy toaster riding a skateboard"
       ]
     },
     {
-      "q": "In Dr. Seuss’s \"How the Grinch Stole Christmas!,\" how many sizes does the Grinch’s heart grow on Christmas morning?",
-      "a": "Three sizes",
+      "q": "In \"Avatar: The Last Airbender,\" what is the name of Aang's giant flying bison?",
+      "a": "Appa",
       "choices": [
-        "Three sizes",
-        "Two sizes",
-        "Five sizes",
-        "Seven sizes after Baymax inflates it with a tire pump"
+        "Appa",
+        "Momo",
+        "Naga",
+        "Sir Fluffernutter the Space Hamster"
       ]
     },
     {
-      "q": "Who wrote and illustrated the Caldecott Medal-winning picture book \"The Polar Express\"?",
-      "a": "Chris Van Allsburg",
+      "q": "Which of the four elements was Aang born able to bend first in \"Avatar: The Last Airbender\"?",
+      "a": "Air",
       "choices": [
-        "Chris Van Allsburg",
-        "Jan Brett",
-        "Maurice Sendak",
-        "Emmet from The Lego Movie following the instruction manual"
+        "Air",
+        "Water",
+        "Earth",
+        "Melted nacho cheese"
       ]
     },
     {
-      "q": "In \"The Polar Express,\" what does the young narrator ask Santa for as the first gift of Christmas?",
-      "a": "A silver bell from Santa’s sleigh",
+      "q": "In the \"Pokémon\" animated series, what is the name of the town where Ash Ketchum begins his journey?",
+      "a": "Pallet Town",
       "choices": [
-        "A silver bell from Santa’s sleigh",
-        "A golden pocket watch",
-        "A miniature brass train whistle",
-        "A Final Smash ball from Super Smash Bros"
+        "Pallet Town",
+        "Viridian City",
+        "Cerulean City",
+        "Spaghetti Junction on Mars"
       ]
     },
     {
-      "q": "In \"The Nutcracker\" story and ballet, how does Clara help the Nutcracker defeat the Mouse King?",
-      "a": "She throws her slipper at the Mouse King",
+      "q": "Which Pokémon is the talking member of Team Rocket who travels with Jessie and James?",
+      "a": "Meowth",
       "choices": [
-        "She throws her slipper at the Mouse King",
-        "She rings a magic bell to freeze his army",
-        "She traps him under a glass cake dome",
-        "She teams up with Jerry to drop an anvil on Tom instead"
+        "Meowth",
+        "Wobbuffet",
+        "Eevee",
+        "A sleepy sloth on a unicycle"
       ]
     },
     {
-      "q": "In \"The Nutcracker,\" who gives Clara the wooden nutcracker at the Christmas Eve party?",
-      "a": "Her godfather, Herr Drosselmeyer",
+      "q": "In \"Teen Titans Go!,\" which member of the team can transform into any animal?",
+      "a": "Beast Boy",
       "choices": [
-        "Her godfather, Herr Drosselmeyer",
-        "Her older brother, Fritz",
-        "The Prince of the Land of Sweets",
-        "Bruno from Encanto, even though nobody talks about it"
+        "Beast Boy",
+        "Cyborg",
+        "Raven",
+        "A squirrel with a PhD in karate"
       ]
     },
     {
-      "q": "In O. Henry’s classic short story \"The Gift of the Magi,\" what does Della sell so she can buy a platinum watch chain for her husband Jim?",
-      "a": "Her long brown hair",
+      "q": "What shape is the Teen Titans' headquarters tower in \"Teen Titans Go!\"?",
+      "a": "A giant letter T",
       "choices": [
-        "Her long brown hair",
-        "Her grandmother’s pearl locket",
-        "Her silver music box",
-        "Her rare Splatoon gold paint roller"
+        "A giant letter T",
+        "A towering silver star",
+        "A massive crescent moon",
+        "A gigantic rubber chicken wearing sunglasses"
       ]
     },
     {
-      "q": "In \"The Gift of the Magi,\" what Christmas present does Jim buy for Della after selling his prized gold pocket watch?",
-      "a": "A set of jeweled combs for her hair",
+      "q": "In \"Adventure Time,\" what kind of magical creature is Finn's best friend Jake?",
+      "a": "A stretchy yellow dog",
       "choices": [
-        "A set of jeweled combs for her hair",
-        "A velvet winter cloak",
-        "A pair of embroidered silk gloves",
-        "A matching pair of Fall Guys bean costumes"
+        "A stretchy yellow dog",
+        "A talking rainbow unicorn",
+        "A flying green dragon",
+        "An invisible banana wearing sneakers"
       ]
     },
     {
-      "q": "In Barbara Robinson’s hilarious book \"The Best Christmas Pageant Ever,\" what is the last name of the six unruly siblings who take over the church pageant?",
-      "a": "The Herdmans",
+      "q": "In \"Miraculous: Tales of Ladybug & Cat Noir,\" what European city do the two heroes protect?",
+      "a": "Paris",
       "choices": [
-        "The Herdmans",
-        "The Bradleys",
-        "The Penderwicks",
-        "The Madrigals after Casita starts tossing ornaments"
+        "Paris",
+        "London",
+        "Rome",
+        "A floating treehouse made of pancakes"
       ]
     },
     {
-      "q": "In C.S. Lewis’s \"The Lion, the Witch and the Wardrobe,\" what curse has the White Witch placed on Narnia?",
-      "a": "It is always winter, but never Christmas",
+      "q": "What is the name of Marinette's tiny red ladybug kwami in \"Miraculous Ladybug\"?",
+      "a": "Tikki",
       "choices": [
-        "It is always winter, but never Christmas",
-        "Snow falls upward and melts before midnight",
-        "Every clock stops on December 24",
-        "Everyone has to wait in line at Zootopia’s sloth-run DMV"
+        "Tikki",
+        "Plagg",
+        "Trixx",
+        "A caffeinated jellybean with a cape"
       ]
     },
     {
-      "q": "In \"The Lion, the Witch and the Wardrobe,\" what magical gift does Father Christmas give to Lucy Pevensie?",
-      "a": "A bottle of healing cordial and a small dagger",
+      "q": "What is the name of the colorful van the gang drives in \"Scooby-Doo\"?",
+      "a": "The Mystery Machine",
       "choices": [
-        "A bottle of healing cordial and a small dagger",
-        "A silver compass and a warm fur cloak",
-        "An ivory hunting horn and a quiver of arrows",
-        "Toothless’s spare tail fin from How to Train Your Dragon"
+        "The Mystery Machine",
+        "The Ghost Buster",
+        "The Clue Cruiser",
+        "A monster truck shaped like a giant pickle"
       ]
     },
     {
-      "q": "In Margery Williams’s \"The Velveteen Rabbit,\" how does the wise Skin Horse say a toy becomes truly \"Real\"?",
-      "a": "When a child loves it for a long, long time",
+      "q": "In \"Tom & Jerry,\" what is the name of the tough gray bulldog who often protects Jerry from Tom?",
+      "a": "Spike",
       "choices": [
-        "When a child loves it for a long, long time",
-        "When a star shines through the nursery window on Christmas Eve",
-        "When it is sewn with golden thread by a master toymaker",
-        "When Mickey Mouse waves a giant foam glove at it"
+        "Spike",
+        "Butch",
+        "Brutus",
+        "Professor Snuggles the Laser Pigeon"
       ]
     },
     {
-      "q": "What makes Raymond Briggs’s classic Christmas picture book \"The Snowman\" especially unusual compared to most storybooks?",
-      "a": "It tells the entire story in pictures with no words",
+      "q": "In \"Looney Tunes,\" what famous catchphrase does Bugs Bunny say while chewing on a carrot?",
+      "a": "\"Eh... what's up, Doc?\"",
       "choices": [
-        "It tells the entire story in pictures with no words",
-        "Every page is printed on dark blue paper with white ink",
-        "It is written backward from Christmas night to morning",
-        "Every speech bubble just says \"Tra-la-laa!\" in giant comic letters"
+        "\"Eh... what's up, Doc?\"",
+        "\"That's all, folks!\"",
+        "\"Sufferin' succotash!\"",
+        "\"Who put broccoli in my rocket ship?\""
       ]
     },
     {
-      "q": "In the picture book \"Olive, the Other Reindeer,\" what kind of animal is Olive?",
-      "a": "A small dog",
+      "q": "What is Garfield the cat's absolute favorite food?",
+      "a": "Lasagna",
       "choices": [
-        "A small dog",
-        "A baby caribou",
-        "A snowy owl",
-        "Snoopy pretending to be a World War I flying reindeer"
+        "Lasagna",
+        "Pepperoni pizza",
+        "Spaghetti and meatballs",
+        "Deep-fried shoelaces with glitter sauce"
       ]
     },
     {
-      "q": "In Matt Haig’s adventure novel \"A Boy Called Christmas,\" what loyal little animal travels north with Nikolas to search for Elfhelm?",
-      "a": "A pet mouse named Miika",
+      "q": "What is the name of Snoopy's tiny yellow bird best friend in \"Peanuts\"?",
+      "a": "Woodstock",
       "choices": [
-        "A pet mouse named Miika",
-        "A snowy fox named Pip",
-        "A tiny robin named Tinsel",
-        "Heihei the rooster pecking at a snowflake"
+        "Woodstock",
+        "Linus",
+        "Schroeder",
+        "A bowling ball named Kevin"
       ]
     },
     {
-      "q": "In Louisa May Alcott’s \"Little Women,\" what generous thing do the four March sisters do on Christmas morning?",
-      "a": "They carry their Christmas breakfast to a poor neighbor family",
+      "q": "In \"The Amazing World of Gumball,\" what kind of animal is Gumball's adoptive brother and best friend Darwin?",
+      "a": "A goldfish with legs",
       "choices": [
-        "They carry their Christmas breakfast to a poor neighbor family",
-        "They trade their new winter boots for firewood",
-        "They knit scarves for every child at the local schoolhouse",
-        "They launch Judy Hopps’s carrot recorder down the chimney"
+        "A goldfish with legs",
+        "A blue rabbit",
+        "An orange tabby cat",
+        "A tap-dancing cactus in a cowboy hat"
       ]
     },
     {
-      "q": "In \"Harry Potter and the Sorcerer’s Stone,\" what extraordinary magical heirloom does Harry receive anonymously on his first Christmas at Hogwarts?",
-      "a": "His father’s Invisibility Cloak",
+      "q": "In \"The Loud House,\" how many sisters does Lincoln Loud have?",
+      "a": "10",
       "choices": [
-        "His father’s Invisibility Cloak",
-        "The Marauder’s Map",
-        "A Nimbus Two Thousand broomstick",
-        "Maui’s giant magical fishhook from Moana"
+        "10",
+        "8",
+        "12",
+        "47, plus a pet T-Rex in the garage"
       ]
     },
     {
-      "q": "In the Brothers Grimm fairy tale \"The Elves and the Shoemaker,\" how do the grateful shoemaker and his wife thank the tiny elves who secretly make shoes for them?",
-      "a": "They sew tiny new clothes and shoes for the elves",
+      "q": "What is the name of Mickey Mouse's loyal yellow-orange pet dog?",
+      "a": "Pluto",
       "choices": [
-        "They sew tiny new clothes and shoes for the elves",
-        "They bake a towering spiced plum cake on the workbench",
-        "They leave a pouch of shiny gold coins beside the leather",
-        "They build a miniature Lego spaceship with a double-decker couch"
+        "Pluto",
+        "Goofy",
+        "Max",
+        "A disco-dancing octopus named Gerald"
       ]
     }
   ],
-  "northpole": [
+  "superheroes": [
     {
-      "q": "If you stood directly at the Geographic North Pole, what would actually be underneath your boots?",
-      "a": "Thick shifting sea ice over the Arctic Ocean",
+      "q": "What is the name of the New York newspaper where Peter Parker works as a photographer in \"Spider-Man\"?",
+      "a": "The Daily Bugle",
       "choices": [
-        "Thick shifting sea ice over the Arctic Ocean",
-        "A frozen mountain peak covered in granite",
-        "A giant island made of volcanic rock",
-        "A giant bouncy Fall Guys slime platform"
+        "The Daily Bugle",
+        "The Daily Planet",
+        "The Gotham Gazette",
+        "The Weekly Hamster Gazette"
       ]
     },
     {
-      "q": "How many sunrises and sunsets does the Geographic North Pole experience in an entire year?",
-      "a": "One sunrise and one sunset",
+      "q": "What is the name of Tony Stark's AI computer assistant who helps run his Iron Man suit in the early Marvel movies?",
+      "a": "J.A.R.V.I.S.",
       "choices": [
-        "One sunrise and one sunset",
-        "Twelve sunrises and twelve sunsets",
-        "Zero sunrises and zero sunsets",
-        "Three hundred sixty-five, because Donald Duck keeps bumping the light switch"
+        "J.A.R.V.I.S.",
+        "U.L.T.R.O.N.",
+        "S.H.I.E.L.D.",
+        "A grumpy smart fridge that only orders pickles"
       ]
     },
     {
-      "q": "Why would Santa’s polar bear neighbors at the North Pole never meet wild penguins?",
-      "a": "Wild penguins live in the Southern Hemisphere, not the Arctic",
+      "q": "What rare, super-strong fictional metal is Captain America's famous round shield made of?",
+      "a": "Vibranium",
       "choices": [
-        "Wild penguins live in the Southern Hemisphere, not the Arctic",
-        "Penguins hibernate underground every December",
-        "Penguins migrate to the equator before winter starts",
-        "Penguins are too busy competing in Rocket League tournaments"
+        "Vibranium",
+        "Adamantium",
+        "Kryptonite",
+        "Recycled aluminum foil from leftover burritos"
       ]
     },
     {
-      "q": "What are the shimmering green, pink, and purple ribbons of light often seen dancing across the Arctic winter sky called?",
-      "a": "The Aurora Borealis",
+      "q": "What is the name of Thor's enchanted hammer that only the worthy can lift?",
+      "a": "Mjolnir",
       "choices": [
-        "The Aurora Borealis",
-        "The Winter Solstice Rings",
-        "The Polar Mirage",
-        "Splatoon’s ultimate sky-inking Turf War"
+        "Mjolnir",
+        "Stormbreaker",
+        "Bifrost",
+        "The Mega-Bonk Squeaky Mallet 3000"
       ]
     },
     {
-      "q": "Which real scientific fact about reindeer suggests that Santa’s antlered sleigh team in December is most likely female?",
-      "a": "Female reindeer keep their antlers through winter, while males shed theirs earlier",
+      "q": "What kind of radiation accidentally turned scientist Bruce Banner into the Incredible Hulk?",
+      "a": "Gamma radiation",
       "choices": [
-        "Female reindeer keep their antlers through winter, while males shed theirs earlier",
-        "Only female reindeer can see in the dark during blizzards",
-        "Male reindeer refuse to travel south of the Arctic Circle",
-        "Male reindeer are busy training dragons with Hiccup on Berk"
+        "Gamma radiation",
+        "Cosmic radiation",
+        "Solar radiation",
+        "Too many glow-in-the-dark gummy worms"
       ]
     },
     {
-      "q": "How many sides or points does a classic natural snowflake crystal always have?",
-      "a": "Six",
+      "q": "What is the name of the hidden, technologically advanced African nation ruled by Black Panther?",
+      "a": "Wakanda",
       "choices": [
-        "Six",
-        "Five",
-        "Eight",
-        "Forty-two, according to Professor Poopypants’s Snowflake-O-Matic"
+        "Wakanda",
+        "Sokovia",
+        "Asgard",
+        "Noodle-topia, Land of Endless Mac and Cheese"
       ]
     },
     {
-      "q": "In 1900, Austrian inventor Erwin Perzy accidentally created the first snow globe while trying to improve what everyday object?",
-      "a": "A brighter surgical lamp",
+      "q": "In \"Guardians of the Galaxy,\" what are the only three words Groot normally says?",
+      "a": "\"I am Groot\"",
       "choices": [
-        "A brighter surgical lamp",
-        "A glass pocket compass",
-        "A miniature weather barometer",
-        "Wallace’s automated crackers-and-Wensleydale launcher"
+        "\"I am Groot\"",
+        "\"We are Guardians\"",
+        "\"I am Rocket\"",
+        "\"Pass the mashed potatoes\""
       ]
     },
     {
-      "q": "When shimmering Christmas tinsel was first invented in Germany around 1610, what precious material was hammered into thin strands to make it?",
-      "a": "Real silver",
+      "q": "What magical glowing relic does Doctor Strange wear around his neck to control time?",
+      "a": "The Eye of Agamotto",
       "choices": [
-        "Real silver",
-        "Spun glass",
-        "Polished tin",
-        "Shiny treasure stolen from Tamatoa’s shell in Moana"
+        "The Eye of Agamotto",
+        "The Cloak of Levitation",
+        "The Tesseract",
+        "A lucky rubber ducky on a shoelace"
       ]
     },
     {
-      "q": "In which country did traditional wooden soldier nutcrackers originate as symbols of good luck and protection?",
-      "a": "Germany",
+      "q": "What special subatomic particles allow Ant-Man's suit to shrink him down to the size of an insect or grow giant?",
+      "a": "Pym Particles",
       "choices": [
+        "Pym Particles",
+        "Stark Particles",
+        "Quantum Dust",
+        "Extra-sour lemonade sprinkles"
+      ]
+    },
+    {
+      "q": "What is the name of Batman's loyal butler who takes care of Wayne Manor and the Batcave?",
+      "a": "Alfred Pennyworth",
+      "choices": [
+        "Alfred Pennyworth",
+        "Commissioner Gordon",
+        "Lucius Fox",
+        "A tuxedo-wearing goose with a monocle"
+      ]
+    },
+    {
+      "q": "What fictional city does Batman protect from villains like the Joker and the Riddler?",
+      "a": "Gotham City",
+      "choices": [
+        "Gotham City",
+        "Metropolis",
+        "Central City",
+        "Cheeseburger Island"
+      ]
+    },
+    {
+      "q": "What glowing green mineral from Superman's home planet weakens him and takes away his powers?",
+      "a": "Kryptonite",
+      "choices": [
+        "Kryptonite",
+        "Vibranium",
+        "Uru metal",
+        "Cold broccoli from last Tuesday"
+      ]
+    },
+    {
+      "q": "What is the name of Wonder Woman's glowing golden weapon that forces anyone tied up in it to tell the truth?",
+      "a": "The Lasso of Truth",
+      "choices": [
+        "The Lasso of Truth",
+        "The Sword of Justice",
+        "The Shield of Athena",
+        "A glittery jump rope from gym class"
+      ]
+    },
+    {
+      "q": "In DC Comics and movies, what is the secret identity of the famous Flash who works as a forensic scientist?",
+      "a": "Barry Allen",
+      "choices": [
+        "Barry Allen",
+        "Clark Kent",
+        "Hal Jordan",
+        "Turbo Timmy the Rollerblading Ferret"
+      ]
+    },
+    {
+      "q": "What legendary underwater kingdom is Aquaman the king of?",
+      "a": "Atlantis",
+      "choices": [
+        "Atlantis",
+        "Themyscira",
+        "Asgard",
+        "The Deep-End Pool Party of Doom"
+      ]
+    },
+    {
+      "q": "On what desert planet with two suns did Luke Skywalker grow up in \"Star Wars\"?",
+      "a": "Tatooine",
+      "choices": [
+        "Tatooine",
+        "Jakku",
+        "Hoth",
+        "Giant Sandbox #4"
+      ]
+    },
+    {
+      "q": "Before turning to the dark side and becoming Darth Vader, what was his Jedi name?",
+      "a": "Anakin Skywalker",
+      "choices": [
+        "Anakin Skywalker",
+        "Obi-Wan Kenobi",
+        "Mace Windu",
+        "Darth Cupcake the Mildly Annoyed"
+      ]
+    },
+    {
+      "q": "In \"The Mandalorian,\" what is the real name of the cute little green Force-sensitive child fans nicknamed \"Baby Yoda\"?",
+      "a": "Grogu",
+      "choices": [
+        "Grogu",
+        "Yaddle",
+        "Boba",
+        "Lil' Broccoli Sprout"
+      ]
+    },
+    {
+      "q": "On what swampy planet does Jedi Master Yoda live in exile when Luke Skywalker comes to train with him?",
+      "a": "Dagobah",
+      "choices": [
+        "Dagobah",
+        "Endor",
+        "Naboo",
+        "Mosquito Soup Vacation Resort"
+      ]
+    },
+    {
+      "q": "In \"Star Wars,\" what is the name of R2-D2's tall, golden, worrywart protocol droid best friend?",
+      "a": "C-3PO",
+      "choices": [
+        "C-3PO",
+        "BB-8",
+        "K-2SO",
+        "A talking toaster that screams when bread pops up"
+      ]
+    },
+    {
+      "q": "What kind of tall, furry alien is Chewbacca in \"Star Wars\"?",
+      "a": "A Wookiee",
+      "choices": [
+        "A Wookiee",
+        "An Ewok",
+        "A Jawa",
+        "A walking shag carpet with sunglasses"
+      ]
+    },
+    {
+      "q": "What special crystal powers a Jedi's lightsaber and gives its blade its color?",
+      "a": "A kyber crystal",
+      "choices": [
+        "A kyber crystal",
+        "An infinity stone",
+        "A plasma gem",
+        "A AA battery stolen from a TV remote"
+      ]
+    },
+    {
+      "q": "In \"Transformers,\" what is the name of the heroic leader of the Autobots who transforms into a red and blue semi-truck?",
+      "a": "Optimus Prime",
+      "choices": [
+        "Optimus Prime",
+        "Bumblebee",
+        "Megatron",
+        "Sir Honks-a-Lot the Dancing School Bus"
+      ]
+    },
+    {
+      "q": "What is the name of the evil robot faction led by Megatron in \"Transformers\"?",
+      "a": "The Decepticons",
+      "choices": [
+        "The Decepticons",
+        "The Autobots",
+        "The Cybertrons",
+        "The Grumpy Lawn Mowers"
+      ]
+    },
+    {
+      "q": "In \"Guardians of the Galaxy,\" what Earth animal does the genius pilot and weapons expert Rocket look like?",
+      "a": "A raccoon",
+      "choices": [
+        "A raccoon",
+        "A badger",
+        "A red panda",
+        "A fluffy bowling pin with jet boots"
+      ]
+    }
+  ],
+  "books": [
+    {
+      "q": "In \"Diary of a Wimpy Kid,\" what is the name of Greg Heffley's best friend who is famous for saying \"Zoo-Wee Mama!\"?",
+      "a": "Rowley Jefferson",
+      "choices": [
+        "Rowley Jefferson",
+        "Fregley",
+        "Chirag Gupta",
+        "A squirrel running a lemonade stand"
+      ]
+    },
+    {
+      "q": "In \"Diary of a Wimpy Kid,\" what is the name of Greg's older brother Rodrick's rock band?",
+      "a": "Löded Diper",
+      "choices": [
+        "Löded Diper",
+        "The Cheese Touch",
+        "Twisted Wizard",
+        "The Sizzling Pancakes of Doom"
+      ]
+    },
+    {
+      "q": "In Dav Pilkey's \"Dog Man\" graphic novels, what is the name of the orange cat who starts out as a supervillain and later becomes a loving dad to Li'l Petey?",
+      "a": "Petey",
+      "choices": [
+        "Petey",
+        "Flippy",
+        "Piggy",
+        "Sir Bananas the Tax Accountant"
+      ]
+    },
+    {
+      "q": "Who are the two fictional fourth-grade friends who supposedly create the \"Dog Man\" comic books?",
+      "a": "George Beard and Harold Hutchins",
+      "choices": [
+        "George Beard and Harold Hutchins",
+        "Greg Heffley and Rowley Jefferson",
+        "Jack and Annie",
+        "Two raccoons stacked inside a trench coat"
+      ]
+    },
+    {
+      "q": "In \"Captain Underpants,\" what sound makes Principal Krupp instantly transform into Captain Underpants?",
+      "a": "Snapping fingers",
+      "choices": [
+        "Snapping fingers",
+        "Ringing the school bell",
+        "Whistling a superhero tune",
+        "A tuba playing the birthday song underwater"
+      ]
+    },
+    {
+      "q": "What is the name of the three-headed dog that guards the trapdoor on the third floor in \"Harry Potter and the Sorcerer's Stone\"?",
+      "a": "Fluffy",
+      "choices": [
+        "Fluffy",
+        "Fang",
+        "Norbert",
+        "A Chihuahua with a tiny megaphone"
+      ]
+    },
+    {
+      "q": "What magical sport do Hogwarts students play on flying broomsticks in the \"Harry Potter\" series?",
+      "a": "Quidditch",
+      "choices": [
+        "Quidditch",
+        "Gobstones",
+        "Wizard's Chess",
+        "Extreme Trampoline Dodgeball with Marshmallows"
+      ]
+    },
+    {
+      "q": "Which Hogwarts house has a badger as its animal mascot?",
+      "a": "Hufflepuff",
+      "choices": [
+        "Hufflepuff",
+        "Ravenclaw",
+        "Slytherin",
+        "Toasterpuff"
+      ]
+    },
+    {
+      "q": "In \"Percy Jackson & the Olympians,\" which Greek god is Percy's father?",
+      "a": "Poseidon",
+      "choices": [
+        "Poseidon",
+        "Zeus",
+        "Hades",
+        "The mythical god of lost TV remotes"
+      ]
+    },
+    {
+      "q": "What everyday object does Percy Jackson's celestial bronze sword, Riptide, disguise itself as when it is in his pocket?",
+      "a": "A ballpoint pen",
+      "choices": [
+        "A ballpoint pen",
+        "A silver wristwatch",
+        "A bronze pocketknife",
+        "A slightly squished granola bar"
+      ]
+    },
+    {
+      "q": "In the first \"Wings of Fire\" book, \"The Dragonet Prophecy,\" what tribe of dragons does Clay belong to?",
+      "a": "MudWings",
+      "choices": [
+        "MudWings",
+        "SandWings",
+        "SeaWings",
+        "Buffalo-SauceWings"
+      ]
+    },
+    {
+      "q": "Who is the author of the bestselling \"Wings of Fire\" fantasy book series?",
+      "a": "Tui T. Sutherland",
+      "choices": [
+        "Tui T. Sutherland",
+        "Erin Hunter",
+        "Rick Riordan",
+        "A dragon typing very carefully with giant claws"
+      ]
+    },
+    {
+      "q": "In Aaron Blabey's \"The Bad Guys\" book series, which animal is the leader of the reformed villain crew?",
+      "a": "Mr. Wolf",
+      "choices": [
+        "Mr. Wolf",
+        "Mr. Shark",
+        "Mr. Snake",
+        "Mr. Hamster Who Owes Everyone Five Dollars"
+      ]
+    },
+    {
+      "q": "In the \"Magic Tree House\" series, what are the names of the brother and sister who travel through time in their tree house?",
+      "a": "Jack and Annie",
+      "choices": [
+        "Jack and Annie",
+        "Dipper and Mabel",
+        "Peter and Lucy",
+        "Biscuit and Gravy"
+      ]
+    },
+    {
+      "q": "In Roald Dahl's \"Matilda,\" what special mental ability does Matilda discover she has?",
+      "a": "Moving objects with her mind",
+      "choices": [
+        "Moving objects with her mind",
+        "Turning invisible whenever she whispers",
+        "Talking to animals in the schoolyard",
+        "Making broccoli taste like cotton candy"
+      ]
+    },
+    {
+      "q": "In \"Charlie and the Chocolate Factory,\" which greedy kid falls into the chocolate river?",
+      "a": "Augustus Gloop",
+      "choices": [
+        "Augustus Gloop",
+        "Mike Teavee",
+        "Veruca Salt",
+        "A seagull trying to steal a giant pretzel"
+      ]
+    },
+    {
+      "q": "In Roald Dahl's \"The BFG,\" what do the letters \"BFG\" stand for?",
+      "a": "Big Friendly Giant",
+      "choices": [
+        "Big Friendly Giant",
+        "Brave Forest Guardian",
+        "Best Flying Goblin",
+        "Burping Flamingo General"
+      ]
+    },
+    {
+      "q": "In Kazu Kibuishi's \"Amulet\" graphic novel series, what is the name of the girl who finds the magical glowing stonekeeper necklace?",
+      "a": "Emily Hayes",
+      "choices": [
+        "Emily Hayes",
+        "Raina Telgemeier",
+        "Sophie Foster",
+        "A goldfish with a black belt in karate"
+      ]
+    },
+    {
+      "q": "In \"Charlotte's Web,\" what are the very first two words Charlotte spins into her web to save Wilbur?",
+      "a": "Some Pig",
+      "choices": [
+        "Some Pig",
+        "Terrific",
+        "Humble",
+        "Free Wi-Fi"
+      ]
+    },
+    {
+      "q": "In Louis Sachar's novel \"Holes,\" what is unusual about the main character's name, Stanley Yelnats?",
+      "a": "It is a palindrome spelled the same backward and forward",
+      "choices": [
+        "It is a palindrome spelled the same backward and forward",
+        "It is an anagram of the camp warden's name",
+        "It uses every single vowel in the alphabet",
+        "It is the secret cheat code for unlimited cafeteria pizza"
+      ]
+    },
+    {
+      "q": "In R. J. Palacio's \"Wonder,\" what is the name of the fifth-grade boy starting at Beecher Prep who loved wearing an astronaut helmet as a little kid?",
+      "a": "Auggie Pullman",
+      "choices": [
+        "Auggie Pullman",
+        "Jack Will",
+        "Julian Albans",
+        "Captain Pickles from Planet Noodle"
+      ]
+    },
+    {
+      "q": "In Peter Brown's novel \"The Wild Robot,\" what is the name of the young gosling that Roz the robot adopts and raises?",
+      "a": "Brightbill",
+      "choices": [
+        "Brightbill",
+        "Fink",
+        "Chitchat",
+        "Sir Honks-a-Lot the Skateboarding Duck"
+      ]
+    },
+    {
+      "q": "Who is the author of the spooky \"Goosebumps\" book series, including \"Night of the Living Dummy\"?",
+      "a": "R. L. Stine",
+      "choices": [
+        "R. L. Stine",
+        "Roald Dahl",
+        "Jeff Kinney",
+        "A skeleton who only writes with glow-in-the-dark crayons"
+      ]
+    },
+    {
+      "q": "What is the name of the creepy ventriloquist dummy who appears in multiple \"Goosebumps\" books?",
+      "a": "Slappy",
+      "choices": [
+        "Slappy",
+        "Chucky",
+        "Wally",
+        "Mr. Wobbles the Haunted Stapler"
+      ]
+    },
+    {
+      "q": "In Dr. Seuss's \"The Lorax,\" what are the colorful tufted trees that the Once-ler chops down to make Thneeds?",
+      "a": "Truffula Trees",
+      "choices": [
+        "Truffula Trees",
+        "Bar-ba-loot Trees",
+        "Sneetch Trees",
+        "Spaghetti-and-Meatball Bushes"
+      ]
+    }
+  ],
+  "trends": [
+    {
+      "q": "What kind of mascot costume do the guys from Dude Perfect famously wear in their trick-shot and battle videos?",
+      "a": "A giant panda",
+      "choices": [
+        "A giant panda",
+        "A golden eagle",
+        "A grizzly bear",
+        "A giant slice of pepperoni pizza on roller skates"
+      ]
+    },
+    {
+      "q": "What is the name of YouTuber MrBeast's popular chocolate and snack brand?",
+      "a": "Feastables",
+      "choices": [
+        "Feastables",
+        "Beast Bites",
+        "Prime Crunch",
+        "Mega-Chomp Sardine Bars"
+      ]
+    },
+    {
+      "q": "Which NFL team does star quarterback Patrick Mahomes play for?",
+      "a": "Kansas City Chiefs",
+      "choices": [
+        "Kansas City Chiefs",
+        "Buffalo Bills",
+        "San Francisco 49ers",
+        "The Backyard Lawn-Chair Lions"
+      ]
+    },
+    {
+      "q": "In 2023, LeBron James passed Kareem Abdul-Jabbar to become the NBA's all-time leader in what statistic?",
+      "a": "Career points scored",
+      "choices": [
+        "Career points scored",
+        "Career three-pointers made",
+        "Career blocked shots",
+        "Most high-fives given during a single halftime show"
+      ]
+    },
+    {
+      "q": "NBA star Stephen Curry, famous for shooting deep three-pointers, has spent his entire career with which team?",
+      "a": "Golden State Warriors",
+      "choices": [
+        "Golden State Warriors",
+        "Los Angeles Lakers",
+        "Boston Celtics",
+        "The Moon-Bounce All-Stars"
+      ]
+    },
+    {
+      "q": "Which country did soccer superstar Lionel Messi lead to a dramatic World Cup championship in 2022?",
+      "a": "Argentina",
+      "choices": [
+        "Argentina",
+        "Brazil",
+        "Spain",
+        "The Republic of Giant Inflatable Giraffes"
+      ]
+    },
+    {
+      "q": "Basketball star Caitlin Clark broke the NCAA Division I all-time scoring record while playing college basketball for which university?",
+      "a": "University of Iowa",
+      "choices": [
+        "University of Iowa",
+        "University of Connecticut",
+        "Louisiana State University",
+        "The School of Competitive Pillow-Fort Building"
+      ]
+    },
+    {
+      "q": "Baseball superstar Shohei Ohtani is famous for being a rare \"two-way player,\" meaning he excels at both hitting and what other role?",
+      "a": "Pitching",
+      "choices": [
+        "Pitching",
+        "Catching",
+        "Playing shortstop",
+        "Juggling three hot dogs while running the bases"
+      ]
+    },
+    {
+      "q": "In which Olympic sport has Simone Biles won more World Championship and Olympic medals than any other athlete in history?",
+      "a": "Artistic gymnastics",
+      "choices": [
+        "Artistic gymnastics",
+        "Figure skating",
+        "Platform diving",
+        "Synchronized shopping-cart racing"
+      ]
+    },
+    {
+      "q": "What position does Kansas City Chiefs star Travis Kelce play in football?",
+      "a": "Tight end",
+      "choices": [
+        "Tight end",
+        "Wide receiver",
+        "Linebacker",
+        "Chief Nacho-Cheese Inspector"
+      ]
+    },
+    {
+      "q": "In which European country were LEGO bricks invented in 1932?",
+      "a": "Denmark",
+      "choices": [
+        "Denmark",
+        "Sweden",
         "Germany",
-        "Norway",
+        "The Secret Underground Kingdom of Barefoot Pain"
+      ]
+    },
+    {
+      "q": "The name \"LEGO\" comes from two Danish words (\"leg godt\") that mean what in English?",
+      "a": "Play well",
+      "choices": [
+        "Play well",
+        "Build tall",
+        "Snap tight",
+        "Never vacuum under the couch"
+      ]
+    },
+    {
+      "q": "In the Pokémon Trading Card Game, what type of cards must you attach to a Pokémon so it can use its attacks?",
+      "a": "Energy cards",
+      "choices": [
+        "Energy cards",
+        "Trainer cards",
+        "Stadium cards",
+        "Expired Chuck E. Cheese coupons"
+      ]
+    },
+    {
+      "q": "Which fire-breathing Pokémon from the original 1999 Base Set is famous for being one of the rarest and most valuable holographic trading cards ever?",
+      "a": "Charizard",
+      "choices": [
+        "Charizard",
+        "Blastoise",
+        "Venusaur",
+        "A sleepy walrus wearing sunglasses"
+      ]
+    },
+    {
+      "q": "How many colored squares are on one side of a standard 3x3 Rubik's Cube?",
+      "a": "9",
+      "choices": [
+        "9",
+        "6",
+        "12",
+        "4,000 if you peel the stickers off and panic"
+      ]
+    },
+    {
+      "q": "Which country was Ernő Rubik from when he invented the Rubik's Cube in 1974?",
+      "a": "Hungary",
+      "choices": [
+        "Hungary",
+        "Poland",
         "Switzerland",
-        "Zootopia’s Tundra Town"
+        "Puzzlelandia on the planet Cube"
       ]
     },
     {
-      "q": "On a Hanukkah menorah (hanukkiah), what is the name of the ninth \"helper\" candle used to light the other eight?",
-      "a": "The shamash",
+      "q": "What is printed inside the paper hangtag of every Squishmallows plush toy?",
+      "a": "The character's name and short bio",
       "choices": [
-        "The shamash",
-        "The dreidel",
-        "The latke",
-        "The Fire-Breath Torch from Wings of Fire"
+        "The character's name and short bio",
+        "A secret cheat code for Roblox",
+        "A recipe for marshmallow frosting",
+        "A warning not to feed it jellyfish after midnight"
       ]
     },
     {
-      "q": "During Hanukkah, children play a traditional game with a four-sided spinning top called a dreidel. How many nights does Hanukkah last?",
-      "a": "Eight nights",
+      "q": "Before Stanley's viral Quencher tumbler became a huge trend for water, what was the Stanley brand originally famous for making since 1913?",
+      "a": "All-steel insulated vacuum thermoses",
       "choices": [
-        "Eight nights",
-        "Seven nights",
-        "Twelve nights",
-        "Ninety-nine nights if Jerry keeps hiding the spinning top from Tom"
+        "All-steel insulated vacuum thermoses",
+        "Plastic lunchboxes for elementary schools",
+        "Glass soda bottles for baseball stadiums",
+        "Indestructible soup bowls for hungry pirates"
       ]
     },
     {
-      "q": "During Kwanzaa, families light seven candles in a wooden candle holder called a kinara. What three colors are the seven candles?",
-      "a": "Three red, one black, and three green",
+      "q": "What iconic bright color is classic Hot Wheels racing track famous for?",
+      "a": "Orange",
       "choices": [
-        "Three red, one black, and three green",
-        "Three gold, one white, and three blue",
-        "Three red, one yellow, and three white",
-        "Neon pink, lime slime, and Lego-brick yellow"
+        "Orange",
+        "Neon green",
+        "Electric blue",
+        "Invisible glitter polka-dot"
       ]
     },
     {
-      "q": "Kwanzaa is celebrated for seven days every year starting right after Christmas. On which dates does it begin and end?",
-      "a": "December 26 to January 1",
+      "q": "In a standard game of UNO, how many cards does the next player have to draw when someone plays a Wild Draw Four card?",
+      "a": "4",
       "choices": [
-        "December 26 to January 1",
-        "December 24 to December 30",
-        "December 25 to December 31",
-        "Whenever Charlie Brown finally kicks Lucy’s football"
+        "4",
+        "2",
+        "6",
+        "The entire deck plus a stack of sticky notes"
       ]
     },
     {
-      "q": "If you add up every single gift mentioned across all twelve verses of \"The Twelve Days of Christmas,\" how many gifts do you get in total?",
-      "a": "364 gifts",
+      "q": "In UNO, what does playing a Reverse card do during a game with three or more players?",
+      "a": "Changes the direction of play",
       "choices": [
-        "364 gifts",
-        "78 gifts",
-        "144 gifts",
-        "9,000 fist bumps from Baymax (\"Ba-la-la-la-la\")"
+        "Changes the direction of play",
+        "Forces everyone to swap hands",
+        "Skips the next two players",
+        "Makes everyone walk backward to the kitchen"
       ]
     },
     {
-      "q": "In \"The Twelve Days of Christmas,\" the \"five golden rings\" are given on Day 5 and repeated every day through Day 12. How many golden rings is that altogether?",
-      "a": "40 golden rings",
+      "q": "In the classic board game Monopoly, how much money do you collect every time you pass \"GO\"?",
+      "a": "$200",
       "choices": [
-        "40 golden rings",
-        "25 golden rings",
-        "60 golden rings",
-        "Zero, because Mr. Snake already swallowed them all"
+        "$200",
+        "$100",
+        "$500",
+        "Three shiny buttons and a slightly chewed pencil"
       ]
     },
     {
-      "q": "If Santa’s sleigh cruises at 600 miles per hour without stopping, how many miles does it travel in 45 minutes?",
-      "a": "450 miles",
+      "q": "What is the most expensive property you can buy on a standard U.S. Monopoly board?",
+      "a": "Boardwalk",
       "choices": [
-        "450 miles",
-        "300 miles",
-        "480 miles",
-        "Just far enough for Goofy to yell \"Ya-hoo-hoo-hooey!\""
+        "Boardwalk",
+        "Park Place",
+        "Pennsylvania Avenue",
+        "A soggy cardboard fort in a puddle"
       ]
     },
     {
-      "q": "How did the famous NORAD Tracks Santa tradition accidentally begin in 1955?",
-      "a": "A newspaper ad misprinted Santa’s phone number as a military command center",
+      "q": "How many interlocking colored rings appear on the official Olympic flag?",
+      "a": "5",
       "choices": [
-        "A newspaper ad misprinted Santa’s phone number as a military command center",
-        "An airline pilot spotted reindeer on a radar screen over Alaska",
-        "A weather balloon drifted straight into the North Pole workshop",
-        "Paddington accidentally dialed a top-secret hotline while looking for marmalade"
+        "5",
+        "4",
+        "6",
+        "17 onion rings stacked on a trophy"
       ]
     },
     {
-      "q": "What clever official postal code did Canada Post create for letters addressed to Santa Claus at the North Pole?",
-      "a": "H0H 0H0",
+      "q": "How often are the Summer Olympic Games normally held?",
+      "a": "Every 4 years",
       "choices": [
-        "H0H 0H0",
-        "N0P 0L3",
-        "S4N 7A0",
-        "SNO 0PY"
-      ]
-    },
-    {
-      "q": "In the 1800s, gingerbread houses became a huge holiday hit in Germany after the Brothers Grimm published which fairy tale?",
-      "a": "Hansel and Gretel",
-      "choices": [
-        "Hansel and Gretel",
-        "Rumpelstiltskin",
-        "Snow White",
-        "The Bad Guys’ Guide to Baking Without Getting Caught"
-      ]
-    },
-    {
-      "q": "In 1882, Edward H. Johnson—a business partner of Thomas Edison—amazed New York City by creating the very first what?",
-      "a": "Electrically lit Christmas tree",
-      "choices": [
-        "Electrically lit Christmas tree",
-        "Mechanical skating Santa display",
-        "Automated candy cane wrapper",
-        "Super Smash Bros tournament on a Victorian telegraph"
-      ]
-    },
-    {
-      "q": "The bright red poinsettia plant is native to Mexico and was named after Joel Roberts Poinsett, who introduced it to the United States. What was his job?",
-      "a": "The first U.S. Minister (ambassador) to Mexico",
-      "choices": [
-        "The first U.S. Minister (ambassador) to Mexico",
-        "A famous sea captain from Boston",
-        "The head gardener at the White House",
-        "Isabela Madrigal’s botanical rival from Encanto"
-      ]
-    },
-    {
-      "q": "Which day in December is the Winter Solstice, marking the shortest day and longest night of the year in the Northern Hemisphere?",
-      "a": "December 21",
-      "choices": [
-        "December 21",
-        "December 1",
-        "December 25",
-        "The day Mickey Mouse finally remembers where he parked Pluto’s sled"
-      ]
-    },
-    {
-      "q": "In the United Kingdom, Canada, and Australia, what is December 26 called, named after the tradition of giving gift boxes to workers and people in need?",
-      "a": "Boxing Day",
-      "choices": [
-        "Boxing Day",
-        "Wrapping Day",
-        "Second Christmas",
-        "Leftover Cookie Guarding Day with Captain Underpants"
-      ]
-    },
-    {
-      "q": "Christmas Riddle: What stands in the living room covered in needles all December, yet can never sew a single button?",
-      "a": "A Christmas tree",
-      "choices": [
-        "A Christmas tree",
-        "A holiday cactus",
-        "A pine wreath",
-        "A hedgehog trying to hide in Charlie Brown’s backyard"
-      ]
-    },
-    {
-      "q": "Christmas Riddle: What falls softly at the North Pole, never gets a single bruise, and vanishes the moment the sun warms it up?",
-      "a": "Snow",
-      "choices": [
-        "Snow",
-        "Icicles",
-        "Frost",
-        "Toothless’s extra plasma-blast marshmallow"
+        "Every 4 years",
+        "Every 2 years",
+        "Every 5 years",
+        "Whenever a groundhog wins a footrace"
       ]
     }
   ]

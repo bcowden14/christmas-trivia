@@ -15,11 +15,12 @@ import {
   getTournamentProgress,
   recomputeStatuses,
 } from './bracket.js';
-import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=7';
+import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=8';
 import { CategoryWheel } from './wheel.js';
 import { sound, FUNNY_MISS_MODES } from './sound.js?v=6';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
+const CATEGORIES_VERSION = 2;
 
 // ==================== App State ====================
 let appData = loadState();
@@ -55,6 +56,11 @@ function loadState() {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.tournament && parsed.categories) {
         recomputeStatuses(parsed.tournament);
+        if (parsed.categoriesVersion !== CATEGORIES_VERSION) {
+          parsed.categories = DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+          parsed.usedQuestions = {};
+          parsed.categoriesVersion = CATEGORIES_VERSION;
+        }
         if (!parsed.usedQuestions || typeof parsed.usedQuestions !== 'object') {
           parsed.usedQuestions = {};
         }
@@ -73,6 +79,7 @@ function loadState() {
   return {
     tournament: createInitialTournamentState(createDefaultStudents()),
     categories: DEFAULT_CATEGORIES.map((c) => ({ ...c })),
+    categoriesVersion: CATEGORIES_VERSION,
     showBuiltInQuestions: true,
     muted: false,
     missSoundMode: 'random',
@@ -459,7 +466,7 @@ function shuffleArray(arr) {
 
 function pickQuestionForCategory(catId) {
   clearMcTimers();
-  const pool = QUESTION_BANK[catId] || QUESTION_BANK.northpole;
+  const pool = QUESTION_BANK[catId] || QUESTION_BANK.christmas;
   if (!appData.usedQuestions) appData.usedQuestions = {};
   if (!appData.removedQuestions) appData.removedQuestions = {};
   if (!Array.isArray(appData.usedQuestions[catId])) {
