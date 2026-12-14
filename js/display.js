@@ -24,7 +24,14 @@ function init() {
   initSnowfall();
 
   const canvas = document.getElementById('disp-wheel-canvas');
-  wheel = new CategoryWheel(canvas, DEFAULT_CATEGORIES, () => {});
+  wheel = new CategoryWheel(canvas, DEFAULT_CATEGORIES, (landedCat) => {
+    if (lastState && !lastState.turnStarted) {
+      if (!lastState.selectedCategory && landedCat) {
+        lastState.selectedCategory = landedCat;
+      }
+      renderCategoryCallout(lastState);
+    }
+  });
   window.addEventListener('resize', () => {
     if (wheel) wheel.resize();
   });
