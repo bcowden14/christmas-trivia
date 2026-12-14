@@ -9,7 +9,7 @@
  * - Accurate slice calculation matching top pointer (12 o'clock)
  */
 
-import { sound } from './sound.js';
+import { sound } from './sound.js?v=14';
 
 export class CategoryWheel {
   constructor(canvas, categories, onResult) {
@@ -91,11 +91,30 @@ export class CategoryWheel {
 
     const startAngle = typeof opts.startAngle === 'number' ? opts.startAngle : this.angle;
     this.angle = startAngle;
-    // Spin between 5 and 8 full rotations + random landing angle (or deterministic sync params)
-    const totalDelta =
-      typeof opts.totalDelta === 'number'
-        ? opts.totalDelta
-        : (5 + Math.random() * 3) * Math.PI * 2 + Math.random() * Math.PI * 2;
+
+    let totalDelta;
+    if (typeof opts.totalDelta === 'number') {
+      totalDelta = opts.totalDelta;
+    } else {
+      // Pick a weighted slice and land cleanly inside its middle 65% (never on a divider line!)
+      const spans = this.getSliceSpans();
+      const r = Math.random() * Math.PI * 2;
+      const chosenSpan = spans.find((s) => r >= s.start && r < s.end) || spans[spans.length - 1];
+      const safeLocalAngle = chosenSpan.start + chosenSpan.arc * (0.175 + Math.random() * 0.65);
+
+      // Final angle (mod 2PI) such that (-PI/2 - finalAngle) mod 2PI === safeLocalAngle
+      let desiredMod = (-Math.PI / 2 - safeLocalAngle) % (Math.PI * 2);
+      if (desiredMod < 0) desiredMod += Math.PI * 2;
+      let currentMod = startAngle % (Math.PI * 2);
+      if (currentMod < 0) currentMod += Math.PI * 2;
+
+      let forwardDelta = desiredMod - currentMod;
+      if (forwardDelta < 0) forwardDelta += Math.PI * 2;
+
+      const fullRotations = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+      totalDelta = fullRotations + forwardDelta;
+    }
+
     const duration = typeof opts.duration === 'number' ? opts.duration : 4200 + Math.random() * 800;
     const silent = Boolean(opts.silent);
     const startTime = performance.now();
