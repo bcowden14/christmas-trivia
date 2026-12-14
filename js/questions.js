@@ -1,17 +1,8 @@
 /**
- * 5th Grade Christmas Pop Culture Trivia — 8 Categories & 200 Hand-Crafted Multiple-Choice Questions (25 per category)
+ * 5th Grade Christmas Pop Culture Trivia — 9 Categories & 225 Hand-Crafted Multiple-Choice Questions (25 per category)
  *
- * Categories:
- * 1. Christmas Pop Culture
- * 2. Video Games
- * 3. Movies & Animation
- * 4. Pop Music & Hits
- * 5. TV & Cartoons
- * 6. Superheroes & Sci-Fi
- * 7. Books & Comics
- * 8. Sports, YouTube & Trends
- *
- * Every question includes 1 correct answer, 2 genuinely plausible distractors, and 1 unique funny option.
+ * Includes 8 standard Pop Culture categories (weight: 1) + 1 rare Hard-Mode throwback slice:
+ * "The 1900s" (weight: 0.45 — smaller wedge on the wheel!).
  */
 
 export const DEFAULT_CATEGORIES = [
@@ -78,6 +69,15 @@ export const DEFAULT_CATEGORIES = [
     "icon": "🏆",
     "color": "#15803D",
     "textColor": "#FFFDF7"
+  },
+  {
+    "id": "1900s",
+    "name": "The 1900s",
+    "shortName": "1900s",
+    "icon": "📼",
+    "color": "#3F2E21",
+    "textColor": "#F5D67B",
+    "weight": 0.45
   }
 ];
 
@@ -2095,6 +2095,258 @@ export const QUESTION_BANK = {
         "Every 2 years",
         "Every 5 years",
         "Whenever a groundhog wins a footrace"
+      ]
+    }
+  ],
+  "1900s": [
+    {
+      "q": "Before streaming and DVDs, what chunky rectangular plastic tape did families slide into a VCR and have to rewind after watching a movie?",
+      "a": "A VHS tape",
+      "choices": [
+        "A VHS tape",
+        "A floppy disk",
+        "A vinyl record",
+        "A toaster waffle wrapped in tin foil"
+      ]
+    },
+    {
+      "q": "Released in 1995, which Pixar hit made history as the very first completely computer-animated feature film?",
+      "a": "Toy Story",
+      "choices": [
+        "Toy Story",
+        "A Bug’s Life",
+        "Monsters, Inc",
+        "The Secret Diary of a Talking Stapler"
+      ]
+    },
+    {
+      "q": "In 1969, which American astronaut became the first human being to walk on the Moon?",
+      "a": "Neil Armstrong",
+      "choices": [
+        "Neil Armstrong",
+        "Buzz Aldrin",
+        "John Glenn",
+        "A golden retriever in a shiny bike helmet"
+      ]
+    },
+    {
+      "q": "In 1989, Nintendo released a famous chunky gray handheld video game system that ran on 4 AA batteries. What was it called?",
+      "a": "The Game Boy",
+      "choices": [
+        "The Game Boy",
+        "The Nintendo DS",
+        "The GameCube",
+        "The Pocket Potato 3000"
+      ]
+    },
+    {
+      "q": "Which legendary Chicago Bulls basketball star wore jersey number 23 and won six NBA championships in the 1990s?",
+      "a": "Michael Jordan",
+      "choices": [
+        "Michael Jordan",
+        "Magic Johnson",
+        "Larry Bird",
+        "A giraffe wearing high-top sneakers"
+      ]
+    },
+    {
+      "q": "In the 1985 movie \"Back to the Future,\" what kind of sports car did Doc Brown turn into a time machine?",
+      "a": "A DeLorean",
+      "choices": [
+        "A DeLorean",
+        "A Corvette",
+        "A Mustang",
+        "A motorized shopping cart with racing stripes"
+      ]
+    },
+    {
+      "q": "What famous British rock band of four musicians — John, Paul, George, and Ringo — took over the world in the 1960s?",
+      "a": "The Beatles",
+      "choices": [
+        "The Beatles",
+        "The Rolling Stones",
+        "Queen",
+        "Four Singing Squirrels in Matching Bowties"
+      ]
+    },
+    {
+      "q": "In the 1939 classic \"The Wizard of Oz,\" what magical footwear does Dorothy click together three times to return to Kansas?",
+      "a": "Ruby slippers",
+      "choices": [
+        "Ruby slippers",
+        "Glass slippers",
+        "Golden boots",
+        "Light-up Crocs set to sport mode"
+      ]
+    },
+    {
+      "q": "Which pop superstar from the 1980s was known as the \"King of Pop\" and made the Moonwalk dance move world-famous?",
+      "a": "Michael Jackson",
+      "choices": [
+        "Michael Jackson",
+        "Elvis Presley",
+        "Prince",
+        "A tap-dancing flamingo in a sequined glove"
+      ]
+    },
+    {
+      "q": "In 1993, which blockbuster movie brought cloned dinosaurs like a T-Rex and Velociraptors back to life at an island theme park?",
+      "a": "Jurassic Park",
+      "choices": [
+        "Jurassic Park",
+        "King Kong",
+        "Godzilla",
+        "Grandpa’s Backyard Lizard Club"
+      ]
+    },
+    {
+      "q": "What tiny egg-shaped keychain digital pet from 1996 forced kids to feed it and clean up after it so it would stay happy?",
+      "a": "A Tamagotchi",
+      "choices": [
+        "A Tamagotchi",
+        "A Furby",
+        "A Beanie Baby",
+        "A pocket-sized grumpy potato"
+      ]
+    },
+    {
+      "q": "In 1937, which fairy tale became Walt Disney’s very first full-length animated movie?",
+      "a": "Snow White and the Seven Dwarfs",
+      "choices": [
+        "Snow White and the Seven Dwarfs",
+        "Cinderella",
+        "Pinocchio",
+        "Sleeping Hamster and the Three Cheese Puffs"
+      ]
+    },
+    {
+      "q": "In 1903, which two brothers built and flew the world’s first successful powered airplane at Kitty Hawk, North Carolina?",
+      "a": "The Wright brothers",
+      "choices": [
+        "The Wright brothers",
+        "The Warner brothers",
+        "The Ringling brothers",
+        "Two ambitious pigeons with paper wings"
+      ]
+    },
+    {
+      "q": "In the 1982 sci-fi classic \"E.T. the Extra-Terrestrial,\" what famous two-word phrase does the friendly alien say while pointing at the sky?",
+      "a": "Phone home",
+      "choices": [
+        "Phone home",
+        "Beam up",
+        "Go north",
+        "Order tacos"
+      ]
+    },
+    {
+      "q": "What iconic 1984 Russian puzzle video game challenges players to rotate and stack falling four-block shapes called Tetrominoes?",
+      "a": "Tetris",
+      "choices": [
+        "Tetris",
+        "Pac-Man",
+        "Space Invaders",
+        "Extreme Laundry Folding Simulator"
+      ]
+    },
+    {
+      "q": "In 1979, Sony invented a portable cassette-tape music player with foam headphones that let people listen to music while walking. What was it called?",
+      "a": "The Walkman",
+      "choices": [
+        "The Walkman",
+        "The iPod",
+        "The Boombox",
+        "The Pocket Concert Llama"
+      ]
+    },
+    {
+      "q": "In the 1994 Disney classic \"The Lion King,\" what is the Swahili phrase Timon and Pumbaa sing that means \"no worries\"?",
+      "a": "Hakuna Matata",
+      "choices": [
+        "Hakuna Matata",
+        "Simba Safari",
+        "Jambo Bwana",
+        "Banana Pajama"
+      ]
+    },
+    {
+      "q": "What famous 1977 sci-fi movie first introduced audiences to Luke Skywalker, Princess Leia, Han Solo, and Darth Vader?",
+      "a": "Star Wars",
+      "choices": [
+        "Star Wars",
+        "Star Trek",
+        "Close Encounters",
+        "Space Penguins vs Giant Meatballs"
+      ]
+    },
+    {
+      "q": "Which 1950s singer from Memphis, Tennessee earned the famous nickname \"The King of Rock and Roll\"?",
+      "a": "Elvis Presley",
+      "choices": [
+        "Elvis Presley",
+        "Chuck Berry",
+        "Frank Sinatra",
+        "A rock-and-roll walrus in blue suede shoes"
+      ]
+    },
+    {
+      "q": "In 1984, which supernatural comedy movie featured four scientists catching ghosts in New York City with proton packs?",
+      "a": "Ghostbusters",
+      "choices": [
+        "Ghostbusters",
+        "Beetlejuice",
+        "Gremlins",
+        "The Midnight Vacuum Cleaner Squad"
+      ]
+    },
+    {
+      "q": "What famous fashion doll was invented by Ruth Handler in 1959 and named after her own daughter Barbara?",
+      "a": "Barbie",
+      "choices": [
+        "Barbie",
+        "American Girl",
+        "Cabbage Patch Kid",
+        "Captain Sparkle-Socks"
+      ]
+    },
+    {
+      "q": "In 1974, Hungarian professor Ernő Rubik invented what colorful six-sided twisting puzzle cube?",
+      "a": "The Rubik’s Cube",
+      "choices": [
+        "The Rubik’s Cube",
+        "The Magic 8-Ball",
+        "Bop It",
+        "The Unsolvable Sandwich Box"
+      ]
+    },
+    {
+      "q": "In 1997, which massive historical romance movie told the story of a famous ocean liner that struck an iceberg in 1912?",
+      "a": "Titanic",
+      "choices": [
+        "Titanic",
+        "Poseidon",
+        "Jaws",
+        "The Great Rubber Ducky Bathtub Voyage"
+      ]
+    },
+    {
+      "q": "Before smartphones existed, what glowing little belt-clip gadget from the 1990s beeped to display a phone number so you could find a payphone?",
+      "a": "A pager (beeper)",
+      "choices": [
+        "A pager (beeper)",
+        "A walkie-talkie",
+        "A compass",
+        "A miniature doorbell for your jeans"
+      ]
+    },
+    {
+      "q": "Which 1980 arcade game star chomps dots through a maze while dodging four colorful ghosts named Blinky, Pinky, Inky, and Clyde?",
+      "a": "Pac-Man",
+      "choices": [
+        "Pac-Man",
+        "Donkey Kong",
+        "Galaga",
+        "Sir Chomp-a-Lot the Hungry Pancake"
       ]
     }
   ]

@@ -55,15 +55,34 @@ export class CategoryWheel {
     }, 650);
   }
 
+  /** Compute normalized angular spans for each category based on optional `weight` (default 1) */
+  getSliceSpans() {
+    const count = this.categories.length;
+    if (count === 0) return [];
+    const totalWeight = this.categories.reduce((sum, c) => sum + (Number(c.weight) > 0 ? Number(c.weight) : 1), 0);
+    let cursor = 0;
+    return this.categories.map((c) => {
+      const w = Number(c.weight) > 0 ? Number(c.weight) : 1;
+      const arc = (w / totalWeight) * Math.PI * 2;
+      const span = { start: cursor, end: cursor + arc, arc };
+      cursor += arc;
+      return span;
+    });
+  }
+
   /** Determine which slice index is currently under the 12 o'clock pointer */
   getSliceIndexAtAngle(angle) {
-    const count = this.categories.length;
-    if (count === 0) return -1;
-    const sliceArc = (Math.PI * 2) / count;
+    const spans = this.getSliceSpans();
+    if (spans.length === 0) return -1;
     // Pointer is at -PI/2 (top). In wheel-local coordinates, that angle is (-PI/2 - angle).
     let normalized = (-Math.PI / 2 - angle) % (Math.PI * 2);
     if (normalized < 0) normalized += Math.PI * 2;
-    return Math.floor(normalized / sliceArc) % count;
+    for (let i = 0; i < spans.length; i++) {
+      if (normalized >= spans[i].start && normalized < spans[i].end) {
+        return i;
+      }
+    }
+    return spans.length - 1;
   }
 
   spin(opts = {}) {
@@ -130,7 +149,7 @@ export class CategoryWheel {
     const cy = size / 2;
     const outerRadius = size / 2 - 8;
     const wheelRadius = outerRadius - 18;
-    const count = this.categories.length;
+    const spans = this.getSliceSpans();
 
     ctx.clearRect(0, 0, size, size);
 
@@ -157,52 +176,53 @@ export class CategoryWheel {
     ctx.fill();
     ctx.restore();
 
-    // Draw slices
-    if (count > 0) {
-      const sliceArc = (Math.PI * 2) / count;
-      for (let i = 0; i < count; i++) {
-        const cat = this.categories[i];
-        const start = this.angle + i * sliceArc;
-        const end = start + sliceArc;
+    // Draw weighted slices
+    for (let i = 0; i < spans.length; i++) {
+      const cat = this.categories[i];
+      const span = spans[i];
+      const start = this.angle + span.start;
+      const end = this.angle + span.end;
+      const isNarrow = span.arc < 0.48;
 
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, wheelRadius, start, end);
-        ctx.closePath();
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, wheelRadius, start, end);
+      ctx.closePath();
 
-        // Subtle radial shading on each wedge
-        const wedgeGrad = ctx.createRadialGradient(cx, cy, wheelRadius * 0.15, cx, cy, wheelRadius);
-        wedgeGrad.addColorStop(0, this.lightenHex(cat.color, 18));
-        wedgeGrad.addColorStop(1, cat.color);
-        ctx.fillStyle = wedgeGrad;
-        ctx.fill();
+      // Subtle radial shading on each wedge
+      const wedgeGrad = ctx.createRadialGradient(cx, cy, wheelRadius * 0.15, cx, cy, wheelRadius);
+      wedgeGrad.addColorStop(0, this.lightenHex(cat.color, 18));
+      wedgeGrad.addColorStop(1, cat.color);
+      ctx.fillStyle = wedgeGrad;
+      ctx.fill();
 
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#F5D061';
-        ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#F5D061';
+      ctx.stroke();
 
-        // Category icon & label
-        const mid = start + sliceArc / 2;
-        ctx.translate(cx, cy);
-        ctx.rotate(mid);
+      // Category icon & label
+      const mid = start + span.arc / 2;
+      ctx.translate(cx, cy);
+      ctx.rotate(mid);
 
-        // Icon near outer rim
-        ctx.font = `${Math.max(16, Math.round(size * 0.052))}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(cat.icon || '🎄', wheelRadius * 0.82, 0);
+      // Icon near outer rim
+      const iconScale = isNarrow ? 0.042 : 0.052;
+      ctx.font = `${Math.max(13, Math.round(size * iconScale))}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(cat.icon || '🎄', wheelRadius * (isNarrow ? 0.85 : 0.82), 0);
 
-        // Short category name
-        ctx.fillStyle = cat.textColor || '#FFFDF7';
-        ctx.font = `700 ${Math.max(10.5, Math.round(size * 0.032))}px "Plus Jakarta Sans", system-ui, sans-serif`;
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(0,0,0,0.45)';
-        ctx.shadowBlur = 3;
-        ctx.fillText(cat.shortName || cat.name, wheelRadius * 0.69, 0);
-        ctx.restore();
-      }
+      // Short category name
+      const fontScale = isNarrow ? 0.028 : 0.032;
+      ctx.fillStyle = cat.textColor || '#FFFDF7';
+      ctx.font = `800 ${Math.max(9.5, Math.round(size * fontScale))}px "Plus Jakarta Sans", system-ui, sans-serif`;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = 3;
+      ctx.fillText(cat.shortName || cat.name, wheelRadius * (isNarrow ? 0.74 : 0.69), 0);
+      ctx.restore();
     }
 
     // Gold pegs on the bezel + twinkling holiday bulbs

@@ -15,12 +15,12 @@ import {
   getTournamentProgress,
   recomputeStatuses,
 } from './bracket.js';
-import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=8';
-import { CategoryWheel } from './wheel.js?v=9';
+import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=11';
+import { CategoryWheel } from './wheel.js?v=11';
 import { sound, FUNNY_MISS_MODES } from './sound.js?v=9';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
-const CATEGORIES_VERSION = 2;
+const CATEGORIES_VERSION = 3;
 const SYNC_CHANNEL = 'christmas-trivia-sync';
 const SYNC_STORAGE_KEY = 'christmas-trivia-live-sync';
 const TURN_DURATION_SECONDS = 15;
@@ -1053,7 +1053,7 @@ function confirmResetTournament() {
   saveState();
   selectInitialMatch();
   renderAll();
-  showToast('🎄 Tournament reset! All 200 questions & lifelines refreshed.');
+  showToast('🎄 Tournament reset! All 225 questions & lifelines refreshed.');
 }
 
 // ==================== Rendering ====================
