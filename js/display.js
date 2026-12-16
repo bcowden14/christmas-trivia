@@ -213,14 +213,57 @@ function clearScan() {
   }
 }
 
+function renderDisplayExchangeTracker(activeSide, exchangeLog) {
+  const log =
+    Array.isArray(exchangeLog) && exchangeLog.length > 0
+      ? exchangeLog
+      : [{ frame: 1, a: null, b: null }];
+
+  [
+    { side: 'A', key: 'a', countId: 'disp-count-a', dotsId: 'disp-dots-a' },
+    { side: 'B', key: 'b', countId: 'disp-count-b', dotsId: 'disp-dots-b' },
+  ].forEach(({ side, key, countId, dotsId }) => {
+    const countEl = document.getElementById(countId);
+    const dotsEl = document.getElementById(dotsId);
+    if (!countEl || !dotsEl) return;
+
+    const correctCount = log.filter((entry) => entry[key] === 'correct').length;
+    countEl.textContent = `${correctCount} Correct`;
+
+    dotsEl.innerHTML = '';
+    log.forEach((entry, idx) => {
+      const dot = document.createElement('span');
+      const val = entry[key];
+      const isLatest = idx === log.length - 1;
+      if (val === 'correct') {
+        dot.className = 'score-dot correct';
+        dot.textContent = '✓';
+      } else if (val === 'missed') {
+        dot.className = 'score-dot missed';
+        dot.textContent = '✗';
+      } else if (isLatest && activeSide === side) {
+        dot.className = 'score-dot current';
+        dot.textContent = '?';
+      } else {
+        dot.className = 'score-dot waiting';
+        dot.textContent = '○';
+      }
+      dotsEl.appendChild(dot);
+    });
+  });
+}
+
 function renderFromState(state) {
   if (Array.isArray(state.categories) && wheel) {
     wheel.setCategories(state.categories);
   }
 
+  const stakesBanner = document.getElementById('disp-stakes-banner');
+
   // Champion screen
   if (state.champion) {
     showStage('champion');
+    if (stakesBanner) stakesBanner.classList.add('hidden');
     document.getElementById('disp-champ-name').textContent = state.champion.label;
     document.getElementById('disp-champ-runner').textContent = `Runner-Up: ${state.runnerUp?.label || ''}`;
     hideAllOverlays();
@@ -253,6 +296,15 @@ function renderFromState(state) {
 
     document.getElementById('disp-player-a').classList.toggle('active-turn', state.activeTurn === 'A');
     document.getElementById('disp-player-b').classList.toggle('active-turn', state.activeTurn === 'B');
+
+    renderDisplayExchangeTracker(state.activeTurn, state.exchangeLog);
+
+    if (stakesBanner && state.stakes && state.stakes.text) {
+      stakesBanner.className = `stakes-banner disp-stakes ${state.stakes.mode || 'neutral'}`;
+      stakesBanner.textContent = state.stakes.text;
+    }
+  } else if (stakesBanner) {
+    stakesBanner.classList.add('hidden');
   }
 
   // Decide Main Stage: Question Turn Active vs. Wheel/Category Stage

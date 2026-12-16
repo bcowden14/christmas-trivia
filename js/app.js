@@ -38,6 +38,7 @@ let liveRound = {
   frameStarter: 'A', // Who went first in each paired exchange
   frameNumber: 1, // Exchange 1, Exchange 2, ...
   frameFirstResult: null, // null | 'correct' | 'missed' (result of the 1st student in this exchange)
+  exchangeLog: [{ frame: 1, a: null, b: null }], // Per-exchange visual score tracker
   questionNumber: 1,
   selectedCategory: null,
   currentQuestion: null,
@@ -252,6 +253,7 @@ function loadMatchIntoStage(matchId, opts = {}) {
   liveRound.frameStarter = 'A';
   liveRound.frameNumber = 1;
   liveRound.frameFirstResult = null;
+  liveRound.exchangeLog = [{ frame: 1, a: null, b: null }];
   liveRound.questionNumber = 1;
   liveRound.selectedCategory = null;
   liveRound.currentQuestion = null;
@@ -726,6 +728,8 @@ function broadcastState() {
     match: matchPayload,
     activeTurn: liveRound.activeTurn,
     activeStudentLabel: activeNum != null ? formatStudent(activeNum) : '',
+    exchangeLog: liveRound.exchangeLog,
+    stakes: getStakesInfo(match),
     selectedCategory: liveRound.selectedCategory,
     turnStarted: liveRound.turnStarted,
     timerSeconds: liveRound.timerSeconds,
@@ -1033,6 +1037,15 @@ function resolveStudentAnswer(result, opts = {}) {
   const opponentSide = liveRound.activeTurn === 'A' ? 'B' : 'A';
   const opponentNum = opponentSide === 'A' ? match.playerA : match.playerB;
 
+  // Record this answer in the visual per-exchange scoreboard
+  const sideKey = liveRound.activeTurn === 'A' ? 'a' : 'b';
+  let currentEntry = liveRound.exchangeLog[liveRound.exchangeLog.length - 1];
+  if (!currentEntry || currentEntry.frame !== liveRound.frameNumber) {
+    currentEntry = { frame: liveRound.frameNumber, a: null, b: null };
+    liveRound.exchangeLog.push(currentEntry);
+  }
+  currentEntry[sideKey] = result;
+
   // CASE 1: First student of this paired exchange just answered
   if (liveRound.frameFirstResult === null) {
     liveRound.frameFirstResult = result;
@@ -1061,6 +1074,7 @@ function resolveStudentAnswer(result, opts = {}) {
     liveRound.frameFirstResult = null;
     liveRound.activeTurn = liveRound.frameStarter;
     liveRound.questionNumber += 1;
+    liveRound.exchangeLog.push({ frame: liveRound.frameNumber, a: null, b: null });
 
     if (liveRound.selectedCategory) {
       pickQuestionForCategory(liveRound.selectedCategory.id);
@@ -1076,6 +1090,7 @@ function resolveStudentAnswer(result, opts = {}) {
   }
 
   // 2B: One got it right and one missed -> We have a winner!
+  renderExchangeTracker(liveRound.activeTurn, liveRound.exchangeLog);
   const winnerNum = result === 'correct' ? currentNum : opponentNum;
   const loserNum = result === 'correct' ? opponentNum : currentNum;
   const catName = liveRound.selectedCategory ? liveRound.selectedCategory.name : 'Christmas Trivia';
@@ -1335,10 +1350,88 @@ function renderStage() {
     if (subMissed) subMissed.textContent = `${formatStudent(oppNum)} WINS the round!`;
   }
 
+  // Visual exchange scoreboard (✓ / ✗ / ? / ○) & deciding-question stakes banner
+  renderExchangeTracker(liveRound.activeTurn, liveRound.exchangeLog);
+  const stakes = getStakesInfo(match);
+  const stakesBanner = document.getElementById('stakes-banner');
+  if (stakesBanner) {
+    stakesBanner.className = `stakes-banner ${stakes.mode}`;
+    stakesBanner.textContent = stakes.text;
+  }
+
   renderCategoryDisplay();
   renderQuestionArea();
   renderReadyQueue();
   broadcastState();
+}
+
+function getStakesInfo(match) {
+  if (!match) {
+    return { mode: 'neutral', text: '' };
+  }
+  const activeNum = liveRound.activeTurn === 'A' ? match.playerA : match.playerB;
+  const oppNum = liveRound.activeTurn === 'A' ? match.playerB : match.playerA;
+
+  if (liveRound.frameFirstResult === null) {
+    return {
+      mode: 'neutral',
+      text: `Exchange #${liveRound.frameNumber} • 1st Turn — Both students answer before a winner is decided`,
+    };
+  }
+  if (liveRound.frameFirstResult === 'missed') {
+    return {
+      mode: 'match-point',
+      text: `🏆 MATCH POINT! ${formatStudent(activeNum)} answers correctly to WIN the round — miss to continue!`,
+    };
+  }
+  return {
+    mode: 'do-or-die',
+    text: `🚨 DO OR DIE! ${formatStudent(activeNum)} MUST answer correctly to stay alive — miss and ${formatStudent(oppNum)} wins!`,
+  };
+}
+
+function renderExchangeTracker(activeSide, exchangeLog) {
+  const log =
+    Array.isArray(exchangeLog) && exchangeLog.length > 0
+      ? exchangeLog
+      : [{ frame: 1, a: null, b: null }];
+
+  [
+    { side: 'A', key: 'a', countId: 'score-count-a', dotsId: 'score-dots-a' },
+    { side: 'B', key: 'b', countId: 'score-count-b', dotsId: 'score-dots-b' },
+  ].forEach(({ side, key, countId, dotsId }) => {
+    const countEl = document.getElementById(countId);
+    const dotsEl = document.getElementById(dotsId);
+    if (!countEl || !dotsEl) return;
+
+    const correctCount = log.filter((entry) => entry[key] === 'correct').length;
+    countEl.textContent = `${correctCount} Correct`;
+
+    dotsEl.innerHTML = '';
+    log.forEach((entry, idx) => {
+      const dot = document.createElement('span');
+      const val = entry[key];
+      const isLatest = idx === log.length - 1;
+      if (val === 'correct') {
+        dot.className = 'score-dot correct';
+        dot.textContent = '✓';
+        dot.title = `Exchange #${entry.frame}: Correct`;
+      } else if (val === 'missed') {
+        dot.className = 'score-dot missed';
+        dot.textContent = '✗';
+        dot.title = `Exchange #${entry.frame}: Missed`;
+      } else if (isLatest && activeSide === side) {
+        dot.className = 'score-dot current';
+        dot.textContent = '?';
+        dot.title = `Exchange #${entry.frame}: Answering Now`;
+      } else {
+        dot.className = 'score-dot waiting';
+        dot.textContent = '○';
+        dot.title = `Exchange #${entry.frame}: Waiting`;
+      }
+      dotsEl.appendChild(dot);
+    });
+  });
 }
 
 function renderCategoryDisplay() {

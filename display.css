@@ -498,3 +498,26 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Big Screen Scoreboard Row & Stakes Banner */
+.disp-score-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.disp-score-count {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+.disp-stakes {
+  margin: -4px 0 14px;
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  padding: 10px 22px;
+}

@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
-  <link rel="stylesheet" href="display.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="display.css?v=21" />
 </head>
 <body class="display-body">
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
@@ -28,6 +28,10 @@
         <div class="disp-player-meta">
           <span class="disp-name" id="disp-name-a">Student 16</span>
           <span class="disp-sub" id="disp-sub-a">0W–0L • 🍎 Ready</span>
+          <div class="disp-score-row">
+            <span class="disp-score-count" id="disp-count-a">0 Correct</span>
+            <div class="tracker-dots" id="disp-dots-a"></div>
+          </div>
         </div>
       </div>
 
@@ -41,9 +45,18 @@
         <div class="disp-player-meta">
           <span class="disp-name" id="disp-name-b">Student 17</span>
           <span class="disp-sub" id="disp-sub-b">0W–0L • 🍎 Ready</span>
+          <div class="disp-score-row">
+            <span class="disp-score-count" id="disp-count-b">0 Correct</span>
+            <div class="tracker-dots" id="disp-dots-b"></div>
+          </div>
         </div>
       </div>
     </header>
+
+    <!-- Big Screen Deciding-Question Stakes Banner -->
+    <div id="disp-stakes-banner" class="stakes-banner disp-stakes neutral">
+      Exchange #1 • 1st Turn — Both students answer before a winner is decided
+    </div>
 
     <!-- STAGE A: WHEEL & CATEGORY VIEW -->
     <main id="disp-wheel-stage" class="disp-stage">
@@ -198,6 +211,6 @@
     <button id="btn-disp-fullscreen" class="disp-ctrl-btn" title="Toggle Fullscreen">⛶ Fullscreen</button>
   </div>
 
-  <script type="module" src="js/display.js?v=20"></script>
+  <script type="module" src="js/display.js?v=21"></script>
 </body>
 </html>
