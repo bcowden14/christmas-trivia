@@ -17,7 +17,7 @@ import {
 } from './bracket.js?v=18';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=19';
 import { CategoryWheel } from './wheel.js?v=16';
-import { sound, FUNNY_MISS_MODES } from './sound.js?v=14';
+import { sound, FUNNY_MISS_MODES } from './sound.js?v=20';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
 const CATEGORIES_VERSION = 3;
@@ -42,7 +42,7 @@ let liveRound = {
   selectedCategory: null,
   currentQuestion: null,
   shuffledChoices: [],
-  mcState: 'idle', // 'idle' | 'animating' | 'revealed'
+  mcState: 'idle', // 'idle' | 'animating' | 'suspense' | 'revealed'
   selectedChoiceIndex: null,
   answerVisible: false,
   lastCompletedMatchId: null,
@@ -59,6 +59,7 @@ let liveRound = {
 };
 
 let mcScanInterval = null;
+let mcSuspenseTimeout = null;
 let mcRevealTimeout = null;
 let turnTimerInterval = null;
 let syncChannel = null;
@@ -856,6 +857,10 @@ function clearMcTimers() {
     clearInterval(mcScanInterval);
     mcScanInterval = null;
   }
+  if (mcSuspenseTimeout) {
+    clearTimeout(mcSuspenseTimeout);
+    mcSuspenseTimeout = null;
+  }
   if (mcRevealTimeout) {
     clearTimeout(mcRevealTimeout);
     mcRevealTimeout = null;
@@ -949,7 +954,7 @@ function handleChoiceClick(index) {
   clearMcTimers();
   stopTurnTimer();
 
-  // If teacher clicks a choice directly, show it on Big Screen too
+  // Phase 1 (0.0s - 1.85s): Lock in choice + spotlight scan across A -> B -> C -> D!
   liveRound.turnStarted = true;
   liveRound.mcState = 'animating';
   liveRound.selectedChoiceIndex = index;
@@ -957,16 +962,27 @@ function handleChoiceClick(index) {
   renderMcChoices();
   broadcastState();
 
-  // Play suspense drumroll while spotlight scans across A -> B -> C -> D!
-  sound.playDrumroll(1050);
+  sound.playDrumroll(2650);
 
   const buttons = Array.from(document.querySelectorAll('#mc-choices .mc-choice-btn'));
   let scanIdx = index;
   mcScanInterval = setInterval(() => {
     buttons.forEach((b, i) => b.classList.toggle('mc-scanning', i === scanIdx));
     scanIdx = (scanIdx + 1) % buttons.length;
-  }, 95);
+  }, 110);
 
+  // Phase 2 (1.85s - 2.75s): Freeze on the student's chosen answer with dramatic golden heartbeat!
+  mcSuspenseTimeout = setTimeout(() => {
+    if (mcScanInterval) {
+      clearInterval(mcScanInterval);
+      mcScanInterval = null;
+    }
+    liveRound.mcState = 'suspense';
+    renderMcChoices();
+    broadcastState();
+  }, 1850);
+
+  // Phase 3 (2.75s): THE BIG REVEAL!
   mcRevealTimeout = setTimeout(() => {
     clearMcTimers();
     liveRound.mcState = 'revealed';
@@ -983,7 +999,7 @@ function handleChoiceClick(index) {
 
     renderQuestionArea();
     broadcastState();
-  }, 1150);
+  }, 2750);
 }
 
 function handleCorrectAnswer(opts = {}) {
@@ -1536,7 +1552,18 @@ function renderMcChoices(activeNum) {
     let badgeText = '';
     if (liveRound.mcState === 'animating') {
       btn.disabled = true;
-      if (isSelected) btn.classList.add('mc-selected');
+      if (isSelected) {
+        btn.classList.add('mc-selected');
+        badgeText = '🔒';
+      }
+    } else if (liveRound.mcState === 'suspense') {
+      btn.disabled = true;
+      if (isSelected) {
+        btn.classList.add('mc-heartbeat');
+        badgeText = '🥁';
+      } else {
+        btn.classList.add('mc-dimmed');
+      }
     } else if (liveRound.mcState === 'revealed') {
       btn.disabled = true;
       if (isCorrectChoice) {
@@ -1573,13 +1600,23 @@ function renderMcChoices(activeNum) {
   });
 
   // Update the outcome bar right below the 4 choices
-  if (liveRound.mcState === 'revealed' && liveRound.selectedChoiceIndex != null) {
+  if (liveRound.mcState === 'animating' || liveRound.mcState === 'suspense') {
+    const pickedLetter = liveRound.selectedChoiceIndex != null ? letters[liveRound.selectedChoiceIndex] : '';
+    resultBar.classList.remove('hidden', 'is-correct', 'is-wrong');
+    resultBar.classList.add('is-suspense');
+    resultMsg.textContent =
+      liveRound.mcState === 'animating'
+        ? `🔒 Final answer ${pickedLetter} locked in… drumroll please!`
+        : `🥁 Moment of truth… is ${pickedLetter} right?!`;
+    continueBtn.classList.add('hidden');
+  } else if (liveRound.mcState === 'revealed' && liveRound.selectedChoiceIndex != null) {
+    continueBtn.classList.remove('hidden');
     const picked = choices[liveRound.selectedChoiceIndex];
     const isCorrect = picked === correctText;
     const correctIdx = choices.indexOf(correctText);
     const correctLetter = correctIdx >= 0 ? letters[correctIdx] : '';
 
-    resultBar.classList.remove('hidden', 'is-correct', 'is-wrong');
+    resultBar.classList.remove('hidden', 'is-correct', 'is-wrong', 'is-suspense');
     resultBar.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
 
     const playerLabel = activeNum != null ? formatStudent(activeNum) : 'Student';
@@ -1609,11 +1646,13 @@ function renderMcChoices(activeNum) {
     }
   } else {
     resultBar.classList.add('hidden');
+    resultBar.classList.remove('is-suspense');
   }
 }
 
 // ==================== Dramatic Answer Reveal Modal ====================
 let revealTimer = null;
+let revealTurboTimer = null;
 
 function openAnswerRevealModal() {
   if (!liveRound.currentQuestion || !liveRound.matchId) return;
@@ -1625,6 +1664,7 @@ function openAnswerRevealModal() {
   const modal = document.getElementById('answer-reveal-modal');
   const card = modal.querySelector('.reveal-modal-card');
   const suspense = document.getElementById('reveal-suspense');
+  const suspenseText = suspense.querySelector('.suspense-text');
   const answerStage = document.getElementById('reveal-answer-stage');
   const confetti = document.getElementById('reveal-confetti');
 
@@ -1636,15 +1676,18 @@ function openAnswerRevealModal() {
   document.getElementById('reveal-answer-text').textContent = liveRound.currentQuestion.a;
   document.getElementById('reveal-player-name').textContent = formatStudent(activeNum);
 
-  // Reset to Phase 1 (shaking gift box + drumroll)
+  // Reset to Phase 1 (shaking gift box + escalating 2.6s drumroll)
   clearTimeout(revealTimer);
+  clearTimeout(revealTurboTimer);
   card.classList.remove('revealed');
-  suspense.classList.remove('hidden');
+  suspense.classList.remove('hidden', 'turbo');
+  if (suspenseText) suspenseText.textContent = '🥁 Drumroll please… unwrapping the answer!';
   answerStage.classList.add('hidden');
   confetti.innerHTML = '';
 
   liveRound.overlayReveal = {
     phase: 'suspense',
+    turbo: false,
     categoryLabel: catLabel,
     question: liveRound.currentQuestion.q,
     answer: liveRound.currentQuestion.a,
@@ -1652,23 +1695,37 @@ function openAnswerRevealModal() {
   broadcastState();
 
   modal.classList.remove('hidden');
-  sound.playDrumroll(1100);
+  sound.playDrumroll(2550);
+
+  // Mid-way climax escalation: turbo-shake gift box!
+  revealTurboTimer = setTimeout(() => {
+    suspense.classList.add('turbo');
+    if (suspenseText) suspenseText.textContent = '✨ Almost unwrapped… get ready! ✨';
+    if (liveRound.overlayReveal) {
+      liveRound.overlayReveal.turbo = true;
+      broadcastState();
+    }
+  }, 1500);
 
   revealTimer = setTimeout(() => {
     finishAnswerReveal();
-  }, 1150);
+  }, 2700);
 }
 
 function triggerImmediateReveal() {
   if (revealTimer) {
     clearTimeout(revealTimer);
+    clearTimeout(revealTurboTimer);
     revealTimer = null;
+    revealTurboTimer = null;
     finishAnswerReveal();
   }
 }
 
 function finishAnswerReveal() {
+  clearTimeout(revealTurboTimer);
   revealTimer = null;
+  revealTurboTimer = null;
   const modal = document.getElementById('answer-reveal-modal');
   if (modal.classList.contains('hidden')) return;
 
@@ -1677,6 +1734,7 @@ function finishAnswerReveal() {
   const answerStage = document.getElementById('reveal-answer-stage');
 
   suspense.classList.add('hidden');
+  suspense.classList.remove('turbo');
   answerStage.classList.remove('hidden');
   card.classList.add('revealed');
 
@@ -1698,27 +1756,29 @@ function spawnRevealConfetti() {
   container.innerHTML = '';
 
   const icons = ['✨', '❄️', '⭐', '🎄', '🔔', '🎁', '🌟'];
-  const count = 24;
+  const count = 36;
   for (let i = 0; i < count; i++) {
     const el = document.createElement('span');
     el.className = 'confetti-piece';
     el.textContent = icons[i % icons.length];
     const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
-    const dist = 130 + Math.random() * 190;
+    const dist = 140 + Math.random() * 210;
     const tx = Math.round(Math.cos(angle) * dist);
     const ty = Math.round(Math.sin(angle) * dist);
     const rot = Math.round((Math.random() - 0.5) * 540);
     el.style.setProperty('--tx', `${tx}px`);
     el.style.setProperty('--ty', `${ty}px`);
     el.style.setProperty('--rot', `${rot}deg`);
-    el.style.animationDelay = `${(Math.random() * 0.12).toFixed(2)}s`;
+    el.style.animationDelay = `${(Math.random() * 0.14).toFixed(2)}s`;
     container.appendChild(el);
   }
 }
 
 function closeAnswerRevealModal() {
   clearTimeout(revealTimer);
+  clearTimeout(revealTurboTimer);
   revealTimer = null;
+  revealTurboTimer = null;
   liveRound.overlayReveal = null;
   document.getElementById('answer-reveal-modal').classList.add('hidden');
   broadcastState();

@@ -476,36 +476,65 @@ class SoundManager {
     });
   }
 
-  /** Building suspense drumroll before revealing the trivia answer */
-  playDrumroll(durationMs = 1050) {
+  /** Escalating suspense drumroll + rising orchestral tension swell before revealing an answer */
+  playDrumroll(durationMs = 2550) {
     const ctx = this.ensureContext();
     if (!ctx) return;
 
     const now = ctx.currentTime;
     const totalSec = durationMs / 1000;
-    const hits = 14;
 
+    // 1. Accelerating snare + timpani drumroll (starts steady, speeds up and crescendos!)
+    const hits = Math.max(18, Math.round(totalSec * 14));
     for (let i = 0; i < hits; i++) {
-      const progress = i / hits;
-      const t = now + progress * totalSec;
-      const vol = 0.035 + progress * 0.11; // crescendo!
+      const linear = i / hits;
+      // Ease-in curve bunches hits closer together near the climax
+      const t = now + Math.pow(linear, 0.82) * (totalSec * 0.94);
+      const vol = 0.03 + Math.pow(linear, 1.35) * 0.14;
 
-      // Snare-like filtered noise tap
-      this.playNoiseBurst(ctx, t, 0.055, 1100 + progress * 700, 'bandpass', vol, 2.2);
+      // Crisp snare tap
+      this.playNoiseBurst(ctx, t, 0.055, 1000 + linear * 1200, 'bandpass', vol, 2.0);
 
-      // Subtle low timpani body
+      // Warm timpani pulse
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(120 + progress * 45, t);
-      osc.frequency.exponentialRampToValueAtTime(75, t + 0.055);
-      gain.gain.setValueAtTime(vol * 0.9, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      osc.frequency.setValueAtTime(110 + linear * 65, t);
+      osc.frequency.exponentialRampToValueAtTime(70, t + 0.055);
+      gain.gain.setValueAtTime(vol * 0.95, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.062);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(t);
-      osc.stop(t + 0.065);
+      osc.stop(t + 0.068);
     }
+
+    // 2. Rising dramatic tension swell underneath (game-show suspense!)
+    const swellNotes = [146.83, 220.0, 293.66]; // D3, A3, D4
+    swellNotes.forEach((baseFreq, idx) => {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+      osc.frequency.setValueAtTime(baseFreq, now);
+      // Subtle upward tension bend into the climax
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.122, now + totalSec * 0.94); // up a whole step!
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(260, now);
+      filter.frequency.exponentialRampToValueAtTime(1750, now + totalSec * 0.94);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(idx === 0 ? 0.055 : 0.04, now + totalSec * 0.88);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + totalSec);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + totalSec + 0.04);
+    });
   }
 
   /** Dramatic bright game-show "TA-DA!" chord + sleigh bell burst on answer reveal */

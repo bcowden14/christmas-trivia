@@ -331,7 +331,17 @@ function renderQuestionStage(state) {
     let badgeText = '';
 
     if (state.mcState === 'animating') {
-      if (isSelected) card.classList.add('mc-selected');
+      if (isSelected) {
+        card.classList.add('mc-selected');
+        badgeText = '🔒';
+      }
+    } else if (state.mcState === 'suspense') {
+      if (isSelected) {
+        card.classList.add('mc-heartbeat');
+        badgeText = '🥁';
+      } else {
+        card.classList.add('mc-dimmed');
+      }
     } else if (state.mcState === 'revealed') {
       if (isCorrectChoice) {
         card.classList.add('mc-correct');
@@ -373,28 +383,62 @@ function renderQuestionStage(state) {
     scanInterval = setInterval(() => {
       cards.forEach((c, i) => c.classList.toggle('mc-scanning', i === scanIdx));
       scanIdx = (scanIdx + 1) % cards.length;
-    }, 95);
+    }, 110);
   }
 
   // Outcome banner
   const banner = document.getElementById('disp-outcome-banner');
-  if (state.mcState === 'revealed' && state.selectedChoiceIndex != null) {
+  if (state.mcState === 'animating' || state.mcState === 'suspense') {
+    const pickedLetter = state.selectedChoiceIndex != null ? letters[state.selectedChoiceIndex] : '';
+    banner.classList.remove('hidden', 'is-correct', 'is-wrong');
+    banner.classList.add('is-suspense');
+    banner.textContent =
+      state.mcState === 'animating'
+        ? `🔒 Final answer ${pickedLetter} locked in… drumroll please!`
+        : `🥁 Moment of truth… is ${pickedLetter} right?!`;
+  } else if (state.mcState === 'revealed' && state.selectedChoiceIndex != null) {
     const picked = choices[state.selectedChoiceIndex];
     const isCorrect = picked === correctText;
     const correctIdx = choices.indexOf(correctText);
     const correctLetter = correctIdx >= 0 ? letters[correctIdx] : '';
 
-    banner.classList.remove('hidden', 'is-correct', 'is-wrong');
+    banner.classList.remove('hidden', 'is-correct', 'is-wrong', 'is-suspense');
     banner.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
     banner.textContent = isCorrect
       ? `🎉 CORRECT! ${state.activeStudentLabel} nailed it!`
       : `😅 MISSED! The correct answer was ${correctLetter}: ${correctText}`;
   } else if (secs <= 0 && state.mcState === 'idle') {
-    banner.classList.remove('hidden', 'is-correct');
+    banner.classList.remove('hidden', 'is-correct', 'is-suspense');
     banner.classList.add('is-wrong');
     banner.textContent = "⏰ TIME'S UP!";
   } else {
     banner.classList.add('hidden');
+    banner.classList.remove('is-suspense');
+  }
+}
+
+let lastDispRevealPhase = null;
+
+function spawnDisplayConfetti() {
+  const container = document.getElementById('disp-reveal-confetti');
+  if (!container) return;
+  container.innerHTML = '';
+  const icons = ['✨', '❄️', '⭐', '🎄', '🔔', '🎁', '🌟'];
+  const count = 36;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    el.className = 'confetti-piece';
+    el.textContent = icons[i % icons.length];
+    const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+    const dist = 160 + Math.random() * 240;
+    const tx = Math.round(Math.cos(angle) * dist);
+    const ty = Math.round(Math.sin(angle) * dist);
+    const rot = Math.round((Math.random() - 0.5) * 540);
+    el.style.setProperty('--tx', `${tx}px`);
+    el.style.setProperty('--ty', `${ty}px`);
+    el.style.setProperty('--rot', `${rot}deg`);
+    el.style.animationDelay = `${(Math.random() * 0.14).toFixed(2)}s`;
+    container.appendChild(el);
   }
 }
 
@@ -402,6 +446,7 @@ function hideAllOverlays() {
   document.getElementById('disp-lifeline-modal').classList.add('hidden');
   document.getElementById('disp-reveal-modal').classList.add('hidden');
   document.getElementById('disp-result-modal').classList.add('hidden');
+  lastDispRevealPhase = null;
 }
 
 function renderOverlays(state) {
@@ -433,15 +478,28 @@ function renderOverlays(state) {
   if (state.overlays?.reveal) {
     const R = state.overlays.reveal;
     const card = revealModal.querySelector('.reveal-modal-card');
+    const suspenseEl = document.getElementById('disp-reveal-suspense');
+    const suspenseText = suspenseEl?.querySelector('.suspense-text');
     document.getElementById('disp-reveal-cat').textContent = R.categoryLabel;
     document.getElementById('disp-reveal-q').textContent = R.question;
     document.getElementById('disp-reveal-answer-text').textContent = R.answer;
-    document.getElementById('disp-reveal-suspense').classList.toggle('hidden', R.phase === 'revealed');
+    suspenseEl.classList.toggle('hidden', R.phase === 'revealed');
+    suspenseEl.classList.toggle('turbo', Boolean(R.turbo) && R.phase !== 'revealed');
+    if (suspenseText) {
+      suspenseText.textContent = R.turbo
+        ? '✨ Almost unwrapped… get ready! ✨'
+        : '🥁 Drumroll please… unwrapping the answer!';
+    }
     document.getElementById('disp-reveal-answer-stage').classList.toggle('hidden', R.phase !== 'revealed');
     card.classList.toggle('revealed', R.phase === 'revealed');
+    if (R.phase === 'revealed' && lastDispRevealPhase !== 'revealed') {
+      spawnDisplayConfetti();
+    }
+    lastDispRevealPhase = R.phase;
     revealModal.classList.remove('hidden');
   } else {
     revealModal.classList.add('hidden');
+    lastDispRevealPhase = null;
   }
 
   // 3. Round Result overlay
