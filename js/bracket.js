@@ -1,18 +1,18 @@
 /**
- * Dynamic N-Player Double Elimination Bracket Engine (4 to 32 Students — ZERO Play-Ins!)
+ * Dynamic N-Player Single & Double Elimination Bracket Engine (4 to 32 Students — ZERO Play-Ins!)
  *
  * Guarantees for ANY participant count N (4..32):
  * - ZERO play-ins: Round 1 immediately pairs Math.floor(N / 2) matches
  *   (all N students play in Round 1 when N is even; N-1 play when N is odd).
- * - Exactly (N - 1) Winners Bracket matches, (N - 2) Losers Bracket matches,
- *   and 1-2 Grand Finals matches (total 2N - 2, or 2N - 1 with Bracket Reset).
- * - Automatically interleaves Losers Bracket rounds between Winners Bracket rounds
- *   so all available Losers matches complete BEFORE Quarterfinals, Semifinals, and Finals!
+ * - Single Elimination: Exactly (N - 1) total matches down to Championship Final (1 loss = out).
+ * - Double Elimination: Exactly (N - 1) Winners Bracket matches, (N - 2) Losers Bracket matches,
+ *   and 1-2 Grand Finals matches (total 2N - 2, or 2N - 1 with Bracket Reset), with Losers
+ *   rounds automatically interleaved before Quarterfinals, Semifinals, and Finals.
  */
 
-function getWinnersRoundName(remainingAfterOrCount, roundIdx, totalWbRounds, playersInRound) {
+function getWinnersRoundName(remainingAfterOrCount, roundIdx, totalWbRounds, playersInRound, format = 'double') {
   if (roundIdx === 1) return 'Round 1';
-  if (roundIdx === totalWbRounds) return 'Winners Final';
+  if (roundIdx === totalWbRounds) return format === 'single' ? 'Championship Final' : 'Winners Final';
   if (roundIdx === totalWbRounds - 1) return 'Semifinals';
   if (roundIdx === totalWbRounds - 2 && playersInRound === 8) return 'Quarterfinals';
   if (roundIdx === totalWbRounds - 3 && playersInRound === 16) return 'Round of 16';
@@ -27,9 +27,10 @@ function getLosersRoundName(lbRoundIdx, totalLbRounds, matchesInRound) {
 }
 
 /**
- * Generate the complete bracket definition + interleaved playOrder for N students (4..32).
+ * Generate a Single or Double Elimination bracket + playOrder for N students (4..32).
  */
-export function generateDoubleEliminationBracket(rawCount = 20) {
+export function generateBracket(rawCount = 20, rawFormat = 'double') {
+  const format = rawFormat === 'single' ? 'single' : 'double';
   const N = Math.max(4, Math.min(32, Math.floor(Number(rawCount) || 20)));
   const matches = [];
   const matchById = {};
@@ -41,7 +42,7 @@ export function generateDoubleEliminationBracket(rawCount = 20) {
     return m;
   };
 
-  // ==================== 1. BUILD WINNERS BRACKET (ZERO PLAY-INS) ====================
+  // ==================== 1. BUILD MAIN / WINNERS BRACKET (ZERO PLAY-INS) ====================
   // Start with seeds 1..N. Pair Round 1 with standard top-vs-bottom seeding: (1 vs N), (2 vs N-1), ...
   let wbPool = Array.from({ length: N }, (_, i) => ({ type: 'seed', seed: i + 1 }));
   const wbRounds = []; // array of arrays of match objects
@@ -62,6 +63,7 @@ export function generateDoubleEliminationBracket(rawCount = 20) {
     const byesCount = K - matchesToPlay * 2;
     const roundMatches = [];
     const nextWbPool = [];
+    const idPrefix = format === 'single' ? 'R' : 'W';
 
     if (wbRoundNum === 1) {
       // Top seed gets the single odd bye if N is odd; everyone else plays in Round 1!
@@ -72,7 +74,7 @@ export function generateDoubleEliminationBracket(rawCount = 20) {
       for (let i = 0; i < matchesToPlay; i++) {
         const slotA = playing[i];
         const slotB = playing[playing.length - 1 - i];
-        const id = `W1-${i + 1}`;
+        const id = `${idPrefix}1-${i + 1}`;
         const m = registerMatch({
           id,
           bracket: 'winners',
@@ -95,7 +97,7 @@ export function generateDoubleEliminationBracket(rawCount = 20) {
       for (let i = 0; i < matchesToPlay; i++) {
         const slotA = playing[i * 2];
         const slotB = playing[i * 2 + 1];
-        const id = `W${wbRoundNum}-${i + 1}`;
+        const id = `${idPrefix}${wbRoundNum}-${i + 1}`;
         const m = registerMatch({
           id,
           bracket: 'winners',
@@ -116,16 +118,48 @@ export function generateDoubleEliminationBracket(rawCount = 20) {
     wbRoundNum += 1;
   }
 
-  // Assign friendly Winners Round names (Round 1, Quarterfinals, Semifinals, Winners Final)
+  // Assign friendly round names (Round 1, Quarterfinals, Semifinals, Winners Final / Championship Final)
   const totalWbRounds = wbRounds.length;
   for (const r of wbRounds) {
-    const name = getWinnersRoundName(r.matches.length, r.round, totalWbRounds, r.playersInRound);
+    const name = getWinnersRoundName(r.matches.length, r.round, totalWbRounds, r.playersInRound, format);
     for (const m of r.matches) {
       m.roundName = name;
     }
   }
 
-  // ==================== 2. BUILD INTERLEAVED LOSERS BRACKET ====================
+  // ==================== SINGLE ELIMINATION FINISH ====================
+  if (format === 'single') {
+    for (const r of wbRounds) {
+      for (const m of r.matches) {
+        playOrder.push(m.id);
+      }
+    }
+
+    // Wire winnerTo back-pointers
+    for (const m of matches) {
+      for (const [slotKey, slotDef] of [['A', m.slotA], ['B', m.slotB]]) {
+        if (slotDef && slotDef.type === 'winnerOf' && matchById[slotDef.matchId]) {
+          matchById[slotDef.matchId].winnerTo = { matchId: m.id, slot: slotKey };
+        }
+      }
+    }
+
+    const finalMatchId = wbRounds[wbRounds.length - 1].matches[0].id;
+    return {
+      format: 'single',
+      playerCount: N,
+      finalMatchId,
+      matches,
+      playOrder,
+      wbRounds: wbRounds.map((r) => ({
+        round: r.round,
+        title: `${r.matches[0].roundName} (${r.matches.length})`,
+      })),
+      lbRounds: [],
+    };
+  }
+
+  // ==================== 2. BUILD INTERLEAVED LOSERS BRACKET (DOUBLE ELIMINATION) ====================
   // After each Winners round, drop its losers into `lbPool` and play all available
   // Losers rounds BEFORE advancing to the next Winners round (Quarterfinals, Semifinals, Finals)!
   let lbPool = [];
@@ -147,10 +181,6 @@ export function generateDoubleEliminationBracket(rawCount = 20) {
     const isLastWbRound = rIdx === wbRounds.length - 1;
     const nextWbMatchCount = isLastWbRound ? 1 : wbRounds[rIdx + 1].matches.length;
 
-    // Reduce lbPool before the next Winners round:
-    // - After Winners Final: reduce all the way to 1 (Losers Champion)
-    // - Before a power-of-2 Winners round (e.g. QF=4, SF=2, WF=1): reduce lbPool down to <= nextWbMatchCount
-    // - Before a trim round (e.g. W2=2 before QF=4): reduce lbPool down to a clean power of 2 <= nextRoundTarget
     const targetSize = isLastWbRound
       ? 1
       : Math.max(1, nextWbMatchCount);
@@ -244,7 +274,9 @@ export function generateDoubleEliminationBracket(rawCount = 20) {
   }
 
   return {
+    format: 'double',
     playerCount: N,
+    finalMatchId: 'GF-1',
     matches,
     playOrder,
     wbRounds: wbRounds.map((r) => ({
@@ -256,6 +288,14 @@ export function generateDoubleEliminationBracket(rawCount = 20) {
       title: `${r.matches[0].roundName} (${r.matches.length})`,
     })),
   };
+}
+
+export function generateDoubleEliminationBracket(rawCount = 20) {
+  return generateBracket(rawCount, 'double');
+}
+
+export function generateSingleEliminationBracket(rawCount = 20) {
+  return generateBracket(rawCount, 'single');
 }
 
 /**
@@ -275,11 +315,12 @@ export function createDefaultStudents(count = 20, existingStudents = []) {
 }
 
 /**
- * Create fresh tournament state for `students.length` participants.
+ * Create fresh tournament state for `students.length` participants in 'single' or 'double' elimination.
  */
-export function createInitialTournamentState(students = createDefaultStudents(20)) {
+export function createInitialTournamentState(students = createDefaultStudents(20), format = 'double') {
   const N = students.length;
-  const generated = generateDoubleEliminationBracket(N);
+  const normalizedFormat = format === 'single' ? 'single' : 'double';
+  const generated = generateBracket(N, normalizedFormat);
   const matches = {};
 
   for (const def of generated.matches) {
@@ -296,7 +337,9 @@ export function createInitialTournamentState(students = createDefaultStudents(20
   }
 
   const state = {
+    format: normalizedFormat,
     playerCount: N,
+    finalMatchId: generated.finalMatchId,
     students,
     matches,
     playOrder: generated.playOrder,
@@ -346,13 +389,21 @@ export function recomputeStatuses(state) {
     }
   }
 
-  // Handle Grand Finals & Reset logic
+  // Handle Championship / Grand Finals logic
+  const isSingle = state.format === 'single';
   const gf1 = matches['GF-1'];
   const gf2 = matches['GF-2'];
   state.champion = null;
   state.runnerUp = null;
 
-  if (gf1 && gf2) {
+  if (isSingle) {
+    const finalId = state.finalMatchId || orderedIds[orderedIds.length - 1];
+    const finalMatch = finalId ? matches[finalId] : null;
+    if (finalMatch && finalMatch.winner != null) {
+      state.champion = finalMatch.winner;
+      state.runnerUp = finalMatch.loser;
+    }
+  } else if (gf1 && gf2) {
     if (gf1.winner != null) {
       const wbChamp = gf1.playerA;
       if (gf1.winner === wbChamp) {
@@ -383,7 +434,7 @@ export function recomputeStatuses(state) {
   for (const id of orderedIds) {
     const m = matches[id];
     if (!m) continue;
-    if (id === 'GF-2' && gf1 && gf1.winner != null && gf1.winner === gf1.playerA) {
+    if (!isSingle && id === 'GF-2' && gf1 && gf1.winner != null && gf1.winner === gf1.playerA) {
       m.status = 'skipped';
       continue;
     }
@@ -468,6 +519,7 @@ export function getNextReadyMatch(state) {
  * Compute losses and status for each student #1-#N.
  */
 export function getStudentStats(state) {
+  const isSingle = state.format === 'single';
   const stats = {};
   for (const s of state.students) {
     stats[s.number] = {
@@ -488,9 +540,9 @@ export function getStudentStats(state) {
   for (const s of Object.values(stats)) {
     if (state.champion === s.number) {
       s.status = 'champion';
-    } else if (s.losses >= 2) {
+    } else if (isSingle ? s.losses >= 1 : s.losses >= 2) {
       s.status = 'eliminated';
-    } else if (s.losses === 1) {
+    } else if (!isSingle && s.losses === 1) {
       s.status = 'losers';
     } else {
       s.status = 'winners';
@@ -516,10 +568,16 @@ export function getSlotLabel(slot) {
  */
 export function getTournamentProgress(state) {
   const N = state.students?.length || state.playerCount || 20;
+  const isSingle = state.format === 'single';
   const all = Object.values(state.matches);
-  const gf2Skipped = state.matches['GF-2']?.status === 'skipped';
-  const baseTotal = 2 * N - 2;
-  const totalMatches = gf2Skipped ? baseTotal : (state.matches['GF-2']?.playerA ? baseTotal + 1 : baseTotal);
+  let totalMatches;
+  if (isSingle) {
+    totalMatches = N - 1;
+  } else {
+    const gf2Skipped = state.matches['GF-2']?.status === 'skipped';
+    const baseTotal = 2 * N - 2;
+    totalMatches = gf2Skipped ? baseTotal : (state.matches['GF-2']?.playerA ? baseTotal + 1 : baseTotal);
+  }
   const completedMatches = all.filter((m) => m.status === 'completed').length;
   const stats = getStudentStats(state);
   const remainingPlayers = Object.values(stats).filter((s) => s.status !== 'eliminated').length;

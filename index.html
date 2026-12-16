@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body>
   <!-- Subtle falling snow backdrop -->
@@ -277,8 +277,8 @@
         <!-- Winners Bracket Section -->
         <div id="section-winners" class="bracket-section">
           <div class="section-heading">
-            <h2>🌟 Winners Bracket</h2>
-            <p>Undefeated students • A loss here sends you to the Losers Bracket</p>
+            <h2 id="winners-section-title">🌟 Winners Bracket</h2>
+            <p id="winners-section-sub">Undefeated students • A loss here sends you to the Losers Bracket</p>
           </div>
           <div id="winners-rounds" class="rounds-grid"></div>
         </div>
@@ -321,10 +321,14 @@
 
           <div class="player-count-bar">
             <label for="select-player-count" class="player-count-label">
-              👥 Number of Students Playing (No Play-Ins):
+              👥 Tournament Settings (No Play-Ins):
             </label>
             <div class="player-count-controls">
-              <select id="select-player-count" class="player-count-select"></select>
+              <select id="select-player-count" class="player-count-select" aria-label="Number of students playing"></select>
+              <select id="select-tournament-format" class="player-count-select" aria-label="Elimination format">
+                <option value="double">Double Elimination (2 Losses = Out)</option>
+                <option value="single">Single Elimination (1 Loss = Out)</option>
+              </select>
               <button id="btn-apply-player-count" class="btn btn-sm btn-evergreen">🎄 Build Bracket</button>
             </div>
           </div>
@@ -526,6 +530,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=21"></script>
+  <script type="module" src="js/app.js?v=22"></script>
 </body>
 </html>

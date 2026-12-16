@@ -14,7 +14,7 @@ import {
   getSlotLabel,
   getTournamentProgress,
   recomputeStatuses,
-} from './bracket.js?v=18';
+} from './bracket.js?v=22';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=19';
 import { CategoryWheel } from './wheel.js?v=16';
 import { sound, FUNNY_MISS_MODES } from './sound.js?v=20';
@@ -269,10 +269,17 @@ function loadMatchIntoStage(matchId, opts = {}) {
   liveRound.overlayResult = null;
   renderStage();
 
-  // Automatically play the 2.8s dramatic Elimination Intro for Losers Bracket & Grand Finals matches!
+  // Automatically play the 2.8s dramatic Elimination Intro for Losers/Finals (Double) or Semifinals/Final (Single)!
   if (!opts.skipIntro && matchId) {
-    const m = appData.tournament.matches[matchId];
-    if (m && (m.bracket === 'losers' || m.bracket === 'finals')) {
+    const t = appData.tournament;
+    const m = t.matches[matchId];
+    const isSingle = t.format === 'single';
+    if (
+      m &&
+      (isSingle
+        ? m.id === t.finalMatchId || m.roundName === 'Semifinals'
+        : m.bracket === 'losers' || m.bracket === 'finals')
+    ) {
       triggerEliminationIntro(m);
     }
   }
@@ -501,42 +508,56 @@ function initSoundboardUI() {
 
 function initPlayerCountUI() {
   const select = document.getElementById('select-player-count');
-  if (!select) return;
-  select.innerHTML = '';
-  for (let n = 4; n <= 32; n++) {
-    const opt = document.createElement('option');
-    opt.value = String(n);
-    opt.textContent = `${n} Students`;
-    select.appendChild(opt);
+  if (select) {
+    select.innerHTML = '';
+    for (let n = 4; n <= 32; n++) {
+      const opt = document.createElement('option');
+      opt.value = String(n);
+      opt.textContent = `${n} Students`;
+      select.appendChild(opt);
+    }
+    select.value = String(appData.tournament.students.length || 20);
   }
-  select.value = String(appData.tournament.students.length || 20);
+
+  const formatSelect = document.getElementById('select-tournament-format');
+  if (formatSelect) {
+    formatSelect.value = appData.tournament.format === 'single' ? 'single' : 'double';
+  }
 }
 
 function handleApplyPlayerCount() {
   const select = document.getElementById('select-player-count');
+  const formatSelect = document.getElementById('select-tournament-format');
   if (!select) return;
-  const newCount = Math.max(4, Math.min(32, parseInt(select.value, 10) || 20));
-  const currentCount = appData.tournament.students.length;
 
-  if (appData.tournament.history.length > 0 || newCount !== currentCount) {
-    if (appData.tournament.history.length > 0) {
-      const ok = window.confirm(
-        `Build a fresh ${newCount}-student double-elimination bracket (zero play-ins)? Current match progress will be reset, and student names #1–#${Math.min(newCount, currentCount)} will be kept.`
-      );
-      if (!ok) {
-        select.value = String(currentCount);
-        return;
-      }
+  const newCount = Math.max(4, Math.min(32, parseInt(select.value, 10) || 20));
+  const newFormat = formatSelect?.value === 'single' ? 'single' : 'double';
+  const currentCount = appData.tournament.students.length;
+  const currentFormat = appData.tournament.format === 'single' ? 'single' : 'double';
+  const formatLabel = newFormat === 'single' ? 'single-elimination' : 'double-elimination';
+
+  if (appData.tournament.history.length > 0) {
+    const ok = window.confirm(
+      `Build a fresh ${newCount}-student ${formatLabel} bracket (zero play-ins)? Current match progress will be reset, and student names #1–#${Math.min(newCount, currentCount)} will be kept.`
+    );
+    if (!ok) {
+      select.value = String(currentCount);
+      if (formatSelect) formatSelect.value = currentFormat;
+      return;
     }
   }
 
   const nextStudents = createDefaultStudents(newCount, appData.tournament.students);
-  appData.tournament = createInitialTournamentState(nextStudents);
+  appData.tournament = createInitialTournamentState(nextStudents, newFormat);
   appData.teacherLifelineUsed = [];
+  currentBracketFilter = 'all';
+  document.querySelectorAll('.filter-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.filter === 'all');
+  });
   saveState();
   selectInitialMatch();
   renderAll();
-  showToast(`🎄 Built a ${newCount}-student double-elimination bracket (zero play-ins)!`);
+  showToast(`🎄 Built a ${newCount}-student ${formatLabel} bracket (zero play-ins)!`);
 }
 
 function switchView(viewName) {
@@ -631,7 +652,10 @@ let elimOverlayTimer = null;
 function triggerEliminationIntro(match, isPreview = false) {
   const sA = getStudent(match.playerA);
   const sB = getStudent(match.playerB);
-  const isFinals = match.bracket === 'finals' && !isPreview;
+  const t = appData.tournament;
+  const isFinals =
+    !isPreview &&
+    (match.bracket === 'finals' || (t.format === 'single' && match.id === t.finalMatchId));
 
   const payload = {
     type: 'ELIMINATION_INTRO',
@@ -639,6 +663,8 @@ function triggerEliminationIntro(match, isPreview = false) {
     headline: isFinals
       ? match.id === 'GF-2'
         ? 'GRAND FINALS RESET'
+        : t.format === 'single'
+        ? 'CHAMPIONSHIP FINAL'
         : 'GRAND FINALS'
       : 'ELIMINATION ROUND',
     numA: `#${sA.number}`,
@@ -646,7 +672,7 @@ function triggerEliminationIntro(match, isPreview = false) {
     numB: `#${sB.number}`,
     nameB: sB.name,
     roundSub: isPreview
-      ? `Losers Bracket Elimination Preview • Match ${match.id}`
+      ? `Elimination Intro Preview • Match ${match.id}`
       : `${match.roundName} • Match ${match.id}`,
   };
 
@@ -701,6 +727,8 @@ function broadcastState() {
     const sB = stats[match.playerB];
     matchPayload = {
       id: match.id,
+      format: t.format === 'single' ? 'single' : 'double',
+      isFinal: match.id === t.finalMatchId || match.bracket === 'finals',
       bracket: match.bracket,
       roundName: match.roundName,
       playerA: {
@@ -1147,6 +1175,8 @@ function openResultModal(match, winnerNum, loserNum, catName) {
     if (match.loserTo) {
       const dropM = t.matches[match.loserTo.matchId];
       lossMoveEl.textContent = `${formatStudent(loserNum)} moves to Losers Bracket (${dropM.id})`;
+    } else if (t.format === 'single') {
+      lossMoveEl.textContent = `${formatStudent(loserNum)} is eliminated — great job!`;
     } else {
       lossMoveEl.textContent = `${formatStudent(loserNum)} is eliminated after 2 losses — great job!`;
     }
@@ -1182,7 +1212,7 @@ function handleShuffleRoster() {
     if (!ok) return;
   }
 
-  // Fisher-Yates shuffle the names across numbers 1-20
+  // Fisher-Yates shuffle the names across numbers 1..N
   const names = appData.tournament.students.map((s) => s.name);
   for (let i = names.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -1193,7 +1223,8 @@ function handleShuffleRoster() {
     name,
   }));
 
-  appData.tournament = createInitialTournamentState(shuffledStudents);
+  const currentFormat = appData.tournament.format === 'single' ? 'single' : 'double';
+  appData.tournament = createInitialTournamentState(shuffledStudents, currentFormat);
   appData.teacherLifelineUsed = [];
   saveState();
   selectInitialMatch();
@@ -1202,13 +1233,16 @@ function handleShuffleRoster() {
 }
 
 function confirmResetTournament() {
+  const N = appData.tournament.students.length;
+  const currentFormat = appData.tournament.format === 'single' ? 'single' : 'double';
+  const formatLabel = currentFormat === 'single' ? 'single-elimination' : 'double-elimination';
   const ok = window.confirm(
-    'Reset all match results and start a brand-new 20-student tournament? (Student names will be kept.)'
+    `Reset all match results and start a brand-new ${N}-student ${formatLabel} tournament? (Student names will be kept.)`
   );
   if (!ok) return;
 
   const existingStudents = appData.tournament.students.map((s) => ({ ...s }));
-  appData.tournament = createInitialTournamentState(existingStudents);
+  appData.tournament = createInitialTournamentState(existingStudents, currentFormat);
   appData.usedQuestions = {};
   appData.teacherLifelineUsed = [];
   saveState();
@@ -1226,13 +1260,17 @@ function renderAll() {
 }
 
 function renderHeaderProgress() {
-  const N = appData.tournament.students.length;
-  const prog = getTournamentProgress(appData.tournament);
+  const t = appData.tournament;
+  const N = t.students.length;
+  const isSingle = t.format === 'single';
+  const prog = getTournamentProgress(t);
   document.getElementById('progress-text').textContent =
     `${prog.completedMatches} / ${prog.totalMatches} Matches • ${prog.remainingPlayers} Left`;
 
   const sub = document.getElementById('brand-subtitle');
-  if (sub) sub.textContent = `5th Grade • ${N}-Student Double Elimination`;
+  if (sub) {
+    sub.textContent = `5th Grade • ${N}-Student ${isSingle ? 'Single' : 'Double'} Elimination`;
+  }
   const navLabel = document.getElementById('nav-roster-label');
   if (navLabel) navLabel.textContent = `Students (1–${N})`;
   const rosterHeading = document.getElementById('roster-heading');
@@ -1241,10 +1279,14 @@ function renderHeaderProgress() {
   if (rosterSub) rosterSub.textContent = `Each student has a bracket number (#1–#${N}). Names are optional and update everywhere live!`;
   const select = document.getElementById('select-player-count');
   if (select && select.value !== String(N)) select.value = String(N);
+  const formatSelect = document.getElementById('select-tournament-format');
+  const formatVal = isSingle ? 'single' : 'double';
+  if (formatSelect && formatSelect.value !== formatVal) formatSelect.value = formatVal;
 }
 
 function renderStage() {
   const t = appData.tournament;
+  const isSingle = t.format === 'single';
   const champBanner = document.getElementById('champion-banner');
   const activeStage = document.getElementById('active-stage');
 
@@ -1271,13 +1313,17 @@ function renderStage() {
 
   // Match banner
   const badge = document.getElementById('stage-bracket-badge');
-  badge.className = `bracket-tag ${match.bracket}`;
-  badge.textContent =
-    match.bracket === 'winners'
-      ? 'Winners Bracket'
-      : match.bracket === 'losers'
-      ? 'Losers Bracket (Elimination)'
-      : 'Grand Finals';
+  const isSingleFinal = isSingle && match.id === t.finalMatchId;
+  badge.className = `bracket-tag ${isSingleFinal ? 'finals' : match.bracket}`;
+  badge.textContent = isSingle
+    ? isSingleFinal
+      ? 'Championship Final'
+      : 'Single Elimination'
+    : match.bracket === 'winners'
+    ? 'Winners Bracket'
+    : match.bracket === 'losers'
+    ? 'Losers Bracket (Elimination)'
+    : 'Grand Finals';
 
   document.getElementById('stage-round-label').textContent = `${match.roundName} • Match ${match.id}`;
   document.getElementById('stage-rally-badge').textContent =
@@ -1290,14 +1336,16 @@ function renderStage() {
 
   document.getElementById('num-player-a').textContent = `#${sA.number}`;
   document.getElementById('name-player-a').textContent = sA.name;
-  document.getElementById('record-player-a').textContent =
-    `${sA.wins}W – ${sA.losses}L • ${sA.losses === 0 ? 'Undefeated' : '1 Loss (Must Win)'}`;
+  document.getElementById('record-player-a').textContent = isSingle
+    ? `${sA.wins}W – ${sA.losses}L • Win or Go Home`
+    : `${sA.wins}W – ${sA.losses}L • ${sA.losses === 0 ? 'Undefeated' : '1 Loss (Must Win)'}`;
   updateContenderLifelineBadge('lifeline-badge-a', sA.number);
 
   document.getElementById('num-player-b').textContent = `#${sB.number}`;
   document.getElementById('name-player-b').textContent = sB.name;
-  document.getElementById('record-player-b').textContent =
-    `${sB.wins}W – ${sB.losses}L • ${sB.losses === 0 ? 'Undefeated' : '1 Loss (Must Win)'}`;
+  document.getElementById('record-player-b').textContent = isSingle
+    ? `${sB.wins}W – ${sB.losses}L • Win or Go Home`
+    : `${sB.wins}W – ${sB.losses}L • ${sB.losses === 0 ? 'Undefeated' : '1 Loss (Must Win)'}`;
   updateContenderLifelineBadge('lifeline-badge-b', sB.number);
 
   const cardA = document.getElementById('card-player-a');
@@ -1924,13 +1972,30 @@ function renderBracket() {
         { round: 7, title: 'Losers Final' },
       ];
 
-  renderBracketSection('winners', 'winners-rounds', wbRounds);
-  renderBracketSection('losers', 'losers-rounds', lbRounds);
+  const isSingle = t.format === 'single';
+  const wTitle = document.getElementById('winners-section-title');
+  const wSub = document.getElementById('winners-section-sub');
+  if (wTitle) wTitle.textContent = isSingle ? '🏆 Single Elimination Bracket' : '🌟 Winners Bracket';
+  if (wSub) {
+    wSub.textContent = isSingle
+      ? 'Win to advance to the Championship Final • One loss and you’re out!'
+      : 'Undefeated students • A loss here sends you to the Losers Bracket';
+  }
 
-  renderBracketSection('finals', 'finals-rounds', [
-    { round: 1, title: 'Grand Finals' },
-    { round: 2, title: 'Bracket Reset (If Needed)' },
-  ]);
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    if (btn.dataset.filter !== 'all') {
+      btn.classList.toggle('hidden', isSingle);
+    }
+  });
+
+  renderBracketSection('winners', 'winners-rounds', wbRounds);
+  if (!isSingle) {
+    renderBracketSection('losers', 'losers-rounds', lbRounds);
+    renderBracketSection('finals', 'finals-rounds', [
+      { round: 1, title: 'Grand Finals' },
+      { round: 2, title: 'Bracket Reset (If Needed)' },
+    ]);
+  }
 
   applyBracketFilter();
 }
@@ -2062,9 +2127,17 @@ function createSlotRow(m, side) {
 }
 
 function applyBracketFilter() {
+  const isSingle = appData.tournament.format === 'single';
   const w = document.getElementById('section-winners');
   const l = document.getElementById('section-losers');
   const f = document.getElementById('section-finals');
+
+  if (isSingle) {
+    w.classList.remove('hidden');
+    l.classList.add('hidden');
+    f.classList.add('hidden');
+    return;
+  }
 
   w.classList.toggle('hidden', currentBracketFilter !== 'all' && currentBracketFilter !== 'winners');
   l.classList.toggle('hidden', currentBracketFilter !== 'all' && currentBracketFilter !== 'losers');
@@ -2182,6 +2255,7 @@ function renderRosterGrid() {
 
     const status = document.createElement('span');
     status.className = `roster-status ${st.status}`;
+    const isSingle = appData.tournament.format === 'single';
     status.textContent =
       st.status === 'champion'
         ? '🏆 Champion'
@@ -2189,6 +2263,8 @@ function renderRosterGrid() {
         ? `Out (${st.wins}W–${st.losses}L)`
         : st.status === 'losers'
         ? `Losers (${st.wins}W–1L)`
+        : isSingle
+        ? `Alive (${st.wins}W–0L)`
         : `Winners (${st.wins}W–0L)`;
 
     const usedLifeline = hasUsedTeacherLifeline(s.number);

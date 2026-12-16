@@ -273,13 +273,18 @@ function renderFromState(state) {
   // Top Header: Match & Contenders
   if (state.match) {
     const tag = document.getElementById('disp-bracket-tag');
-    tag.className = `bracket-tag ${state.match.bracket}`;
-    tag.textContent =
-      state.match.bracket === 'winners'
-        ? 'Winners Bracket'
-        : state.match.bracket === 'losers'
-        ? 'Losers Bracket'
-        : 'Grand Finals';
+    const isSingle = state.match.format === 'single';
+    const isSingleFinal = isSingle && state.match.isFinal;
+    tag.className = `bracket-tag ${isSingleFinal ? 'finals' : state.match.bracket}`;
+    tag.textContent = isSingle
+      ? isSingleFinal
+        ? 'Championship Final'
+        : 'Single Elimination'
+      : state.match.bracket === 'winners'
+      ? 'Winners Bracket'
+      : state.match.bracket === 'losers'
+      ? 'Losers Bracket'
+      : 'Grand Finals';
     document.getElementById('disp-round-title').textContent = `${state.match.roundName} • Match ${state.match.id}`;
 
     const pA = state.match.playerA;
