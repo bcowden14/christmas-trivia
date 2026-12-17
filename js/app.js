@@ -855,7 +855,9 @@ function broadcastState() {
     timerTotal: TURN_DURATION_SECONDS,
     timerRunning: liveRound.timerRunning,
     question: liveRound.currentQuestion,
-    shuffledChoices: liveRound.shuffledChoices,
+    shuffledChoices: liveRound.turnStarted
+      ? (liveRound.shuffledChoices || []).slice(0, liveRound.revealedChoiceCount)
+      : liveRound.shuffledChoices,
     mcState: liveRound.mcState,
     selectedChoiceIndex: liveRound.selectedChoiceIndex,
     overlays: {
