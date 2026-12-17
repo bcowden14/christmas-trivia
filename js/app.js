@@ -795,10 +795,16 @@ function pickMaleGameShowVoice() {
 
   const enVoices = voices.filter((v) => /^en/i.test(v.lang || ''));
   const pool = enVoices.length > 0 ? enVoices : voices;
+  // Prefer instant, zero-latency local OS voices first (cloud voices add 1-3s network lag!)
+  const localPool = pool.filter((v) => v.localService);
+  const remotePool = pool.filter((v) => !v.localService);
 
-  // Prefer natural, energetic English male voices across Chrome, Edge, macOS, and Windows
   const preferredPatterns = [
-    /google uk english male/i,
+    /\bdaniel\b/i,
+    /\balex\b/i,
+    /\baaron\b/i,
+    /\barthur\b/i,
+    /\boliver\b/i,
     /microsoft guy/i,
     /microsoft andrew/i,
     /microsoft ryan/i,
@@ -808,22 +814,27 @@ function pickMaleGameShowVoice() {
     /microsoft davis/i,
     /microsoft david/i,
     /microsoft mark/i,
-    /\bdaniel\b/i,
-    /\balex\b/i,
-    /\baaron\b/i,
-    /\barthur\b/i,
-    /\boliver\b/i,
+    /google uk english male/i,
     /\bfred\b/i,
     /\bralph\b/i,
     /\bmale\b/i,
   ];
 
+  // 1. Best local male voice (starts speaking immediately with zero network delay)
   for (const pat of preferredPatterns) {
-    const match = pool.find((v) => pat.test(v.name));
+    const match = localPool.find((v) => pat.test(v.name));
+    if (match) return match;
+  }
+  // 2. Any local US/English voice (pitch lowered slightly for male game-show host tone)
+  if (localPool.length > 0) {
+    return localPool.find((v) => /^en-US/i.test(v.lang || '')) || localPool[0];
+  }
+  // 3. Fallback to remote male voice if browser has no local voices
+  for (const pat of preferredPatterns) {
+    const match = remotePool.find((v) => pat.test(v.name));
     if (match) return match;
   }
 
-  // Fallback to US English or first English voice (pitch is lowered slightly below for a male host tone)
   return pool.find((v) => /^en-US/i.test(v.lang || '')) || pool[0] || null;
 }
 
@@ -879,22 +890,30 @@ function startHostVoiceover() {
   const letters = ['A', 'B', 'C', 'D'];
   const voice = pickMaleGameShowVoice();
 
-  // Show question immediately on the Big Screen with choices hidden until each one is read
-  liveRound.turnStarted = true;
+  // Mark reading active on Host UI, but wait for utter.onstart to reveal on Big Screen
+  // so the text appears at the EXACT moment the voice starts speaking!
   liveRound.isReadingQuestion = true;
   liveRound.revealedChoiceCount = 0;
   liveRound.timerSeconds = TURN_DURATION_SECONDS;
   liveRound.timerRunning = false;
   liveRound.timerPausedByLifeline = false;
   renderHostTurnBar();
-  broadcastState();
 
-  const speakSegment = (text, onDone) => {
+  const speakSegment = (text, onStart, onDone) => {
     if (sessionId !== hostVoiceSessionId) return;
+    let started = false;
     let finished = false;
+
+    const triggerStartOnce = () => {
+      if (started || sessionId !== hostVoiceSessionId) return;
+      started = true;
+      if (onStart) onStart();
+    };
+
     const finishOnce = () => {
       if (finished || sessionId !== hostVoiceSessionId) return;
       finished = true;
+      triggerStartOnce();
       if (hostVoiceTimer) {
         clearTimeout(hostVoiceTimer);
         hostVoiceTimer = null;
@@ -907,10 +926,14 @@ function startHostVoiceover() {
       if (voice) utter.voice = voice;
       utter.lang = voice?.lang || 'en-US';
       // Energetic male game-show host cadence & slightly deeper pitch
-      utter.rate = 1.03;
-      utter.pitch = voice && /male|guy|andrew|david|mark|daniel|alex|aaron|ryan|arthur|fred/i.test(voice.name) ? 0.96 : 0.84;
+      utter.rate = 1.05;
+      utter.pitch =
+        voice && /male|guy|andrew|david|mark|daniel|alex|aaron|ryan|arthur|oliver|fred|ralph/i.test(voice.name)
+          ? 0.96
+          : 0.84;
       utter.volume = 1.0;
 
+      utter.onstart = triggerStartOnce;
       utter.onend = finishOnce;
       utter.onerror = finishOnce;
 
@@ -937,22 +960,35 @@ function startHostVoiceover() {
       return;
     }
 
-    // Reveal this choice on the Big Screen right as the host reads it!
-    liveRound.revealedChoiceCount = idx + 1;
-    broadcastState();
-
-    const spokenChoice = `${letters[idx]}: ${choices[idx]}`;
-    speakSegment(spokenChoice, () => {
-      if (sessionId !== hostVoiceSessionId) return;
-      hostVoiceTimer = setTimeout(() => readChoice(idx + 1), 160);
-    });
+    const spokenChoice = `${letters[idx]}. ${choices[idx]}`;
+    speakSegment(
+      spokenChoice,
+      () => {
+        // Reveal this choice on the Big Screen at the EXACT moment the voice starts reading it!
+        liveRound.turnStarted = true;
+        liveRound.revealedChoiceCount = idx + 1;
+        broadcastState();
+      },
+      () => {
+        if (sessionId !== hostVoiceSessionId) return;
+        hostVoiceTimer = setTimeout(() => readChoice(idx + 1), 40);
+      }
+    );
   };
 
-  // Start by reading the question aloud while it appears on the Big Screen
-  speakSegment(qText, () => {
-    if (sessionId !== hostVoiceSessionId) return;
-    hostVoiceTimer = setTimeout(() => readChoice(0), 260);
-  });
+  // Start speaking the question; reveal it on the Big Screen on exact onstart!
+  speakSegment(
+    qText,
+    () => {
+      liveRound.turnStarted = true;
+      liveRound.revealedChoiceCount = 0;
+      broadcastState();
+    },
+    () => {
+      if (sessionId !== hostVoiceSessionId) return;
+      hostVoiceTimer = setTimeout(() => readChoice(0), 60);
+    }
+  );
 }
 
 function stopTurnTimer() {
