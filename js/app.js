@@ -17,7 +17,7 @@ import {
 } from './bracket.js?v=22';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=23';
 import { CategoryWheel } from './wheel.js?v=27';
-import { sound, FUNNY_MISS_MODES } from './sound.js?v=27';
+import { sound, FUNNY_MISS_MODES } from './sound.js?v=30';
 import { customAudio, AUDIO_SLOTS } from './custom-audio.js?v=27';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
@@ -1288,6 +1288,7 @@ function resolveStudentAnswer(result, opts = {}) {
   liveRound.lastCompletedMatchId = match.id;
   saveState();
 
+  sound.playRoundWin();
   if (appData.tournament.champion) {
     setTimeout(() => sound.playFanfare(), 1650);
   }

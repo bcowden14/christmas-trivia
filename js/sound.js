@@ -184,9 +184,13 @@ class SoundManager {
     });
   }
 
+  /** Play custom uploaded Round Win MP3 (alternating) when a student wins a round */
+  playRoundWin() {
+    return customAudio.playNext('win', { muted: this.muted });
+  }
+
   /** Joyful holiday ding-ding + sleigh bell sparkle for a correct answer */
   playCorrect() {
-    if (customAudio.playNext('win', { muted: this.muted })) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
 
@@ -576,7 +580,6 @@ class SoundManager {
 
   /** Dramatic bright game-show "TA-DA!" chord + sleigh bell burst on answer reveal */
   playRevealTaDa() {
-    if (customAudio.playNext('win', { muted: this.muted })) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
 
