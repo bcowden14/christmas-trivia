@@ -357,17 +357,21 @@ function renderQuestionStage(state) {
   const clock = document.getElementById('disp-timer-clock');
   const secs = Math.max(0, state.timerSeconds ?? 15);
   const total = state.timerTotal || 15;
-  const pct = state.isReadingQuestion ? 100 : Math.max(0, Math.min(100, (secs / total) * 100));
+  const choices = state.shuffledChoices || [];
+  const revealedCount =
+    typeof state.revealedChoiceCount === 'number' ? state.revealedChoiceCount : choices.length;
+  const isStaging = state.turnStarted && !state.timerRunning && revealedCount < choices.length && state.mcState === 'idle';
+  const pct = isStaging ? 100 : Math.max(0, Math.min(100, (secs / total) * 100));
 
   fill.style.width = `${pct}%`;
-  clock.textContent = state.isReadingQuestion
-    ? '🎙️ READING…'
+  clock.textContent = isStaging
+    ? '📺 LISTEN…'
     : secs <= 0
     ? "TIME'S UP!"
     : `${secs}s`;
-  wrap.classList.toggle('reading', Boolean(state.isReadingQuestion));
-  wrap.classList.toggle('urgent', !state.isReadingQuestion && secs > 0 && secs <= 5 && state.timerRunning);
-  wrap.classList.toggle('time-up', !state.isReadingQuestion && secs <= 0);
+  wrap.classList.toggle('reading', isStaging);
+  wrap.classList.toggle('urgent', !isStaging && secs > 0 && secs <= 5 && state.timerRunning);
+  wrap.classList.toggle('time-up', !isStaging && secs <= 0);
 
   document.getElementById('disp-turn-chip').textContent = `⭐ ${state.activeStudentLabel || ''} Answering`;
   if (state.selectedCategory) {
@@ -375,15 +379,12 @@ function renderQuestionStage(state) {
       `${state.selectedCategory.icon || '🎄'} ${state.selectedCategory.name}`;
   }
 
-  // Question & 4 choices (supports sequential Game Show Host reveal!)
+  // Question & 4 choices (supports manual step-by-step Big Screen reveal!)
   document.getElementById('disp-question-text').textContent = state.question.q;
 
   const grid = document.getElementById('disp-choices-grid');
   const letters = ['A', 'B', 'C', 'D'];
-  const choices = state.shuffledChoices || [];
   const correctText = state.question.a;
-  const revealedCount =
-    typeof state.revealedChoiceCount === 'number' ? state.revealedChoiceCount : choices.length;
 
   grid.innerHTML = '';
   choices.forEach((choiceText, idx) => {
@@ -393,7 +394,7 @@ function renderQuestionStage(state) {
     const isHiddenChoice = idx >= revealedCount;
     if (isHiddenChoice) {
       card.classList.add('disp-choice-hidden');
-    } else if (state.isReadingQuestion && idx === revealedCount - 1) {
+    } else if (isStaging && idx === revealedCount - 1) {
       card.classList.add('disp-choice-reading');
     }
 

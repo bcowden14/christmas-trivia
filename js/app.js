@@ -50,8 +50,7 @@ let liveRound = {
   activeLifelineStudent: null,
   // 2-Screen & 15-second turn timer state
   turnStarted: false,
-  isReadingQuestion: false,
-  revealedChoiceCount: 4,
+  revealedChoiceCount: 0,
   timerSeconds: TURN_DURATION_SECONDS,
   timerRunning: false,
   timerPausedByLifeline: false,
@@ -65,8 +64,6 @@ let mcScanInterval = null;
 let mcSuspenseTimeout = null;
 let mcRevealTimeout = null;
 let turnTimerInterval = null;
-let hostVoiceSessionId = 0;
-let hostVoiceTimer = null;
 let syncChannel = null;
 let displayWindowRef = null;
 let displayConnected = false;
@@ -250,7 +247,6 @@ function selectInitialMatch() {
 }
 
 function loadMatchIntoStage(matchId, opts = {}) {
-  stopHostVoiceover({ revealAll: true });
   stopTurnTimer();
   clearMcTimers();
   liveRound.matchId = matchId;
@@ -267,8 +263,7 @@ function loadMatchIntoStage(matchId, opts = {}) {
   liveRound.selectedChoiceIndex = null;
   liveRound.answerVisible = false;
   liveRound.turnStarted = false;
-  liveRound.isReadingQuestion = false;
-  liveRound.revealedChoiceCount = 4;
+  liveRound.revealedChoiceCount = 0;
   liveRound.timerSeconds = TURN_DURATION_SECONDS;
   liveRound.timerRunning = false;
   liveRound.overlayLifeline = null;
@@ -306,7 +301,6 @@ function bindEvents() {
   document.getElementById('btn-sound-toggle').addEventListener('click', () => {
     appData.muted = !appData.muted;
     sound.setMuted(appData.muted);
-    if (appData.muted) stopHostVoiceover({ revealAll: true });
     updateSoundButton();
     saveState();
   });
@@ -315,9 +309,9 @@ function bindEvents() {
   const triggerSpin = () => {
     if (!liveRound.matchId) return;
     if (wheel.isSpinning) return;
-    stopHostVoiceover({ revealAll: true });
     stopTurnTimer();
     liveRound.turnStarted = false;
+    liveRound.revealedChoiceCount = 0;
     liveRound.timerSeconds = TURN_DURATION_SECONDS;
     document.getElementById('btn-spin-wheel').disabled = true;
     const spinParams = wheel.spin();
@@ -329,8 +323,8 @@ function bindEvents() {
   document.getElementById('btn-respin').addEventListener('click', triggerSpin);
   document.getElementById('wheel-canvas').addEventListener('click', triggerSpin);
 
-  // 15-Second Turn Timer & Game Show Host Voiceover controls
-  document.getElementById('btn-host-read').addEventListener('click', toggleHostVoiceover);
+  // Big Screen Step-by-Step Reveal & 15-Second Turn Timer controls
+  document.getElementById('btn-reveal-step').addEventListener('click', handleRevealNextStep);
   document.getElementById('btn-start-turn').addEventListener('click', startStudentTurn);
   document.getElementById('btn-timer-pause').addEventListener('click', togglePauseTimer);
   document.getElementById('btn-timer-reset').addEventListener('click', resetTurnTimer);
@@ -770,7 +764,6 @@ function broadcastState() {
     stakes: getStakesInfo(match),
     selectedCategory: liveRound.selectedCategory,
     turnStarted: liveRound.turnStarted,
-    isReadingQuestion: liveRound.isReadingQuestion,
     revealedChoiceCount: liveRound.revealedChoiceCount,
     timerSeconds: liveRound.timerSeconds,
     timerTotal: TURN_DURATION_SECONDS,
@@ -787,208 +780,33 @@ function broadcastState() {
   });
 }
 
-// ==================== Male Game Show Host Voiceover ====================
-function pickMaleGameShowVoice() {
-  if (!('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  if (voices.length === 0) return null;
+// ==================== Step-by-Step Big Screen Reveal ====================
+function handleRevealNextStep() {
+  if (!liveRound.currentQuestion || liveRound.mcState !== 'idle') return;
+  const totalChoices = liveRound.shuffledChoices?.length || 4;
 
-  const enVoices = voices.filter((v) => /^en/i.test(v.lang || ''));
-  const pool = enVoices.length > 0 ? enVoices : voices;
-  // Prefer instant, zero-latency local OS voices first (cloud voices add 1-3s network lag!)
-  const localPool = pool.filter((v) => v.localService);
-  const remotePool = pool.filter((v) => !v.localService);
-
-  const preferredPatterns = [
-    /\bdaniel\b/i,
-    /\balex\b/i,
-    /\baaron\b/i,
-    /\barthur\b/i,
-    /\boliver\b/i,
-    /microsoft guy/i,
-    /microsoft andrew/i,
-    /microsoft ryan/i,
-    /microsoft christopher/i,
-    /microsoft eric/i,
-    /microsoft brian/i,
-    /microsoft davis/i,
-    /microsoft david/i,
-    /microsoft mark/i,
-    /google uk english male/i,
-    /\bfred\b/i,
-    /\bralph\b/i,
-    /\bmale\b/i,
-  ];
-
-  // 1. Best local male voice (starts speaking immediately with zero network delay)
-  for (const pat of preferredPatterns) {
-    const match = localPool.find((v) => pat.test(v.name));
-    if (match) return match;
-  }
-  // 2. Any local US/English voice (pitch lowered slightly for male game-show host tone)
-  if (localPool.length > 0) {
-    return localPool.find((v) => /^en-US/i.test(v.lang || '')) || localPool[0];
-  }
-  // 3. Fallback to remote male voice if browser has no local voices
-  for (const pat of preferredPatterns) {
-    const match = remotePool.find((v) => pat.test(v.name));
-    if (match) return match;
+  if (!liveRound.turnStarted) {
+    // Step 1: Show Question on Big Screen (choices still hidden)
+    stopTurnTimer();
+    liveRound.turnStarted = true;
+    liveRound.revealedChoiceCount = 0;
+    liveRound.timerSeconds = TURN_DURATION_SECONDS;
+    liveRound.timerPausedByLifeline = false;
+    renderHostTurnBar();
+    broadcastState();
+    return;
   }
 
-  return pool.find((v) => /^en-US/i.test(v.lang || '')) || pool[0] || null;
-}
-
-function stopHostVoiceover({ revealAll = true } = {}) {
-  hostVoiceSessionId += 1;
-  if (hostVoiceTimer) {
-    clearTimeout(hostVoiceTimer);
-    hostVoiceTimer = null;
-  }
-  if ('speechSynthesis' in window) {
-    try {
-      window.speechSynthesis.cancel();
-    } catch {}
-  }
-  const wasReading = liveRound.isReadingQuestion;
-  liveRound.isReadingQuestion = false;
-  if (revealAll) {
-    liveRound.revealedChoiceCount = liveRound.shuffledChoices?.length || 4;
-  }
-  if (wasReading) {
+  if (liveRound.revealedChoiceCount < totalChoices) {
+    // Steps 2..5: Reveal A, then B, then C, then D (and auto-start 15s clock on D!)
+    liveRound.revealedChoiceCount += 1;
+    if (liveRound.revealedChoiceCount >= totalChoices) {
+      liveRound.timerSeconds = TURN_DURATION_SECONDS;
+      startTurnInterval();
+    }
     renderHostTurnBar();
     broadcastState();
   }
-}
-
-function toggleHostVoiceover() {
-  if (liveRound.isReadingQuestion) {
-    stopHostVoiceover({ revealAll: true });
-    showToast('⏹ Stopped host voiceover.');
-    return;
-  }
-  startHostVoiceover();
-}
-
-function startHostVoiceover() {
-  if (!liveRound.currentQuestion || liveRound.mcState !== 'idle') return;
-  if (appData.muted) {
-    showToast('🔇 Unmute sound (🔊) to hear the Game Show Host voiceover!');
-    return;
-  }
-  if (!('speechSynthesis' in window)) {
-    showToast('Voiceover is not supported in this browser — starting turn timer directly.');
-    startStudentTurn();
-    return;
-  }
-
-  stopTurnTimer();
-  stopHostVoiceover({ revealAll: false });
-
-  const sessionId = ++hostVoiceSessionId;
-  const qText = liveRound.currentQuestion.q;
-  const choices = liveRound.shuffledChoices || [];
-  const letters = ['A', 'B', 'C', 'D'];
-  const voice = pickMaleGameShowVoice();
-
-  // Mark reading active on Host UI, but wait for utter.onstart to reveal on Big Screen
-  // so the text appears at the EXACT moment the voice starts speaking!
-  liveRound.isReadingQuestion = true;
-  liveRound.revealedChoiceCount = 0;
-  liveRound.timerSeconds = TURN_DURATION_SECONDS;
-  liveRound.timerRunning = false;
-  liveRound.timerPausedByLifeline = false;
-  renderHostTurnBar();
-
-  const speakSegment = (text, onStart, onDone) => {
-    if (sessionId !== hostVoiceSessionId) return;
-    let started = false;
-    let finished = false;
-
-    const triggerStartOnce = () => {
-      if (started || sessionId !== hostVoiceSessionId) return;
-      started = true;
-      if (onStart) onStart();
-    };
-
-    const finishOnce = () => {
-      if (finished || sessionId !== hostVoiceSessionId) return;
-      finished = true;
-      triggerStartOnce();
-      if (hostVoiceTimer) {
-        clearTimeout(hostVoiceTimer);
-        hostVoiceTimer = null;
-      }
-      onDone();
-    };
-
-    try {
-      const utter = new SpeechSynthesisUtterance(text);
-      if (voice) utter.voice = voice;
-      utter.lang = voice?.lang || 'en-US';
-      // Energetic male game-show host cadence & slightly deeper pitch
-      utter.rate = 1.05;
-      utter.pitch =
-        voice && /male|guy|andrew|david|mark|daniel|alex|aaron|ryan|arthur|oliver|fred|ralph/i.test(voice.name)
-          ? 0.96
-          : 0.84;
-      utter.volume = 1.0;
-
-      utter.onstart = triggerStartOnce;
-      utter.onend = finishOnce;
-      utter.onerror = finishOnce;
-
-      // Safety fallback in case a browser speech engine stalls without firing onend
-      const estMs = Math.max(4000, text.length * 95 + 2500);
-      hostVoiceTimer = setTimeout(finishOnce, estMs);
-
-      window.speechSynthesis.speak(utter);
-    } catch {
-      finishOnce();
-    }
-  };
-
-  const readChoice = (idx) => {
-    if (sessionId !== hostVoiceSessionId) return;
-    if (idx >= choices.length) {
-      // All 4 answers have been read & shown -> automatically start the 15-second clock!
-      liveRound.isReadingQuestion = false;
-      liveRound.revealedChoiceCount = choices.length;
-      liveRound.timerSeconds = TURN_DURATION_SECONDS;
-      startTurnInterval();
-      renderHostTurnBar();
-      broadcastState();
-      return;
-    }
-
-    const spokenChoice = `${letters[idx]}. ${choices[idx]}`;
-    speakSegment(
-      spokenChoice,
-      () => {
-        // Reveal this choice on the Big Screen at the EXACT moment the voice starts reading it!
-        liveRound.turnStarted = true;
-        liveRound.revealedChoiceCount = idx + 1;
-        broadcastState();
-      },
-      () => {
-        if (sessionId !== hostVoiceSessionId) return;
-        hostVoiceTimer = setTimeout(() => readChoice(idx + 1), 40);
-      }
-    );
-  };
-
-  // Start speaking the question; reveal it on the Big Screen on exact onstart!
-  speakSegment(
-    qText,
-    () => {
-      liveRound.turnStarted = true;
-      liveRound.revealedChoiceCount = 0;
-      broadcastState();
-    },
-    () => {
-      if (sessionId !== hostVoiceSessionId) return;
-      hostVoiceTimer = setTimeout(() => readChoice(0), 60);
-    }
-  );
 }
 
 function stopTurnTimer() {
@@ -1024,9 +842,7 @@ function startTurnInterval() {
 
 function startStudentTurn() {
   if (!liveRound.currentQuestion || liveRound.mcState !== 'idle') return;
-  stopHostVoiceover({ revealAll: true });
   liveRound.turnStarted = true;
-  liveRound.isReadingQuestion = false;
   liveRound.revealedChoiceCount = liveRound.shuffledChoices?.length || 4;
   liveRound.timerSeconds = TURN_DURATION_SECONDS;
   liveRound.timerPausedByLifeline = false;
@@ -1058,7 +874,7 @@ function renderHostTurnBar() {
   const bar = document.getElementById('host-turn-bar');
   const statusEl = document.getElementById('host-turn-status');
   const clockEl = document.getElementById('host-timer-clock');
-  const hostReadBtn = document.getElementById('btn-host-read');
+  const stepBtn = document.getElementById('btn-reveal-step');
   const startBtn = document.getElementById('btn-start-turn');
   const pauseBtn = document.getElementById('btn-timer-pause');
   const resetBtn = document.getElementById('btn-timer-reset');
@@ -1066,32 +882,43 @@ function renderHostTurnBar() {
 
   const isRevealed = liveRound.mcState !== 'idle';
   const secs = liveRound.timerSeconds;
+  const totalChoices = liveRound.shuffledChoices?.length || 4;
+  const letters = ['A', 'B', 'C', 'D'];
+  const isStaging = liveRound.turnStarted && liveRound.revealedChoiceCount < totalChoices && !isRevealed;
 
-  bar.classList.toggle('live', liveRound.turnStarted && !liveRound.isReadingQuestion && secs > 5);
-  bar.classList.toggle('urgent', liveRound.turnStarted && !liveRound.isReadingQuestion && secs <= 5);
+  bar.classList.toggle('live', liveRound.turnStarted && !isStaging && secs > 5);
+  bar.classList.toggle('urgent', liveRound.turnStarted && !isStaging && secs <= 5);
 
-  if (liveRound.isReadingQuestion) {
-    statusEl.textContent = '🎙️ Game Show Host reading aloud — clock starts next!';
+  if (!liveRound.turnStarted) {
+    statusEl.textContent = '🙈 Hidden on Big Screen — reveal step-by-step or all at once';
     clockEl.classList.add('hidden');
-    if (hostReadBtn) {
-      hostReadBtn.classList.remove('hidden');
-      hostReadBtn.disabled = false;
-      hostReadBtn.textContent = '⏹ Stop Voiceover';
-    }
-    startBtn.classList.remove('hidden');
-    startBtn.disabled = false;
-    pauseBtn.classList.add('hidden');
-    resetBtn.classList.add('hidden');
-  } else if (!liveRound.turnStarted) {
-    statusEl.textContent = '🙈 Hidden on Big Screen — click Host Read or Start Turn';
-    clockEl.classList.add('hidden');
-    if (hostReadBtn) {
-      hostReadBtn.classList.remove('hidden');
-      hostReadBtn.disabled = !liveRound.currentQuestion || isRevealed;
-      hostReadBtn.textContent = '🎙️ Host Read & Start';
+    if (stepBtn) {
+      stepBtn.classList.remove('hidden');
+      stepBtn.disabled = !liveRound.currentQuestion || isRevealed;
+      stepBtn.textContent = '📺 Show Question';
     }
     startBtn.classList.remove('hidden');
     startBtn.disabled = !liveRound.currentQuestion || isRevealed;
+    pauseBtn.classList.add('hidden');
+    resetBtn.classList.add('hidden');
+  } else if (isStaging) {
+    const shownCount = liveRound.revealedChoiceCount;
+    const nextLetter = letters[shownCount] || String(shownCount + 1);
+    const isLastChoice = shownCount === totalChoices - 1;
+    statusEl.textContent =
+      shownCount === 0
+        ? '📺 Question is on Big Screen — click to reveal A'
+        : `📺 Question + ${letters.slice(0, shownCount).join(', ')} on Big Screen`;
+    clockEl.classList.add('hidden');
+    if (stepBtn) {
+      stepBtn.classList.remove('hidden');
+      stepBtn.disabled = false;
+      stepBtn.textContent = isLastChoice
+        ? `▶ Show ${nextLetter} & Start 15s`
+        : `▶ Show ${nextLetter}`;
+    }
+    startBtn.classList.remove('hidden');
+    startBtn.disabled = false;
     pauseBtn.classList.add('hidden');
     resetBtn.classList.add('hidden');
   } else {
@@ -1103,7 +930,7 @@ function renderHostTurnBar() {
         : '⏸ Timer Paused';
     clockEl.classList.remove('hidden');
     clockEl.textContent = secs <= 0 ? '⏰ 0s' : `⏱️ ${secs}s`;
-    if (hostReadBtn) hostReadBtn.classList.add('hidden');
+    if (stepBtn) stepBtn.classList.add('hidden');
     startBtn.classList.add('hidden');
     pauseBtn.classList.toggle('hidden', isRevealed || secs <= 0);
     pauseBtn.textContent = liveRound.timerRunning ? '⏸ Pause' : '▶ Resume';
@@ -1147,12 +974,10 @@ function shuffleArray(arr) {
 }
 
 function pickQuestionForCategory(catId) {
-  stopHostVoiceover({ revealAll: true });
   clearMcTimers();
   stopTurnTimer();
   liveRound.turnStarted = false;
-  liveRound.isReadingQuestion = false;
-  liveRound.revealedChoiceCount = 4;
+  liveRound.revealedChoiceCount = 0;
   liveRound.timerSeconds = TURN_DURATION_SECONDS;
   liveRound.timerPausedByLifeline = false;
 
@@ -1224,12 +1049,12 @@ function handleRemoveCurrentQuestion() {
 
 function handleChoiceClick(index) {
   if (!liveRound.currentQuestion || liveRound.mcState !== 'idle') return;
-  stopHostVoiceover({ revealAll: true });
   clearMcTimers();
   stopTurnTimer();
 
   // Phase 1 (0.0s - 1.85s): Lock in choice + spotlight scan across A -> B -> C -> D!
   liveRound.turnStarted = true;
+  liveRound.revealedChoiceCount = liveRound.shuffledChoices?.length || 4;
   liveRound.mcState = 'animating';
   liveRound.selectedChoiceIndex = index;
   renderHostTurnBar();
