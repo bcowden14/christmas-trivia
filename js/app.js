@@ -696,7 +696,7 @@ function openBigScreen() {
     broadcastState();
     return;
   }
-  displayWindowRef = window.open('display.html', 'christmas_trivia_big_screen', 'noopener=no');
+  displayWindowRef = window.open('display.html?v=28', 'christmas_trivia_big_screen', 'noopener=no');
   if (!displayWindowRef) {
     showToast('Please allow popups for this site so the Big Screen window can open!');
     return;

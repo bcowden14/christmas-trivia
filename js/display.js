@@ -387,6 +387,7 @@ function renderQuestionStage(state) {
   const correctText = state.question.a;
 
   grid.innerHTML = '';
+  grid.classList.toggle('hidden', revealedCount <= 0);
   choices.forEach((choiceText, idx) => {
     const card = document.createElement('div');
     card.className = 'disp-choice-card';
@@ -394,6 +395,8 @@ function renderQuestionStage(state) {
     const isHiddenChoice = idx >= revealedCount;
     if (isHiddenChoice) {
       card.classList.add('disp-choice-hidden');
+      card.style.visibility = 'hidden';
+      card.style.opacity = '0';
     } else if (isStaging && idx === revealedCount - 1) {
       card.classList.add('disp-choice-reading');
     }
