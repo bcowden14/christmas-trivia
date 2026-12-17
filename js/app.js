@@ -16,8 +16,9 @@ import {
   recomputeStatuses,
 } from './bracket.js?v=22';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=23';
-import { CategoryWheel } from './wheel.js?v=23';
-import { sound, FUNNY_MISS_MODES } from './sound.js?v=23';
+import { CategoryWheel } from './wheel.js?v=27';
+import { sound, FUNNY_MISS_MODES } from './sound.js?v=27';
+import { customAudio, AUDIO_SLOTS } from './custom-audio.js?v=27';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
 const CATEGORIES_VERSION = 4;
@@ -161,6 +162,7 @@ function init() {
   sound.setMissMode(appData.missSoundMode || 'random');
   updateSoundButton();
   initSoundboardUI();
+  initCustomAudioUI();
   initPlayerCountUI();
 
   // Initialize Wheel
@@ -508,6 +510,90 @@ function initSoundboardUI() {
     saveState();
     sound.playMiss();
   });
+}
+
+function initCustomAudioUI() {
+  for (const slot of AUDIO_SLOTS) {
+    const input = document.getElementById(`upload-audio-${slot}`);
+    if (!input) continue;
+    input.addEventListener('change', async () => {
+      if (!input.files || input.files.length === 0) return;
+      const count = await customAudio.addFiles(slot, input.files);
+      input.value = '';
+      renderCustomAudioLists();
+      if (count > 0) {
+        const slotName = slot === 'win' ? 'Win' : slot === 'wrong' ? 'Wrong Answer' : 'Wheel Spin';
+        showToast(`🎵 Added ${count} ${slotName} audio clip${count > 1 ? 's' : ''}!`);
+      }
+    });
+  }
+
+  customAudio.readyPromise.then(() => {
+    renderCustomAudioLists();
+  });
+}
+
+function renderCustomAudioLists() {
+  const defaultMeta = {
+    win: 'Using built-in sound',
+    wrong: 'Using built-in sound',
+    wheel: 'Using built-in Wheel of Fortune clack',
+  };
+
+  for (const slot of AUDIO_SLOTS) {
+    const metaEl = document.getElementById(`audio-meta-${slot}`);
+    const listEl = document.getElementById(`audio-list-${slot}`);
+    if (!metaEl || !listEl) continue;
+
+    const clips = customAudio.getClips(slot);
+    if (clips.length === 0) {
+      metaEl.textContent = defaultMeta[slot];
+    } else if (clips.length === 1) {
+      metaEl.textContent = '1 custom clip active';
+    } else {
+      metaEl.textContent = `Alternating between ${clips.length} clips`;
+    }
+
+    listEl.innerHTML = '';
+    clips.forEach((clip, idx) => {
+      const row = document.createElement('div');
+      row.className = 'audio-clip-item';
+
+      const name = document.createElement('span');
+      name.className = 'audio-clip-name';
+      name.textContent = `${idx + 1}. ${clip.name}`;
+      name.title = clip.name;
+
+      const actions = document.createElement('div');
+      actions.className = 'audio-clip-actions';
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'audio-clip-btn';
+      playBtn.textContent = '▶';
+      playBtn.title = 'Preview audio clip';
+      playBtn.addEventListener('click', () => {
+        customAudio.previewClip(slot, clip.id, { muted: appData.muted });
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'audio-clip-btn remove';
+      delBtn.textContent = '✕';
+      delBtn.title = 'Remove audio clip';
+      delBtn.addEventListener('click', async () => {
+        await customAudio.removeClip(slot, clip.id);
+        renderCustomAudioLists();
+        showToast(`🗑️ Removed ${clip.name}`);
+      });
+
+      actions.appendChild(playBtn);
+      actions.appendChild(delBtn);
+      row.appendChild(name);
+      row.appendChild(actions);
+      listEl.appendChild(row);
+    });
+  }
 }
 
 function initPlayerCountUI() {

@@ -2687,3 +2687,106 @@ body {
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35), 0 8px 20px rgba(0, 0, 0, 0.3);
   animation: mcHeartbeatPulse 0.75s ease-in-out infinite alternate;
 }
+
+/* ==================== Custom MP3 Audio Uploads ==================== */
+.custom-audio-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.audio-slot-box {
+  background: #ffffff;
+  border: 1.5px solid var(--snow-300);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.audio-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.audio-slot-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--pine-900);
+}
+
+.audio-slot-meta {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  margin-top: 2px;
+}
+
+.audio-upload-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.audio-clip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.audio-clip-list:empty {
+  margin-top: 0;
+}
+
+.audio-clip-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--snow-100);
+  border: 1px solid var(--snow-200);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.audio-clip-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audio-clip-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.audio-clip-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: #ffffff;
+  color: var(--pine-900);
+  border: 1px solid var(--snow-300);
+}
+
+.audio-clip-btn:hover {
+  background: var(--snow-200);
+}
+
+.audio-clip-btn.remove {
+  color: var(--crimson-700);
+}

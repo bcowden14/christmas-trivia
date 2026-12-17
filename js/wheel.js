@@ -9,7 +9,7 @@
  * - Accurate slice calculation matching top pointer (12 o'clock)
  */
 
-import { sound } from './sound.js?v=23';
+import { sound } from './sound.js?v=27';
 
 export class CategoryWheel {
   constructor(canvas, categories, onResult) {
@@ -129,6 +129,7 @@ export class CategoryWheel {
     const startTime = performance.now();
 
     this.lastSliceIndex = this.getSliceIndexAtAngle(this.angle);
+    const usingCustomWheelAudio = !silent && sound.startCustomWheelSpin();
 
     const animate = (now) => {
       const elapsed = now - startTime;
@@ -144,13 +145,15 @@ export class CategoryWheel {
       }
 
       // Wheel of Fortune style peg clicks: 24 pegs around the rim (every 15°)
-      const pegSpacing = (Math.PI * 2) / 24;
-      const currentPeg = Math.floor(this.angle / pegSpacing);
-      if (currentPeg !== this.lastPegIndex) {
-        this.lastPegIndex = currentPeg;
-        // Speed factor goes from 1.0 (fast start) down to 0.0 (slow dramatic finish)
-        const speedFactor = Math.pow(1 - t, 3);
-        if (!silent) sound.playTick(speedFactor);
+      if (!usingCustomWheelAudio) {
+        const pegSpacing = (Math.PI * 2) / 24;
+        const currentPeg = Math.floor(this.angle / pegSpacing);
+        if (currentPeg !== this.lastPegIndex) {
+          this.lastPegIndex = currentPeg;
+          // Speed factor goes from 1.0 (fast start) down to 0.0 (slow dramatic finish)
+          const speedFactor = Math.pow(1 - t, 3);
+          if (!silent) sound.playTick(speedFactor);
+        }
       }
 
       this.draw();
@@ -161,6 +164,7 @@ export class CategoryWheel {
         this.isSpinning = false;
         this.angle = this.angle % (Math.PI * 2);
         this.draw();
+        if (usingCustomWheelAudio) sound.stopCustomWheelSpin();
         const winningIndex = this.getSliceIndexAtAngle(this.angle);
         const category = this.categories[winningIndex];
         if (!silent) sound.playWheelLand();

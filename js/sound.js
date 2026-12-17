@@ -3,6 +3,8 @@
  * Zero external audio files needed — works 100% offline in any classroom!
  */
 
+import { customAudio } from './custom-audio.js?v=27';
+
 export const FUNNY_MISS_MODES = [
   { id: 'random', label: '🎲 Random Funny Mix (Recommended)' },
   { id: 'trombone', label: '🎺 Sad Trombone (Wah-Wah-Waaah)' },
@@ -41,7 +43,16 @@ class SoundManager {
     this.muted = muted;
     if (muted) {
       this.stopQuizClockMusic();
+      customAudio.stopAll();
     }
+  }
+
+  startCustomWheelSpin() {
+    return customAudio.playNext('wheel', { muted: this.muted, loop: true });
+  }
+
+  stopCustomWheelSpin() {
+    customAudio.stopWheelAudio();
   }
 
   setMissMode(mode) {
@@ -175,6 +186,7 @@ class SoundManager {
 
   /** Joyful holiday ding-ding + sleigh bell sparkle for a correct answer */
   playCorrect() {
+    if (customAudio.playNext('win', { muted: this.muted })) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
 
@@ -202,6 +214,7 @@ class SoundManager {
 
   /** Play the configured (or randomized) funny incorrect-answer sound! */
   playMiss(overrideMode = null) {
+    if (!overrideMode && customAudio.playNext('wrong', { muted: this.muted })) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
 
@@ -563,6 +576,7 @@ class SoundManager {
 
   /** Dramatic bright game-show "TA-DA!" chord + sleigh bell burst on answer reveal */
   playRevealTaDa() {
+    if (customAudio.playNext('win', { muted: this.muted })) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
 

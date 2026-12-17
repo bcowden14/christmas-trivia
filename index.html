@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
   <!-- Subtle falling snow backdrop -->
@@ -371,6 +371,59 @@
             </div>
           </div>
 
+          <div class="card-parchment custom-audio-panel">
+            <div class="panel-header-row">
+              <div>
+                <h2>🎵 Custom MP3 Audio Uploads</h2>
+                <p class="panel-sub">Upload one or more MP3 files for each action. Multiple clips automatically alternate in order! Saved locally in your browser.</p>
+              </div>
+            </div>
+
+            <div class="custom-audio-slots">
+              <div class="audio-slot-box" data-slot="win">
+                <div class="audio-slot-head">
+                  <div>
+                    <div class="audio-slot-title">🏆 Win / Correct Answer</div>
+                    <div class="audio-slot-meta" id="audio-meta-win">Using built-in sound</div>
+                  </div>
+                  <label class="btn btn-sm btn-evergreen audio-upload-btn">
+                    + Upload MP3(s)
+                    <input type="file" id="upload-audio-win" accept="audio/mpeg,audio/mp3,audio/*" multiple hidden />
+                  </label>
+                </div>
+                <div class="audio-clip-list" id="audio-list-win"></div>
+              </div>
+
+              <div class="audio-slot-box" data-slot="wrong">
+                <div class="audio-slot-head">
+                  <div>
+                    <div class="audio-slot-title">😅 Wrong Answer</div>
+                    <div class="audio-slot-meta" id="audio-meta-wrong">Using built-in sound</div>
+                  </div>
+                  <label class="btn btn-sm btn-crimson audio-upload-btn">
+                    + Upload MP3(s)
+                    <input type="file" id="upload-audio-wrong" accept="audio/mpeg,audio/mp3,audio/*" multiple hidden />
+                  </label>
+                </div>
+                <div class="audio-clip-list" id="audio-list-wrong"></div>
+              </div>
+
+              <div class="audio-slot-box" data-slot="wheel">
+                <div class="audio-slot-head">
+                  <div>
+                    <div class="audio-slot-title">🎡 Wheel Spin Sound</div>
+                    <div class="audio-slot-meta" id="audio-meta-wheel">Using built-in Wheel of Fortune clack</div>
+                  </div>
+                  <label class="btn btn-sm btn-gold audio-upload-btn">
+                    + Upload MP3(s)
+                    <input type="file" id="upload-audio-wheel" accept="audio/mpeg,audio/mp3,audio/*" multiple hidden />
+                  </label>
+                </div>
+                <div class="audio-clip-list" id="audio-list-wheel"></div>
+              </div>
+            </div>
+          </div>
+
           <div class="card-parchment removed-panel">
             <div class="panel-header-row">
               <div>
@@ -531,6 +584,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=26"></script>
+  <script type="module" src="js/app.js?v=27"></script>
 </body>
 </html>
