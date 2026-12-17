@@ -9,7 +9,7 @@
  * - Accurate slice calculation matching top pointer (12 o'clock)
  */
 
-import { sound } from './sound.js?v=14';
+import { sound } from './sound.js?v=23';
 
 export class CategoryWheel {
   constructor(canvas, categories, onResult) {
@@ -22,6 +22,7 @@ export class CategoryWheel {
     this.isSpinning = false;
     this.bulbPhase = 0;
     this.lastSliceIndex = -1;
+    this.lastPegIndex = -1;
     this.rafId = null;
     this.idleTimer = null;
 
@@ -142,10 +143,14 @@ export class CategoryWheel {
         this.bulbPhase = Math.floor(elapsed / 120) % 2;
       }
 
-      const currentSlice = this.getSliceIndexAtAngle(this.angle);
-      if (currentSlice !== this.lastSliceIndex) {
-        this.lastSliceIndex = currentSlice;
-        if (!silent) sound.playTick();
+      // Wheel of Fortune style peg clicks: 24 pegs around the rim (every 15°)
+      const pegSpacing = (Math.PI * 2) / 24;
+      const currentPeg = Math.floor(this.angle / pegSpacing);
+      if (currentPeg !== this.lastPegIndex) {
+        this.lastPegIndex = currentPeg;
+        // Speed factor goes from 1.0 (fast start) down to 0.0 (slow dramatic finish)
+        const speedFactor = Math.pow(1 - t, 3);
+        if (!silent) sound.playTick(speedFactor);
       }
 
       this.draw();

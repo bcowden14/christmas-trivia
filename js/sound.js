@@ -86,29 +86,53 @@ class SoundManager {
     });
   }
 
-  /** Crisp wooden carnival wheel peg click */
-  playTick() {
+  /** Wheel of Fortune style peg-and-flapper clack sound (speedFactor 0..1) */
+  playTick(speedFactor = 0.5) {
     const ctx = this.ensureContext();
     if (!ctx) return;
 
     const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const speed = Math.max(0, Math.min(1, Number(speedFactor) || 0.5));
+    // Slight natural peg-to-peg variation so it sounds physical, not robotic
+    const jitter = 0.96 + Math.random() * 0.08;
 
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(920, now);
-    osc.frequency.exponentialRampToValueAtTime(260, now + 0.028);
+    // 1. Hollow acrylic/wood body "tock" (signature Wheel of Fortune resonance)
+    const bodyOsc = ctx.createOscillator();
+    const bodyGain = ctx.createGain();
+    bodyOsc.type = 'triangle';
+    const startFreq = (580 + speed * 140) * jitter;
+    const endFreq = (210 + speed * 45) * jitter;
+    bodyOsc.frequency.setValueAtTime(startFreq, now);
+    bodyOsc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.022);
 
-    gain.gain.setValueAtTime(0.14, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+    const bodyVol = 0.16 - speed * 0.035;
+    bodyGain.gain.setValueAtTime(bodyVol, now);
+    bodyGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.034);
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.04);
+    bodyOsc.connect(bodyGain);
+    bodyGain.connect(ctx.destination);
+    bodyOsc.start(now);
+    bodyOsc.stop(now + 0.038);
 
-    // Subtle crisp wooden snap
-    this.playNoiseBurst(ctx, now, 0.02, 2200, 'highpass', 0.05, 1);
+    // 2. Low woody rim thump (stronger as the wheel slows down)
+    const thumpOsc = ctx.createOscillator();
+    const thumpGain = ctx.createGain();
+    thumpOsc.type = 'sine';
+    thumpOsc.frequency.setValueAtTime(175 * jitter, now);
+    thumpOsc.frequency.exponentialRampToValueAtTime(75, now + 0.028);
+
+    thumpGain.gain.setValueAtTime(0.11 - speed * 0.04, now);
+    thumpGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.032);
+
+    thumpOsc.connect(thumpGain);
+    thumpGain.connect(ctx.destination);
+    thumpOsc.start(now);
+    thumpOsc.stop(now + 0.036);
+
+    // 3. Crisp rubber/leather flapper snap off the peg
+    this.playNoiseBurst(ctx, now, 0.015, (1950 + speed * 450) * jitter, 'bandpass', 0.11, 2.2);
+    // Subtle high click transient
+    this.playNoiseBurst(ctx, now, 0.008, 4200 * jitter, 'highpass', 0.04, 1.0);
   }
 
   /** Bright sleigh-bell + glockenspiel chime when the wheel lands */

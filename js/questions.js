@@ -1,7 +1,7 @@
 /**
- * 5th Grade Christmas Pop Culture Trivia — 9 Categories & 300 Challenging Multiple-Choice Questions
+ * 5th Grade Christmas Pop Culture Trivia — 9 Categories & 500 Challenging Multiple-Choice Questions
  *
- * - 8 Pop Culture categories (25 questions each = 200)
+ * - 8 Pop Culture categories (50 questions each = 400)
  * - The 1900s throwback category (100 prominent 1900s questions)
  * Every question has 4 genuinely plausible, context-matched choices (1 correct + 3 realistic distractors).
  */
@@ -56,11 +56,11 @@ export const DEFAULT_CATEGORIES = [
     "textColor": "#FFFDF7"
   },
   {
-    "id": "books",
-    "name": "Books & Comics",
-    "shortName": "Books",
-    "icon": "📚",
-    "color": "#7C2D12",
+    "id": "food",
+    "name": "Food, Snacks & Brands",
+    "shortName": "Snacks & Food",
+    "icon": "🍕",
+    "color": "#C2410C",
     "textColor": "#FFFDF7"
   },
   {
@@ -333,6 +333,256 @@ export const QUESTION_BANK = {
         "Mr. Krabs",
         "Squidward Tentacles"
       ]
+    },
+    {
+      "q": "In the movie Elf, what is the name of the human woman Buddy falls in love with at Gimbels?",
+      "a": "Jovie",
+      "choices": [
+        "Emily",
+        "Jovie",
+        "Susan",
+        "Deb"
+      ]
+    },
+    {
+      "q": "In Home Alone, what is the name of the fictional black-and-white gangster movie Kevin plays to scare away the burglars and the pizza delivery driver?",
+      "a": "Angels with Filthy Souls",
+      "choices": [
+        "Angels with Filthy Souls",
+        "Shadows of Chicago",
+        "The Big Heist",
+        "Gangsters of New York"
+      ]
+    },
+    {
+      "q": "In Home Alone 2: Lost in New York, which famous New York City hotel does Kevin check into using his dad's credit card?",
+      "a": "The Plaza Hotel",
+      "choices": [
+        "The Waldorf Astoria",
+        "The Ritz-Carlton",
+        "The Plaza Hotel",
+        "The Empire Hotel"
+      ]
+    },
+    {
+      "q": "In How the Grinch Stole Christmas, what is the name of the Grinch's loyal dog whom he disguises as a reindeer?",
+      "a": "Max",
+      "choices": [
+        "Toby",
+        "Buster",
+        "Scout",
+        "Max"
+      ]
+    },
+    {
+      "q": "In The Polar Express, what warm beverage do the singing chefs and waiters serve to the children on the train?",
+      "a": "Hot chocolate",
+      "choices": [
+        "Apple cider",
+        "Hot chocolate",
+        "Eggnog",
+        "Peppermint tea"
+      ]
+    },
+    {
+      "q": "In The Santa Clause, what is the name of Scott Calvin's young son who believes his dad really is Santa Claus?",
+      "a": "Charlie",
+      "choices": [
+        "Charlie",
+        "Tommy",
+        "Billy",
+        "Danny"
+      ]
+    },
+    {
+      "q": "In The Nightmare Before Christmas, what is the name of the ragdoll who secretly loves Jack Skellington and tries to warn him about his Christmas plan?",
+      "a": "Sally",
+      "choices": [
+        "Wendy",
+        "Molly",
+        "Sally",
+        "Lucy"
+      ]
+    },
+    {
+      "q": "In the 1964 Rudolph the Red-Nosed Reindeer TV special, what is the name of the winged lion who rules the Island of Misfit Toys?",
+      "a": "King Moonracer",
+      "choices": [
+        "King Starlight",
+        "King Moonracer",
+        "King Snowmane",
+        "King Frostpaw"
+      ]
+    },
+    {
+      "q": "In the 1969 Frosty the Snowman TV special, what are Frosty's very first words after the magic hat brings him to life?",
+      "a": "Happy Birthday!",
+      "choices": [
+        "Merry Christmas!",
+        "Hello there!",
+        "Let's play!",
+        "Happy Birthday!"
+      ]
+    },
+    {
+      "q": "In A Christmas Story, what unusual prize does Ralphie's dad win in a newspaper contest and proudly display in the front window?",
+      "a": "A lamp shaped like a leg",
+      "choices": [
+        "A lamp shaped like a leg",
+        "A giant neon bowling pin",
+        "A silver trophy fish",
+        "A musical cuckoo clock"
+      ]
+    },
+    {
+      "q": "In The Muppet Christmas Carol, which Muppet plays the narrator, Charles Dickens?",
+      "a": "Gonzo",
+      "choices": [
+        "Fozzie Bear",
+        "Gonzo",
+        "Rowlf the Dog",
+        "Scooter"
+      ]
+    },
+    {
+      "q": "In the animated movie Rise of the Guardians, what is Santa Claus's nickname among the Guardians?",
+      "a": "North",
+      "choices": [
+        "Nick",
+        "Claus",
+        "North",
+        "Kringle"
+      ]
+    },
+    {
+      "q": "In the animated movie Klaus, what is the name of the schoolteacher in Smeerensburg who helps Jesper and Klaus?",
+      "a": "Alva",
+      "choices": [
+        "Ingrid",
+        "Freya",
+        "Astrid",
+        "Alva"
+      ]
+    },
+    {
+      "q": "In the 2000 live-action How the Grinch Stole Christmas movie, which comedy actor plays the Grinch?",
+      "a": "Jim Carrey",
+      "choices": [
+        "Jim Carrey",
+        "Will Ferrell",
+        "Mike Myers",
+        "Robin Williams"
+      ]
+    },
+    {
+      "q": "In the first Home Alone movie, what is the nickname Harry and Marv give themselves as a burglary duo?",
+      "a": "The Wet Bandits",
+      "choices": [
+        "The Sticky Bandits",
+        "The Wet Bandits",
+        "The Night Raiders",
+        "The Holiday Crooks"
+      ]
+    },
+    {
+      "q": "In the song \"The Twelve Days of Christmas,\" what gift is given on the fifth day?",
+      "a": "Five golden rings",
+      "choices": [
+        "Five silver bells",
+        "Five calling birds",
+        "Five golden rings",
+        "Five French hens"
+      ]
+    },
+    {
+      "q": "In the holiday song \"Frosty the Snowman,\" what is Frosty's nose made out of?",
+      "a": "A button",
+      "choices": [
+        "A carrot",
+        "A pinecone",
+        "A lump of coal",
+        "A button"
+      ]
+    },
+    {
+      "q": "In the song \"Rudolph the Red-Nosed Reindeer,\" how many other reindeer are named in the lyrics before Rudolph?",
+      "a": "Eight",
+      "choices": [
+        "Eight",
+        "Six",
+        "Nine",
+        "Ten"
+      ]
+    },
+    {
+      "q": "In the classic 1947 movie Miracle on 34th Street, what is the name of the New York department store where Kris Kringle works as Santa?",
+      "a": "Macy's",
+      "choices": [
+        "Gimbels",
+        "Macy's",
+        "Bloomingdale's",
+        "Sears"
+      ]
+    },
+    {
+      "q": "In the 2018 Netflix movie The Christmas Chronicles, which actor plays Santa Claus?",
+      "a": "Kurt Russell",
+      "choices": [
+        "Tim Allen",
+        "Tom Hanks",
+        "Kurt Russell",
+        "Mel Gibson"
+      ]
+    },
+    {
+      "q": "In A Charlie Brown Christmas, what musical instrument does Schroeder play while the Peanuts gang dances on stage?",
+      "a": "A toy piano",
+      "choices": [
+        "A trumpet",
+        "An accordion",
+        "A xylophone",
+        "A toy piano"
+      ]
+    },
+    {
+      "q": "In the classic poem \"'Twas the Night Before Christmas,\" what dances in the children's heads while they are nestled snug in their beds?",
+      "a": "Sugar-plums",
+      "choices": [
+        "Sugar-plums",
+        "Candy canes",
+        "Gingerbread men",
+        "Snowflakes"
+      ]
+    },
+    {
+      "q": "In The Nutcracker ballet, what is the name of the villain who battles the Nutcracker and his toy soldiers?",
+      "a": "The Mouse King",
+      "choices": [
+        "The Rat Prince",
+        "The Mouse King",
+        "The Shadow Knight",
+        "The Ice Baron"
+      ]
+    },
+    {
+      "q": "In the holiday song \"Jingle Bell Rock,\" where does the singer say they are dancing and prancing?",
+      "a": "In Jingle Bell Square",
+      "choices": [
+        "Around the town hall",
+        "Down Candy Cane Lane",
+        "In Jingle Bell Square",
+        "Under the mistletoe"
+      ]
+    },
+    {
+      "q": "In the 2018 animated movie The Grinch, which actor provides the voice of the Grinch?",
+      "a": "Benedict Cumberbatch",
+      "choices": [
+        "Steve Carell",
+        "Jack Black",
+        "Chris Pratt",
+        "Benedict Cumberbatch"
+      ]
     }
   ],
   "videogames": [
@@ -584,6 +834,256 @@ export const QUESTION_BANK = {
         "Blinky, Winky, Stinky, and Clyde",
         "Zippy, Bouncy, Sneaky, and Grumpy",
         "Blinky, Pinky, Sue, and Funky"
+      ]
+    },
+    {
+      "q": "In Minecraft, what is the name of the boss mob you must defeat in The End dimension to see the game's credits?",
+      "a": "Ender Dragon",
+      "choices": [
+        "Ender Dragon",
+        "Wither",
+        "Warden",
+        "Elder Guardian"
+      ]
+    },
+    {
+      "q": "In Minecraft, what rare block found deep in the Nether is smelted in a furnace to make Netherite Scrap?",
+      "a": "Ancient Debris",
+      "choices": [
+        "Nether Quartz",
+        "Ancient Debris",
+        "Crying Obsidian",
+        "Blackstone"
+      ]
+    },
+    {
+      "q": "In Minecraft, which friendly mob can you tame by feeding it raw cod or raw salmon?",
+      "a": "Cat",
+      "choices": [
+        "Wolf",
+        "Fox",
+        "Cat",
+        "Parrot"
+      ]
+    },
+    {
+      "q": "In Roblox, what is the name of the official free software used by creators to build and script their own games?",
+      "a": "Roblox Studio",
+      "choices": [
+        "Roblox Maker",
+        "Roblox Builder",
+        "Roblox Engine",
+        "Roblox Studio"
+      ]
+    },
+    {
+      "q": "In Fortnite Battle Royale, what is the name of the shrinking purple hazard that forces players closer together as a match goes on?",
+      "a": "The Storm",
+      "choices": [
+        "The Storm",
+        "The Fog",
+        "The Rift",
+        "The Ring"
+      ]
+    },
+    {
+      "q": "In Fortnite, what is the name of the in-game currency used to buy outfits, emotes, and the Battle Pass?",
+      "a": "V-Bucks",
+      "choices": [
+        "FortCoins",
+        "V-Bucks",
+        "Battle Gems",
+        "Star Credits"
+      ]
+    },
+    {
+      "q": "In the Super Mario series, what is the name of Bowser's mischievous son who rides in a Junior Clown Car?",
+      "a": "Bowser Jr.",
+      "choices": [
+        "Koopa Kid",
+        "Boom Boom",
+        "Bowser Jr.",
+        "Kamek"
+      ]
+    },
+    {
+      "q": "In Super Mario Odyssey, what is the name of Mario's hat-shaped ghost companion who lets him capture enemies and objects?",
+      "a": "Cappy",
+      "choices": [
+        "Tiara",
+        "Luma",
+        "FLUDD",
+        "Cappy"
+      ]
+    },
+    {
+      "q": "In Mario Kart, which item makes your kart temporarily invincible, faster, and glowing with rainbow colors?",
+      "a": "Super Star",
+      "choices": [
+        "Super Star",
+        "Golden Mushroom",
+        "Bullet Bill",
+        "Lightning Bolt"
+      ]
+    },
+    {
+      "q": "In Pokémon, what is the name of the legendary Poké Ball that can catch any wild Pokémon without ever failing?",
+      "a": "Master Ball",
+      "choices": [
+        "Ultra Ball",
+        "Master Ball",
+        "Premier Ball",
+        "Dusk Ball"
+      ]
+    },
+    {
+      "q": "In Pokémon, which Water-type Pokémon is famous for only knowing the move Splash at first before evolving into the powerful Gyarados?",
+      "a": "Magikarp",
+      "choices": [
+        "Feebas",
+        "Goldeen",
+        "Magikarp",
+        "Poliwag"
+      ]
+    },
+    {
+      "q": "In the Sonic the Hedgehog series, what is the name of the red echidna who guards the Master Emerald on Angel Island?",
+      "a": "Knuckles",
+      "choices": [
+        "Shadow",
+        "Silver",
+        "Vector",
+        "Knuckles"
+      ]
+    },
+    {
+      "q": "In Among Us, what is the name of the original spaceship map where players complete tasks in rooms like Electrical and MedBay?",
+      "a": "The Skeld",
+      "choices": [
+        "The Skeld",
+        "Polus",
+        "MIRA HQ",
+        "The Airship"
+      ]
+    },
+    {
+      "q": "In The Legend of Zelda series, what is the name of the golden relic made of three triangles representing Power, Wisdom, and Courage?",
+      "a": "The Triforce",
+      "choices": [
+        "The Master Sword",
+        "The Triforce",
+        "The Hylian Crest",
+        "The Ocarina"
+      ]
+    },
+    {
+      "q": "In Animal Crossing: New Horizons, what is the name of the owl who runs the island's museum?",
+      "a": "Blathers",
+      "choices": [
+        "Brewster",
+        "Orville",
+        "Blathers",
+        "Kapp'n"
+      ]
+    },
+    {
+      "q": "In Splatoon, what kind of sea creatures are the main playable characters called Inklings?",
+      "a": "Squids",
+      "choices": [
+        "Octopuses",
+        "Jellyfish",
+        "Crabs",
+        "Squids"
+      ]
+    },
+    {
+      "q": "In Stardew Valley, what is the name of the town where you move to restore your grandfather's old farm?",
+      "a": "Pelican Town",
+      "choices": [
+        "Pelican Town",
+        "Maple Village",
+        "Harbor Creek",
+        "Willowbrook"
+      ]
+    },
+    {
+      "q": "In Terraria, what is the name of the giant floating eyeball that is often the first boss players fight at night?",
+      "a": "Eye of Cthulhu",
+      "choices": [
+        "King Slime",
+        "Eye of Cthulhu",
+        "Skeletron",
+        "Brain of Cthulhu"
+      ]
+    },
+    {
+      "q": "In Subway Surfers, what is the name of the main skater character you start the game with?",
+      "a": "Jake",
+      "choices": [
+        "Tricky",
+        "Fresh",
+        "Jake",
+        "Spike"
+      ]
+    },
+    {
+      "q": "In Plants vs. Zombies, which plant produces the sun you need to plant more defenses in your yard?",
+      "a": "Sunflower",
+      "choices": [
+        "Peashooter",
+        "Wall-nut",
+        "Marigold",
+        "Sunflower"
+      ]
+    },
+    {
+      "q": "In Tetris, how many small squares make up every standard falling piece (Tetromino)?",
+      "a": "Four",
+      "choices": [
+        "Four",
+        "Three",
+        "Five",
+        "Six"
+      ]
+    },
+    {
+      "q": "In Undertale, what is the name of the pun-loving skeleton who wears a blue hoodie?",
+      "a": "Sans",
+      "choices": [
+        "Papyrus",
+        "Sans",
+        "Toriel",
+        "Undyne"
+      ]
+    },
+    {
+      "q": "In Fall Guys, what is the name of the prize you grab at the end of the final round to win a show?",
+      "a": "A Crown",
+      "choices": [
+        "A Golden Bean",
+        "A Trophy",
+        "A Crown",
+        "A Star Medal"
+      ]
+    },
+    {
+      "q": "In the classic 1981 arcade game Donkey Kong, what objects does Donkey Kong roll down the girders to stop Mario?",
+      "a": "Barrels",
+      "choices": [
+        "Boulders",
+        "Crates",
+        "Tires",
+        "Barrels"
+      ]
+    },
+    {
+      "q": "In Roblox, which popular pet-raising game lets players hatch eggs, trade pets, and decorate their own homes on Adoption Island?",
+      "a": "Adopt Me!",
+      "choices": [
+        "Adopt Me!",
+        "Pet Simulator X",
+        "Brookhaven",
+        "Bloxburg"
       ]
     }
   ],
@@ -837,6 +1337,256 @@ export const QUESTION_BANK = {
         "SID",
         "MOLLY"
       ]
+    },
+    {
+      "q": "In Pixar's \"WALL-E,\" what is the name of the sleek white probe robot sent to Earth to search for signs of plant life?",
+      "a": "EVE",
+      "choices": [
+        "AUTO",
+        "EVE",
+        "MO",
+        "BURN-E"
+      ]
+    },
+    {
+      "q": "In Pixar's \"Up,\" what is the name of the famous South American waterfall where Carl Fredricksen wants to land his flying house?",
+      "a": "Paradise Falls",
+      "choices": [
+        "Angel Falls",
+        "Emerald Falls",
+        "Paradise Falls",
+        "Golden Falls"
+      ]
+    },
+    {
+      "q": "In \"Monsters, Inc.,\" what is the real name of the tall, furry blue monster everyone calls Sulley?",
+      "a": "James P. Sullivan",
+      "choices": [
+        "James P. Sullivan",
+        "Henry J. Waternoose",
+        "Michael P. Sullivan",
+        "Randall B. Sullivan"
+      ]
+    },
+    {
+      "q": "In Pixar's \"Cars,\" what is the name of the quiet Route 66 town where Lightning McQueen gets stuck and has to repave the road?",
+      "a": "Radiator Springs",
+      "choices": [
+        "Carburetor County",
+        "Radiator Springs",
+        "Piston Peak",
+        "Rusty Creek"
+      ]
+    },
+    {
+      "q": "In \"The Lion King,\" what is the name of the wise mandrill who holds baby Simba up on Pride Rock?",
+      "a": "Rafiki",
+      "choices": [
+        "Zazu",
+        "Rafiki",
+        "Banzai",
+        "Pumbaa"
+      ]
+    },
+    {
+      "q": "In Disney's \"Mulan,\" what is the name of the tiny, fast-talking red dragon who tries to help Mulan become a war hero?",
+      "a": "Mushu",
+      "choices": [
+        "Cri-Kee",
+        "Khan",
+        "Mushu",
+        "Yao"
+      ]
+    },
+    {
+      "q": "In Disney's \"Tangled,\" what is the name of Rapunzel's loyal green chameleon?",
+      "a": "Pascal",
+      "choices": [
+        "Maximus",
+        "Pascal",
+        "Sebastian",
+        "Meeko"
+      ]
+    },
+    {
+      "q": "In \"Finding Dory,\" what kind of sea creature is Hank, the grumpy escape artist who helps Dory navigate the Marine Life Institute?",
+      "a": "A seven-armed octopus",
+      "choices": [
+        "A beluga whale",
+        "A giant squid",
+        "A seven-armed octopus",
+        "A sea lion"
+      ]
+    },
+    {
+      "q": "In Pixar's \"Soul,\" what musical instrument does middle-school band teacher Joe Gardner play?",
+      "a": "Piano",
+      "choices": [
+        "Trumpet",
+        "Saxophone",
+        "Piano",
+        "Double bass"
+      ]
+    },
+    {
+      "q": "In Pixar's \"Turning Red,\" what giant animal does 13-year-old Mei Lee transform into whenever she gets too excited or stressed?",
+      "a": "A red panda",
+      "choices": [
+        "A red fox",
+        "A red panda",
+        "A Siberian tiger",
+        "A grizzly bear"
+      ]
+    },
+    {
+      "q": "In Pixar's \"Luca,\" what happens to Luca and Alberto whenever they step out of the ocean and dry off on land?",
+      "a": "They transform from sea monsters into human boys",
+      "choices": [
+        "They lose the ability to speak",
+        "They transform from sea monsters into human boys",
+        "They turn invisible in sunlight",
+        "They grow wings so they can fly"
+      ]
+    },
+    {
+      "q": "In \"Elemental,\" what two elements do the main characters Ember Lumen and Wade Ripple represent?",
+      "a": "Fire and Water",
+      "choices": [
+        "Fire and Earth",
+        "Air and Water",
+        "Fire and Water",
+        "Earth and Air"
+      ]
+    },
+    {
+      "q": "In \"The Mitchells vs. the Machines,\" what is the name of the evil artificial intelligence that launches a robot uprising?",
+      "a": "PAL",
+      "choices": [
+        "HAL",
+        "PAL",
+        "ERIC",
+        "DEBORAH"
+      ]
+    },
+    {
+      "q": "In \"Paddington,\" what is Paddington Bear's favorite sandwich filling that he always keeps under his red hat?",
+      "a": "Marmalade",
+      "choices": [
+        "Peanut butter",
+        "Honey",
+        "Marmalade",
+        "Strawberry jam"
+      ]
+    },
+    {
+      "q": "In \"Sonic the Hedgehog,\" what is the name of the small Montana town where Sonic hides out before teaming up with Sheriff Tom Wachowski?",
+      "a": "Green Hills",
+      "choices": [
+        "Emerald Valley",
+        "Green Hills",
+        "Station Square",
+        "Pine Ridge"
+      ]
+    },
+    {
+      "q": "In \"Harry Potter and the Sorcerer's Stone,\" what is the name of the three-headed dog guarding the trapdoor at Hogwarts?",
+      "a": "Fluffy",
+      "choices": [
+        "Fang",
+        "Norbert",
+        "Fluffy",
+        "Buckbeak"
+      ]
+    },
+    {
+      "q": "In \"Willy Wonka & the Chocolate Factory,\" how many Golden Tickets are hidden inside Wonka Bars around the world?",
+      "a": "5",
+      "choices": [
+        "3",
+        "5",
+        "7",
+        "10"
+      ]
+    },
+    {
+      "q": "In \"The Wizard of Oz,\" what color are the magical shoes Dorothy wears in the 1939 movie?",
+      "a": "Ruby red",
+      "choices": [
+        "Silver",
+        "Emerald green",
+        "Ruby red",
+        "Golden yellow"
+      ]
+    },
+    {
+      "q": "In \"Jurassic Park,\" what kind of prehistoric insect trapped in amber provides the dinosaur DNA?",
+      "a": "A mosquito",
+      "choices": [
+        "A dragonfly",
+        "A beetle",
+        "A mosquito",
+        "A wasp"
+      ]
+    },
+    {
+      "q": "In \"Star Wars,\" what is the name of the desert planet where Luke Skywalker grows up?",
+      "a": "Tatooine",
+      "choices": [
+        "Naboo",
+        "Endor",
+        "Tatooine",
+        "Hoth"
+      ]
+    },
+    {
+      "q": "In \"Home Alone,\" what European city does Kevin McCallister's family accidentally fly to without him?",
+      "a": "Paris",
+      "choices": [
+        "London",
+        "Rome",
+        "Paris",
+        "Madrid"
+      ]
+    },
+    {
+      "q": "In \"Jumanji,\" what kind of object is the magical Jumanji game in the original 1995 movie?",
+      "a": "A wooden board game",
+      "choices": [
+        "A video game cartridge",
+        "A wooden board game",
+        "A deck of playing cards",
+        "A pinball machine"
+      ]
+    },
+    {
+      "q": "In \"Coraline,\" what do the \"Other Mother\" and \"Other Father\" have in place of eyes?",
+      "a": "Black buttons",
+      "choices": [
+        "Glass marbles",
+        "Black buttons",
+        "Silver coins",
+        "Glowing gems"
+      ]
+    },
+    {
+      "q": "In \"Kubo and the Two Strings,\" what musical instrument does Kubo play to make origami paper magically fold and come to life?",
+      "a": "A shamisen",
+      "choices": [
+        "A shamisen",
+        "A violin",
+        "A harp",
+        "A ukulele"
+      ]
+    },
+    {
+      "q": "In \"The Nightmare Before Christmas,\" what is the name of the Pumpkin King of Halloween Town?",
+      "a": "Jack Skellington",
+      "choices": [
+        "Oogie Boogie",
+        "Jack Skellington",
+        "Victor Van Dort",
+        "Zero"
+      ]
     }
   ],
   "music": [
@@ -1088,6 +1838,256 @@ export const QUESTION_BANK = {
         "\"Soul\"",
         "\"Luca\"",
         "\"Turning Red\""
+      ]
+    },
+    {
+      "q": "Which pop star released the 2024 hit song \"Espresso\"?",
+      "a": "Sabrina Carpenter",
+      "choices": [
+        "Ariana Grande",
+        "Sabrina Carpenter",
+        "Dua Lipa",
+        "Tate McRae"
+      ]
+    },
+    {
+      "q": "Which British singer-songwriter released the massive 2022 #1 hit \"As It Was\"?",
+      "a": "Harry Styles",
+      "choices": [
+        "Shawn Mendes",
+        "Harry Styles",
+        "Ed Sheeran",
+        "Niall Horan"
+      ]
+    },
+    {
+      "q": "Which pop superstar performed the 2023 Super Bowl Halftime Show on floating platforms while singing \"Umbrella\" and \"Diamonds\"?",
+      "a": "Rihanna",
+      "choices": [
+        "Beyoncé",
+        "Lady Gaga",
+        "Rihanna",
+        "Katy Perry"
+      ]
+    },
+    {
+      "q": "Which singer's 2020 hit \"Blinding Lights\" became the longest-charting song in Billboard Hot 100 history at the time?",
+      "a": "The Weeknd",
+      "choices": [
+        "Bruno Mars",
+        "The Weeknd",
+        "Post Malone",
+        "Justin Bieber"
+      ]
+    },
+    {
+      "q": "Which Disney movie features the hit song \"How Far I'll Go,\" sung by Auli'i Cravalho?",
+      "a": "\"Moana\"",
+      "choices": [
+        "\"Frozen\"",
+        "\"Encanto\"",
+        "\"Moana\"",
+        "\"Tangled\""
+      ]
+    },
+    {
+      "q": "Which four-member South Korean girl group is famous for hits like \"DDU-DU DDU-DU\" and \"How You Like That\"?",
+      "a": "BLACKPINK",
+      "choices": [
+        "TWICE",
+        "BLACKPINK",
+        "NewJeans",
+        "ITZY"
+      ]
+    },
+    {
+      "q": "Which legendary band from Liverpool, England, wrote \"Here Comes the Sun\" and \"Yellow Submarine\"?",
+      "a": "The Beatles",
+      "choices": [
+        "The Rolling Stones",
+        "Queen",
+        "The Beatles",
+        "Coldplay"
+      ]
+    },
+    {
+      "q": "Which rock band performed the stadium anthem \"We Will Rock You\" and \"Bohemian Rhapsody\"?",
+      "a": "Queen",
+      "choices": [
+        "AC/DC",
+        "Queen",
+        "Journey",
+        "Bon Jovi"
+      ]
+    },
+    {
+      "q": "Which pop singer released the 2019 hit \"bad guy\" and won five Grammy Awards at just 18 years old?",
+      "a": "Billie Eilish",
+      "choices": [
+        "Olivia Rodrigo",
+        "Lorde",
+        "Billie Eilish",
+        "Camila Cabello"
+      ]
+    },
+    {
+      "q": "Which artist teamed up with Billy Ray Cyrus on the record-breaking 2019 country-rap hit \"Old Town Road\"?",
+      "a": "Lil Nas X",
+      "choices": [
+        "Post Malone",
+        "Lil Nas X",
+        "Travis Scott",
+        "Drake"
+      ]
+    },
+    {
+      "q": "Which Taylor Swift album features the hit songs \"Shake It Off\" and \"Blank Space\"?",
+      "a": "\"1989\"",
+      "choices": [
+        "\"Fearless\"",
+        "\"Red\"",
+        "\"1989\"",
+        "\"Lover\""
+      ]
+    },
+    {
+      "q": "Which singer is known as the \"King of Pop\" and made the \"moonwalk\" dance famous?",
+      "a": "Michael Jackson",
+      "choices": [
+        "Elvis Presley",
+        "Prince",
+        "Michael Jackson",
+        "Stevie Wonder"
+      ]
+    },
+    {
+      "q": "In music notation, what does the Italian dynamic marking \"forte\" (f) tell a musician to do?",
+      "a": "Play loudly",
+      "choices": [
+        "Play softly",
+        "Play loudly",
+        "Play very slowly",
+        "Repeat the section"
+      ]
+    },
+    {
+      "q": "Which four instruments make up a standard classical string quartet?",
+      "a": "Two violins, a viola, and a cello",
+      "choices": [
+        "A violin, a viola, a cello, and a double bass",
+        "Two violins, a viola, and a cello",
+        "Two violins, a cello, and a harp",
+        "A violin, a guitar, a viola, and a cello"
+      ]
+    },
+    {
+      "q": "Which instrument is the largest and lowest-pitched member of the brass family?",
+      "a": "The tuba",
+      "choices": [
+        "The trombone",
+        "The French horn",
+        "The tuba",
+        "The baritone"
+      ]
+    },
+    {
+      "q": "How many lines are on a standard musical staff?",
+      "a": "5",
+      "choices": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "q": "Which famous composer wrote Symphony No. 9 (\"Ode to Joy\") even after he had become completely deaf?",
+      "a": "Ludwig van Beethoven",
+      "choices": [
+        "Wolfgang Amadeus Mozart",
+        "Johann Sebastian Bach",
+        "Ludwig van Beethoven",
+        "Frédéric Chopin"
+      ]
+    },
+    {
+      "q": "Which upbeat Dua Lipa song was featured on the soundtrack of the 2023 \"Barbie\" movie?",
+      "a": "\"Dance the Night\"",
+      "choices": [
+        "\"Levitating\"",
+        "\"Dance the Night\"",
+        "\"Don't Start Now\"",
+        "\"Physical\""
+      ]
+    },
+    {
+      "q": "Which country-pop singer released the 2024 hit \"A Bar Song (Tipsy)\"?",
+      "a": "Shaboozey",
+      "choices": [
+        "Morgan Wallen",
+        "Luke Combs",
+        "Shaboozey",
+        "Jelly Roll"
+      ]
+    },
+    {
+      "q": "Which pop-rock band is famous for the 2013 hit song \"Counting Stars\"?",
+      "a": "OneRepublic",
+      "choices": [
+        "Maroon 5",
+        "OneRepublic",
+        "Imagine Dragons",
+        "Coldplay"
+      ]
+    },
+    {
+      "q": "Which singing voice type is the highest among female singers?",
+      "a": "Soprano",
+      "choices": [
+        "Alto",
+        "Mezzo-soprano",
+        "Soprano",
+        "Tenor"
+      ]
+    },
+    {
+      "q": "What is the name of the wooden stick an orchestra conductor waves to keep musicians in time?",
+      "a": "A baton",
+      "choices": [
+        "A wand",
+        "A mallet",
+        "A baton",
+        "A bow"
+      ]
+    },
+    {
+      "q": "Which British singer released the global hit \"Hello\" and the album \"25\"?",
+      "a": "Adele",
+      "choices": [
+        "Adele",
+        "Sam Smith",
+        "Ellie Goulding",
+        "Jessie J"
+      ]
+    },
+    {
+      "q": "In \"The Lion King,\" which famous British singer-songwriter composed the music for \"Circle of Life\" and \"Can You Feel the Love Tonight\"?",
+      "a": "Elton John",
+      "choices": [
+        "Paul McCartney",
+        "Elton John",
+        "Phil Collins",
+        "Sting"
+      ]
+    },
+    {
+      "q": "What is the name of the small, four-stringed Hawaiian instrument that looks like a miniature guitar?",
+      "a": "Ukulele",
+      "choices": [
+        "Mandolin",
+        "Banjo",
+        "Ukulele",
+        "Sitar"
       ]
     }
   ],
@@ -1341,6 +2341,256 @@ export const QUESTION_BANK = {
         "Max",
         "Bolt"
       ]
+    },
+    {
+      "q": "In \"SpongeBob SquarePants,\" what is the name of SpongeBob's pet sea snail?",
+      "a": "Gary",
+      "choices": [
+        "Larry",
+        "Gary",
+        "Sheldon",
+        "Patrick"
+      ]
+    },
+    {
+      "q": "In \"SpongeBob SquarePants,\" what is the name of the squirrel from Texas who lives in an underwater glass treedome?",
+      "a": "Sandy Cheeks",
+      "choices": [
+        "Pearl Krabs",
+        "Mrs. Puff",
+        "Sandy Cheeks",
+        "Karen Plankton"
+      ]
+    },
+    {
+      "q": "In \"Bluey,\" what are the names of Bluey and Bingo's parents?",
+      "a": "Bandit and Chilli",
+      "choices": [
+        "Stripe and Trixie",
+        "Bandit and Chilli",
+        "Lucky and Pat",
+        "Rusty and Wendy"
+      ]
+    },
+    {
+      "q": "In \"Phineas and Ferb,\" what is the name of the boys' older sister who is always trying to \"bust\" them?",
+      "a": "Candace",
+      "choices": [
+        "Isabella",
+        "Vanessa",
+        "Candace",
+        "Stacy"
+      ]
+    },
+    {
+      "q": "In \"Gravity Falls,\" what are the names of the twin brother and sister who spend the summer with Grunkle Stan?",
+      "a": "Dipper and Mabel",
+      "choices": [
+        "Dipper and Mabel",
+        "Ford and Wendy",
+        "Soos and Pacifica",
+        "Gideon and Candy"
+      ]
+    },
+    {
+      "q": "In \"Avatar: The Last Airbender,\" what is the name of the banished Fire Nation prince who hunts the Avatar to restore his honor?",
+      "a": "Zuko",
+      "choices": [
+        "Sokka",
+        "Iroh",
+        "Zuko",
+        "Ozai"
+      ]
+    },
+    {
+      "q": "In \"The Owl House,\" what is the name of the magical realm where Luz Noceda trains to become a witch?",
+      "a": "The Boiling Isles",
+      "choices": [
+        "The Enchanted Forest",
+        "The Boiling Isles",
+        "Mewni",
+        "Amphibia"
+      ]
+    },
+    {
+      "q": "In \"Amphibia,\" what kind of creature is Sprig Plantar, Anne Boonchuy's best friend?",
+      "a": "A pink frog",
+      "choices": [
+        "A green toad",
+        "A blue newt",
+        "A pink frog",
+        "A yellow salamander"
+      ]
+    },
+    {
+      "q": "In \"Steven Universe,\" what magical gemstone is embedded in Steven's belly button?",
+      "a": "Rose Quartz",
+      "choices": [
+        "Amethyst",
+        "Garnet",
+        "Rose Quartz",
+        "Peridot"
+      ]
+    },
+    {
+      "q": "In \"We Bare Bears,\" what are the three species of bears who are brothers?",
+      "a": "Grizzly, Panda, and Polar Bear",
+      "choices": [
+        "Black Bear, Panda, and Polar Bear",
+        "Grizzly, Panda, and Polar Bear",
+        "Grizzly, Koala, and Polar Bear",
+        "Grizzly, Panda, and Sun Bear"
+      ]
+    },
+    {
+      "q": "In \"PAW Patrol,\" what is the name of the 10-year-old boy who leads the rescue pups?",
+      "a": "Ryder",
+      "choices": [
+        "Chase",
+        "Ryder",
+        "Marshall",
+        "Alex"
+      ]
+    },
+    {
+      "q": "In \"DuckTales,\" what are the names of Scrooge McDuck's three adventurous great-nephews?",
+      "a": "Huey, Dewey, and Louie",
+      "choices": [
+        "Huey, Dewey, and Louie",
+        "Alvin, Simon, and Theodore",
+        "Yakko, Wakko, and Dot",
+        "Ed, Edd, and Eddy"
+      ]
+    },
+    {
+      "q": "In \"Teenage Mutant Ninja Turtles,\" what is the name of the wise rat sensei who trained the four turtles?",
+      "a": "Master Splinter",
+      "choices": [
+        "Casey Jones",
+        "Master Splinter",
+        "Shredder",
+        "Krang"
+      ]
+    },
+    {
+      "q": "In \"Scooby-Doo,\" which member of Mystery Inc. is famous for losing her glasses and saying \"Jinkies!\"?",
+      "a": "Velma",
+      "choices": [
+        "Daphne",
+        "Velma",
+        "Shaggy",
+        "Fred"
+      ]
+    },
+    {
+      "q": "In \"The Powerpuff Girls,\" what accidental extra ingredient did Professor Utonium spill into sugar, spice, and everything nice?",
+      "a": "Chemical X",
+      "choices": [
+        "Element Z",
+        "Formula 9",
+        "Chemical X",
+        "Compound Q"
+      ]
+    },
+    {
+      "q": "In \"Ben 10,\" what is the name of the alien watch-like device that lets Ben Tennyson transform into different alien heroes?",
+      "a": "The Omnitrix",
+      "choices": [
+        "The Ultimatrix",
+        "The Omnitrix",
+        "The Chronotrix",
+        "The Galactrix"
+      ]
+    },
+    {
+      "q": "In \"Regular Show,\" what two animals are the best friends Mordecai and Rigby?",
+      "a": "A blue jay and a raccoon",
+      "choices": [
+        "A hawk and a squirrel",
+        "A blue jay and a raccoon",
+        "A pigeon and a ferret",
+        "A crow and a badger"
+      ]
+    },
+    {
+      "q": "In \"Star Wars: The Clone Wars,\" what is the name of Anakin Skywalker's Jedi Padawan?",
+      "a": "Ahsoka Tano",
+      "choices": [
+        "Sabine Wren",
+        "Ahsoka Tano",
+        "Hera Syndulla",
+        "Bo-Katan Kryze"
+      ]
+    },
+    {
+      "q": "In \"The Mandalorian,\" what is the real name of the Force-sensitive green child fans nicknamed \"Baby Yoda\"?",
+      "a": "Grogu",
+      "choices": [
+        "Greef",
+        "Grogu",
+        "Yaddle",
+        "Babu"
+      ]
+    },
+    {
+      "q": "In \"Stranger Things,\" what is the name of the small Indiana town where Eleven and her friends live?",
+      "a": "Hawkins",
+      "choices": [
+        "Derry",
+        "Hawkins",
+        "Riverdale",
+        "Sunnydale"
+      ]
+    },
+    {
+      "q": "In \"Wednesday,\" what is the name of the boarding school for outcasts that Wednesday Addams attends?",
+      "a": "Nevermore Academy",
+      "choices": [
+        "Nevermore Academy",
+        "Shadowbrook Academy",
+        "Ravenwood School",
+        "Blackthorn Academy"
+      ]
+    },
+    {
+      "q": "In \"Percy Jackson and the Olympians,\" which Greek god is Percy Jackson's father?",
+      "a": "Poseidon",
+      "choices": [
+        "Zeus",
+        "Hades",
+        "Poseidon",
+        "Apollo"
+      ]
+    },
+    {
+      "q": "In \"Ninjago: Masters of Spinjitzu,\" who is the wise older master who trains Kai, Jay, Cole, Zane, and Lloyd?",
+      "a": "Master Wu",
+      "choices": [
+        "Lord Garmadon",
+        "Master Wu",
+        "Master Chen",
+        "Sensei Yang"
+      ]
+    },
+    {
+      "q": "In \"Arthur,\" what kind of animal is Arthur Read?",
+      "a": "An aardvark",
+      "choices": [
+        "A bear",
+        "A mouse",
+        "An aardvark",
+        "A rabbit"
+      ]
+    },
+    {
+      "q": "In \"The Magic School Bus,\" what is the name of the adventurous teacher who takes her class on wild science field trips?",
+      "a": "Ms. Frizzle",
+      "choices": [
+        "Ms. Frizzle",
+        "Ms. Honey",
+        "Ms. Krabappel",
+        "Ms. Puff"
+      ]
     }
   ],
   "superheroes": [
@@ -1593,257 +2843,757 @@ export const QUESTION_BANK = {
         "A red panda",
         "A ferret"
       ]
+    },
+    {
+      "q": "What is the name of the Brooklyn teenager who becomes Spider-Man in \"Spider-Man: Into the Spider-Verse\"?",
+      "a": "Miles Morales",
+      "choices": [
+        "Miles Morales",
+        "Peter Parker",
+        "Miguel O'Hara",
+        "Gwen Stacy"
+      ]
+    },
+    {
+      "q": "How many Infinity Stones are needed to complete the Infinity Gauntlet in the Marvel Cinematic Universe?",
+      "a": "6",
+      "choices": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "q": "What is the name of the giant rainbow bridge that connects Asgard to the other Nine Realms in Marvel's \"Thor\"?",
+      "a": "The Bifrost",
+      "choices": [
+        "The Bifrost",
+        "The Tesseract",
+        "The Sanctum",
+        "The Helicarrier"
+      ]
+    },
+    {
+      "q": "What indestructible fictional metal is bonded to Wolverine's skeleton and claws in \"X-Men\"?",
+      "a": "Adamantium",
+      "choices": [
+        "Adamantium",
+        "Vibranium",
+        "Uru",
+        "Promethium"
+      ]
+    },
+    {
+      "q": "What is the name of T'Challa's brilliant younger sister who designs Wakanda's high-tech gadgets and suits in \"Black Panther\"?",
+      "a": "Shuri",
+      "choices": [
+        "Shuri",
+        "Okoye",
+        "Nakia",
+        "Ramonda"
+      ]
+    },
+    {
+      "q": "What glowing device in Tony Stark's chest originally kept shrapnel from reaching his heart and powered his Iron Man armor?",
+      "a": "The Arc Reactor",
+      "choices": [
+        "The Arc Reactor",
+        "The Cosmic Cube",
+        "The Quantum Core",
+        "The Fusion Drive"
+      ]
+    },
+    {
+      "q": "What was the name of Captain America's best friend who later became the Winter Soldier?",
+      "a": "Bucky Barnes",
+      "choices": [
+        "Bucky Barnes",
+        "Sam Wilson",
+        "Clint Barton",
+        "Scott Lang"
+      ]
+    },
+    {
+      "q": "What is the name of Peter Quill's superhero alter ego in \"Guardians of the Galaxy\"?",
+      "a": "Star-Lord",
+      "choices": [
+        "Star-Lord",
+        "Nova",
+        "Adam Warlock",
+        "Yondu"
+      ]
+    },
+    {
+      "q": "What is the name of the major newspaper in Metropolis where Clark Kent works as a reporter?",
+      "a": "The Daily Planet",
+      "choices": [
+        "The Daily Planet",
+        "The Daily Bugle",
+        "The Gotham Gazette",
+        "The Metropolis Times"
+      ]
+    },
+    {
+      "q": "What was the name of Superman's destroyed home planet?",
+      "a": "Krypton",
+      "choices": [
+        "Krypton",
+        "Tamaran",
+        "Thanagar",
+        "Oa"
+      ]
+    },
+    {
+      "q": "What is the name of Batman's first Robin, who later grows up to become the hero Nightwing?",
+      "a": "Dick Grayson",
+      "choices": [
+        "Dick Grayson",
+        "Jason Todd",
+        "Tim Drake",
+        "Damian Wayne"
+      ]
+    },
+    {
+      "q": "What is the name of the hidden island of Amazon warriors where Wonder Woman grew up?",
+      "a": "Themyscira",
+      "choices": [
+        "Themyscira",
+        "Atlantis",
+        "Genosha",
+        "Apokolips"
+      ]
+    },
+    {
+      "q": "What glowing piece of jewelry gives a Green Lantern the power to create solid green constructs using willpower?",
+      "a": "A Power Ring",
+      "choices": [
+        "A Power Ring",
+        "A Mother Box",
+        "A Star Sapphire",
+        "A Cosmic Staff"
+      ]
+    },
+    {
+      "q": "Which Teen Titans hero can transform into almost any green animal on Earth?",
+      "a": "Beast Boy",
+      "choices": [
+        "Beast Boy",
+        "Cyborg",
+        "Raven",
+        "Starfire"
+      ]
+    },
+    {
+      "q": "What is the name of Han Solo's famous spaceship in \"Star Wars\"?",
+      "a": "The Millennium Falcon",
+      "choices": [
+        "The Millennium Falcon",
+        "The Razor Crest",
+        "The Ghost",
+        "The Enterprise"
+      ]
+    },
+    {
+      "q": "What is the name of the icy planet where the Rebel Alliance sets up Echo Base at the start of \"The Empire Strikes Back\"?",
+      "a": "Hoth",
+      "choices": [
+        "Hoth",
+        "Endor",
+        "Naboo",
+        "Mustafar"
+      ]
+    },
+    {
+      "q": "What rare, lightsaber-resistant metal is Mandalorian armor famously forged from in \"Star Wars\"?",
+      "a": "Beskar",
+      "choices": [
+        "Beskar",
+        "Durasteel",
+        "Cortosis",
+        "Phrik"
+      ]
+    },
+    {
+      "q": "Which Jedi Master trained Anakin Skywalker and later watched over young Luke Skywalker on Tatooine?",
+      "a": "Obi-Wan Kenobi",
+      "choices": [
+        "Obi-Wan Kenobi",
+        "Mace Windu",
+        "Qui-Gon Jinn",
+        "Plo Koon"
+      ]
+    },
+    {
+      "q": "What is the name of the giant moon-sized space station built by the Galactic Empire that can destroy an entire planet?",
+      "a": "The Death Star",
+      "choices": [
+        "The Death Star",
+        "Starkiller Base",
+        "Star Destroyer",
+        "The Executor"
+      ]
+    },
+    {
+      "q": "What is the name of the famous starship commanded by Captain James T. Kirk in the original \"Star Trek\" series?",
+      "a": "USS Enterprise",
+      "choices": [
+        "USS Enterprise",
+        "USS Voyager",
+        "USS Defiant",
+        "USS Discovery"
+      ]
+    },
+    {
+      "q": "What logical, pointy-eared alien species does First Officer Spock belong to in \"Star Trek\"?",
+      "a": "Vulcan",
+      "choices": [
+        "Vulcan",
+        "Klingon",
+        "Romulan",
+        "Andorian"
+      ]
+    },
+    {
+      "q": "What is the name of the loyal yellow Autobot scout in \"Transformers\" who often transforms into a Chevrolet Camaro?",
+      "a": "Bumblebee",
+      "choices": [
+        "Bumblebee",
+        "Jazz",
+        "Ironhide",
+        "Ratchet"
+      ]
+    },
+    {
+      "q": "In \"Back to the Future,\" what speed must Doc Brown's DeLorean reach to travel through time?",
+      "a": "88 mph",
+      "choices": [
+        "88 mph",
+        "65 mph",
+        "100 mph",
+        "120 mph"
+      ]
+    },
+    {
+      "q": "In \"Jurassic Park,\" how do scientists originally obtain the dinosaur DNA they use to clone dinosaurs?",
+      "a": "From mosquitoes preserved in amber",
+      "choices": [
+        "From mosquitoes preserved in amber",
+        "From frozen fossils in Antarctica",
+        "From deep-sea volcanic vents",
+        "From meteorites found in Mexico"
+      ]
+    },
+    {
+      "q": "In \"Doctor Who,\" what does the Doctor's time-traveling spacecraft, the TARDIS, look like on the outside?",
+      "a": "A blue British police box",
+      "choices": [
+        "A blue British police box",
+        "A red London telephone booth",
+        "A silver rocket ship",
+        "A yellow submarine"
+      ]
     }
   ],
-  "books": [
+  "food": [
     {
-      "q": "In \"Diary of a Wimpy Kid,\" what is the name of Greg Heffley's best friend who is famous for saying \"Zoo-Wee Mama!\"?",
-      "a": "Rowley Jefferson",
+      "q": "Which flavor replaced Lime in the original Skittles bag in 2013 before Lime returned in 2021?",
+      "a": "Green Apple",
       "choices": [
-        "Rowley Jefferson",
-        "Fregley",
-        "Chirag Gupta",
-        "Bryce Anderson"
+        "Green Apple",
+        "Kiwi",
+        "Watermelon",
+        "Pear"
       ]
     },
     {
-      "q": "In \"Diary of a Wimpy Kid,\" what is the name of Greg's older brother Rodrick's rock band?",
-      "a": "Löded Diper",
+      "q": "What do the two M's in M&M's stand for?",
+      "a": "Mars and Murrie",
       "choices": [
-        "Löded Diper",
-        "The Cheese Touch",
-        "Twisted Wizard",
-        "The Garage Bandits"
+        "Mars and Murrie",
+        "Milk and Malt",
+        "Melt and Munch",
+        "Miller and Moore"
       ]
     },
     {
-      "q": "In Dav Pilkey's \"Dog Man\" graphic novels, what is the name of the orange cat who starts out as a supervillain and later becomes a loving dad to Li'l Petey?",
-      "a": "Petey",
+      "q": "Which candy company manufactures Reese's Peanut Butter Cups?",
+      "a": "The Hershey Company",
       "choices": [
-        "Petey",
-        "Flippy",
-        "Piggy",
-        "Crunky"
+        "The Hershey Company",
+        "Mars Incorporated",
+        "Mondelez International",
+        "Ferrara Candy Company"
       ]
     },
     {
-      "q": "Who are the two fictional fourth-grade friends who supposedly create the \"Dog Man\" comic books?",
-      "a": "George Beard and Harold Hutchins",
+      "q": "What is the famous two-part slogan for Sour Patch Kids?",
+      "a": "First they're sour, then they're sweet",
       "choices": [
-        "George Beard and Harold Hutchins",
-        "Greg Heffley and Rowley Jefferson",
-        "Jack and Annie",
-        "Nate Wright and Francis Pope"
+        "First they're sour, then they're sweet",
+        "Taste the tangy, love the sweet",
+        "Sour on the outside, sweet on the inside",
+        "Pucker up, then power up"
       ]
     },
     {
-      "q": "In \"Captain Underpants,\" what sound makes Principal Krupp instantly transform into Captain Underpants?",
-      "a": "Snapping fingers",
+      "q": "What is the name of the chewy, crunchy bite-sized Nerds candy that became a huge hit in 2020?",
+      "a": "Nerds Gummy Clusters",
       "choices": [
-        "Snapping fingers",
-        "Ringing the school bell",
-        "Whistling a superhero tune",
-        "Clapping hands twice"
+        "Nerds Gummy Clusters",
+        "Nerds Chewy Drops",
+        "Nerds Crunch Bites",
+        "Nerds Rainbow Pops"
       ]
     },
     {
-      "q": "What is the name of the three-headed dog that guards the trapdoor on the third floor in \"Harry Potter and the Sorcerer's Stone\"?",
-      "a": "Fluffy",
+      "q": "In Japan, Kit Kat is a popular good-luck gift for students because its name sounds like a Japanese phrase meaning what?",
+      "a": "You will surely win",
       "choices": [
-        "Fluffy",
-        "Fang",
-        "Norbert",
-        "Buckbeak"
+        "You will surely win",
+        "Sweet good fortune",
+        "Break for happiness",
+        "Lucky chocolate bar"
       ]
     },
     {
-      "q": "What magical sport do Hogwarts students play on flying broomsticks in the \"Harry Potter\" series?",
-      "a": "Quidditch",
+      "q": "Besides milk chocolate, what three main ingredients are inside a classic Snickers bar?",
+      "a": "Nougat, caramel, and peanuts",
       "choices": [
-        "Quidditch",
-        "Gobstones",
-        "Wizard's Chess",
-        "Exploding Snap"
+        "Nougat, caramel, and peanuts",
+        "Nougat, fudge, and almonds",
+        "Marshmallow, caramel, and peanuts",
+        "Toffee, caramel, and hazelnuts"
       ]
     },
     {
-      "q": "Which Hogwarts house has a badger as its animal mascot?",
-      "a": "Hufflepuff",
+      "q": "In Twix commercials, what is the playful rivalry between the two bars inside every package?",
+      "a": "Left Twix vs. Right Twix",
       "choices": [
-        "Hufflepuff",
-        "Ravenclaw",
-        "Slytherin",
-        "Gryffindor"
+        "Left Twix vs. Right Twix",
+        "Top Twix vs. Bottom Twix",
+        "Sweet Twix vs. Crunchy Twix",
+        "Original Twix vs. Classic Twix"
       ]
     },
     {
-      "q": "In \"Percy Jackson & the Olympians,\" which Greek god is Percy's father?",
-      "a": "Poseidon",
+      "q": "What is the name of the colorful toucan mascot for Froot Loops cereal?",
+      "a": "Toucan Sam",
       "choices": [
-        "Poseidon",
-        "Zeus",
-        "Hades",
-        "Apollo"
+        "Toucan Sam",
+        "Toucan Tony",
+        "Toucan Pete",
+        "Toucan Lou"
       ]
     },
     {
-      "q": "What everyday object does Percy Jackson's celestial bronze sword, Riptide, disguise itself as when it is in his pocket?",
-      "a": "A ballpoint pen",
+      "q": "What are the names of the three elf mascots on the Rice Krispies cereal box?",
+      "a": "Snap, Crackle, and Pop",
       "choices": [
-        "A ballpoint pen",
-        "A silver wristwatch",
-        "A bronze pocketknife",
-        "A brass keychain"
+        "Snap, Crackle, and Pop",
+        "Zip, Zap, and Zoom",
+        "Crunch, Munch, and Pop",
+        "Flip, Flap, and Pop"
       ]
     },
     {
-      "q": "In the first \"Wings of Fire\" book, \"The Dragonet Prophecy,\" what tribe of dragons does Clay belong to?",
-      "a": "MudWings",
+      "q": "What is the name of the leprechaun mascot for Lucky Charms cereal?",
+      "a": "Lucky the Leprechaun",
       "choices": [
-        "MudWings",
-        "SandWings",
-        "SeaWings",
-        "SkyWings"
+        "Lucky the Leprechaun",
+        "Clover the Leprechaun",
+        "Charlie the Leprechaun",
+        "Paddy the Leprechaun"
       ]
     },
     {
-      "q": "Who is the author of the bestselling \"Wings of Fire\" fantasy book series?",
-      "a": "Tui T. Sutherland",
+      "q": "What is Tony the Tiger's famous catchphrase for Frosted Flakes?",
+      "a": "They're Grrreat!",
       "choices": [
-        "Tui T. Sutherland",
-        "Erin Hunter",
-        "Rick Riordan",
-        "Shannon Messenger"
+        "They're Grrreat!",
+        "They're Roaring Good!",
+        "They're Totally Tiger-ific!",
+        "They're Super Sweet!"
       ]
     },
     {
-      "q": "In Aaron Blabey's \"The Bad Guys\" book series, which animal is the leader of the reformed villain crew?",
-      "a": "Mr. Wolf",
+      "q": "What is the name of the pirate villain who tries to steal Cap'n Crunch cereal?",
+      "a": "Jean LaFoote",
       "choices": [
-        "Mr. Wolf",
-        "Mr. Shark",
-        "Mr. Snake",
-        "Mr. Piranha"
+        "Jean LaFoote",
+        "Captain Blackbeard",
+        "King Soggy",
+        "Pete the Pirate"
       ]
     },
     {
-      "q": "In the \"Magic Tree House\" series, what are the names of the brother and sister who travel through time in their tree house?",
-      "a": "Jack and Annie",
+      "q": "What kind of bird is Sonny, the energetic mascot for Cocoa Puffs?",
+      "a": "A cuckoo bird",
       "choices": [
-        "Jack and Annie",
-        "Dipper and Mabel",
-        "Peter and Lucy",
-        "Max and Ruby"
+        "A cuckoo bird",
+        "A toucan",
+        "A rooster",
+        "A parrot"
       ]
     },
     {
-      "q": "In Roald Dahl's \"Matilda,\" what special mental ability does Matilda discover she has?",
-      "a": "Moving objects with her mind",
+      "q": "What is the name of the purple, pear-shaped McDonald's mascot who went viral in 2023 with a birthday shake?",
+      "a": "Grimace",
       "choices": [
-        "Moving objects with her mind",
-        "Turning invisible whenever she whispers",
-        "Talking to animals in the schoolyard",
-        "Reading people's thoughts from across the room"
+        "Grimace",
+        "Hamburglar",
+        "Mayor McCheese",
+        "Birdie"
       ]
     },
     {
-      "q": "In \"Charlie and the Chocolate Factory,\" which greedy kid falls into the chocolate river?",
-      "a": "Augustus Gloop",
+      "q": "Which iconic McDonald's menu item was invented in 1967 by a franchise owner in Pittsburgh?",
+      "a": "The Big Mac",
       "choices": [
-        "Augustus Gloop",
-        "Mike Teavee",
-        "Veruca Salt",
-        "Violet Beauregarde"
+        "The Big Mac",
+        "Chicken McNuggets",
+        "The Filet-O-Fish",
+        "The Quarter Pounder"
       ]
     },
     {
-      "q": "In Roald Dahl's \"The BFG,\" what do the letters \"BFG\" stand for?",
-      "a": "Big Friendly Giant",
+      "q": "What animals appear on Chick-fil-A billboards holding signs that read 'Eat Mor Chikin'?",
+      "a": "Cows",
       "choices": [
-        "Big Friendly Giant",
-        "Brave Forest Guardian",
-        "Best Flying Goblin",
-        "Bold Forgotten Giant"
+        "Cows",
+        "Pigs",
+        "Chickens",
+        "Sheep"
       ]
     },
     {
-      "q": "In Kazu Kibuishi's \"Amulet\" graphic novel series, what is the name of the girl who finds the magical glowing stonekeeper necklace?",
-      "a": "Emily Hayes",
+      "q": "On which day of the week are all Chick-fil-A restaurants closed?",
+      "a": "Sunday",
       "choices": [
-        "Emily Hayes",
-        "Raina Telgemeier",
-        "Sophie Foster",
-        "Annabeth Chase"
+        "Sunday",
+        "Monday",
+        "Wednesday",
+        "Saturday"
       ]
     },
     {
-      "q": "In \"Charlotte's Web,\" what are the very first two words Charlotte spins into her web to save Wilbur?",
-      "a": "Some Pig",
+      "q": "What distinctive shape are Wendy's hamburger patties?",
+      "a": "Square",
       "choices": [
-        "Some Pig",
-        "Terrific",
-        "Humble",
-        "Radiant"
+        "Square",
+        "Round",
+        "Triangle",
+        "Oval"
       ]
     },
     {
-      "q": "In Louis Sachar's novel \"Holes,\" what is unusual about the main character's name, Stanley Yelnats?",
-      "a": "It is a palindrome spelled the same backward and forward",
+      "q": "What is the name of Wendy's signature frozen dairy dessert?",
+      "a": "Frosty",
       "choices": [
-        "It is a palindrome spelled the same backward and forward",
-        "It is an anagram of the camp warden's name",
-        "It uses every single vowel in the alphabet",
-        "It was taken from a famous outlaw's nickname"
+        "Frosty",
+        "Blizzard",
+        "McFlurry",
+        "Concrete"
       ]
     },
     {
-      "q": "In R. J. Palacio's \"Wonder,\" what is the name of the fifth-grade boy starting at Beecher Prep who loved wearing an astronaut helmet as a little kid?",
-      "a": "Auggie Pullman",
+      "q": "What is the name of the crunchy corn taco shell coated in Doritos seasoning sold at Taco Bell?",
+      "a": "Doritos Locos Tacos",
       "choices": [
-        "Auggie Pullman",
-        "Jack Will",
-        "Julian Albans",
-        "Amos Conti"
+        "Doritos Locos Tacos",
+        "Doritos Crunchwrap",
+        "Nacho Cheese Gordita",
+        "Doritos Chalupa"
       ]
     },
     {
-      "q": "In Peter Brown's novel \"The Wild Robot,\" what is the name of the young gosling that Roz the robot adopts and raises?",
-      "a": "Brightbill",
+      "q": "Which fast food chain originally launched Mountain Dew Baja Blast as an exclusive drink?",
+      "a": "Taco Bell",
       "choices": [
-        "Brightbill",
-        "Fink",
-        "Chitchat",
-        "Loudwing"
+        "Taco Bell",
+        "McDonald's",
+        "Burger King",
+        "Wendy's"
       ]
     },
     {
-      "q": "Who is the author of the spooky \"Goosebumps\" book series, including \"Night of the Living Dummy\"?",
-      "a": "R. L. Stine",
+      "q": "On In-N-Out Burger's 'Not So Secret Menu,' what does ordering a burger 'Animal Style' include?",
+      "a": "Mustard-cooked patty, pickles, grilled onions, and extra spread",
       "choices": [
-        "R. L. Stine",
-        "Roald Dahl",
-        "Jeff Kinney",
-        "Lemony Snicket"
+        "Mustard-cooked patty, pickles, grilled onions, and extra spread",
+        "Bacon, jalapeños, and barbecue sauce",
+        "Two extra patties and melted cheddar cheese",
+        "Onion rings, ranch dressing, and shredded lettuce"
       ]
     },
     {
-      "q": "What is the name of the creepy ventriloquist dummy who appears in multiple \"Goosebumps\" books?",
-      "a": "Slappy",
+      "q": "What is the name of Subway's classic 12-inch sandwich size?",
+      "a": "Footlong",
       "choices": [
-        "Slappy",
-        "Chucky",
-        "Wally",
-        "Mr. Wood"
+        "Footlong",
+        "Yardstick",
+        "Mega Sub",
+        "Big Twelve"
       ]
     },
     {
-      "q": "In Dr. Seuss's \"The Lorax,\" what are the colorful tufted trees that the Once-ler chops down to make Thneeds?",
-      "a": "Truffula Trees",
+      "q": "How many dots are shown on the classic Domino's Pizza logo?",
+      "a": "Three",
       "choices": [
-        "Truffula Trees",
-        "Bar-ba-loot Trees",
-        "Sneetch Trees",
-        "Swomee-Swan Trees"
+        "Three",
+        "Four",
+        "Five",
+        "Six"
+      ]
+    },
+    {
+      "q": "What object is represented by the red shape in the Pizza Hut logo?",
+      "a": "A red roof",
+      "choices": [
+        "A red roof",
+        "A pizza slice",
+        "A chef's hat",
+        "A delivery box"
+      ]
+    },
+    {
+      "q": "What do Dairy Queen employees famously do with a Blizzard before handing it to you?",
+      "a": "Flip it upside down",
+      "choices": [
+        "Flip it upside down",
+        "Spin it on their finger",
+        "Ring a counter bell",
+        "Tap the cup twice"
+      ]
+    },
+    {
+      "q": "What does the Spanish-inspired brand name 'Doritos' roughly translate to in English?",
+      "a": "Little golden things",
+      "choices": [
+        "Little golden things",
+        "Crunchy triangles",
+        "Spicy corn chips",
+        "Little cheese bites"
+      ]
+    },
+    {
+      "q": "What is the name of the most famous spicy purple-bag flavor of Takis?",
+      "a": "Fuego",
+      "choices": [
+        "Fuego",
+        "Nitro",
+        "Blue Heat",
+        "Crunchy Fajita"
+      ]
+    },
+    {
+      "q": "What is the name of the sunglasses-wearing cheetah mascot for Cheetos?",
+      "a": "Chester Cheetah",
+      "choices": [
+        "Chester Cheetah",
+        "Charlie Cheetah",
+        "Chase Cheetah",
+        "Chico Cheetah"
+      ]
+    },
+    {
+      "q": "What is the official name of the orange cheesy dust that sticks to your fingers when you eat Cheetos?",
+      "a": "Cheetle",
+      "choices": [
+        "Cheetle",
+        "Cheesedust",
+        "Cheeto Flake",
+        "Orange Zing"
+      ]
+    },
+    {
+      "q": "What is the full name of the mustachioed mascot on the Pringles can?",
+      "a": "Julius Pringles",
+      "choices": [
+        "Julius Pringles",
+        "Mr. Crisp",
+        "Barnaby Pringles",
+        "Arthur Pringles"
+      ]
+    },
+    {
+      "q": "What mathematical saddle shape is a Pringles chip, which allows them to stack neatly without breaking?",
+      "a": "Hyperbolic paraboloid",
+      "choices": [
+        "Hyperbolic paraboloid",
+        "Concave oval",
+        "Flat hexagon",
+        "Parabolic cylinder"
+      ]
+    },
+    {
+      "q": "What is the famous slogan for Pepperidge Farm Goldfish crackers?",
+      "a": "The snack that smiles back",
+      "choices": [
+        "The snack that smiles back",
+        "Crunchy little fish",
+        "Swim into flavor",
+        "Baked to make you grin"
+      ]
+    },
+    {
+      "q": "In which year was the Oreo cookie first introduced in the United States?",
+      "a": "1912",
+      "choices": [
+        "1912",
+        "1925",
+        "1938",
+        "1950"
+      ]
+    },
+    {
+      "q": "What is the name of the Oreo variety that has twice as much creme filling as a regular Oreo?",
+      "a": "Double Stuf",
+      "choices": [
+        "Double Stuf",
+        "Mega Stuf",
+        "Extra Creme",
+        "Super Stuf"
+      ]
+    },
+    {
+      "q": "Which breakfast food company invented Pop-Tarts in 1964?",
+      "a": "Kellogg's",
+      "choices": [
+        "Kellogg's",
+        "General Mills",
+        "Post",
+        "Nabisco"
+      ]
+    },
+    {
+      "q": "In which U.S. city was Coca-Cola invented in 1886?",
+      "a": "Atlanta, Georgia",
+      "choices": [
+        "Atlanta, Georgia",
+        "New York, New York",
+        "Chicago, Illinois",
+        "Dallas, Texas"
+      ]
+    },
+    {
+      "q": "For which college football team was Gatorade originally invented in 1965?",
+      "a": "Florida Gators",
+      "choices": [
+        "Florida Gators",
+        "Alabama Crimson Tide",
+        "Texas Longhorns",
+        "Ohio State Buckeyes"
+      ]
+    },
+    {
+      "q": "Which two YouTubers co-founded the Prime Hydration drink brand in 2022?",
+      "a": "Logan Paul and KSI",
+      "choices": [
+        "Logan Paul and KSI",
+        "MrBeast and Airrack",
+        "Dude Perfect and Mark Rober",
+        "Jake Paul and Ryan Trahan"
+      ]
+    },
+    {
+      "q": "What two citrus flavors are combined in a classic Sprite soda?",
+      "a": "Lemon and lime",
+      "choices": [
+        "Lemon and lime",
+        "Orange and lemon",
+        "Grapefruit and lime",
+        "Lime and tangerine"
+      ]
+    },
+    {
+      "q": "How many different flavors are famously blended together in Dr Pepper?",
+      "a": "23",
+      "choices": [
+        "23",
+        "12",
+        "18",
+        "31"
+      ]
+    },
+    {
+      "q": "What number is hidden inside the pink 'BR' letters of the Baskin-Robbins logo?",
+      "a": "31",
+      "choices": [
+        "31",
+        "24",
+        "15",
+        "50"
+      ]
+    },
+    {
+      "q": "In which U.S. state was Ben & Jerry's ice cream founded in 1978?",
+      "a": "Vermont",
+      "choices": [
+        "Vermont",
+        "Maine",
+        "Massachusetts",
+        "New York"
+      ]
+    },
+    {
+      "q": "What is Crumbl Cookies famous for doing to its menu every single week?",
+      "a": "Rotating in new cookie flavors",
+      "choices": [
+        "Rotating in new cookie flavors",
+        "Giving away free milk",
+        "Changing the shape of its cookies",
+        "Offering only one flavor per day"
+      ]
+    },
+    {
+      "q": "What has been Dippin' Dots' famous slogan since it was invented in 1988?",
+      "a": "The Ice Cream of the Future",
+      "choices": [
+        "The Ice Cream of the Future",
+        "Tiny Drops of Joy",
+        "Frozen Fun in Every Bead",
+        "The Coolest Dots on Earth"
+      ]
+    },
+    {
+      "q": "What is the name of the chocolate and snack brand launched by YouTuber MrBeast in 2022?",
+      "a": "Feastables",
+      "choices": [
+        "Feastables",
+        "Beast Bites",
+        "Crunchables",
+        "Mr. Sweets"
+      ]
+    },
+    {
+      "q": "What mythical creature is featured on the green Starbucks logo?",
+      "a": "A two-tailed mermaid (siren)",
+      "choices": [
+        "A two-tailed mermaid (siren)",
+        "A winged dragon",
+        "A sea serpent",
+        "A golden phoenix"
+      ]
+    },
+    {
+      "q": "What kind of nut is the main flavor in Nutella spread?",
+      "a": "Hazelnut",
+      "choices": [
+        "Hazelnut",
+        "Peanut",
+        "Almond",
+        "Walnut"
+      ]
+    },
+    {
+      "q": "Which U.S. president was famous for keeping a jar of Jelly Belly jelly beans on his desk in the Oval Office?",
+      "a": "Ronald Reagan",
+      "choices": [
+        "Ronald Reagan",
+        "John F. Kennedy",
+        "Abraham Lincoln",
+        "Barack Obama"
       ]
     }
   ],
@@ -2096,6 +3846,256 @@ export const QUESTION_BANK = {
         "Every 2 years",
         "Every 5 years",
         "Every 3 years"
+      ]
+    },
+    {
+      "q": "How many points is a touchdown worth in American football before the extra-point attempt?",
+      "a": "6",
+      "choices": [
+        "6",
+        "7",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "q": "What is the name of the championship trophy awarded to the winner of the NFL's Super Bowl?",
+      "a": "The Vince Lombardi Trophy",
+      "choices": [
+        "The Vince Lombardi Trophy",
+        "The Stanley Cup",
+        "The Larry O'Brien Trophy",
+        "The Commissioner's Trophy"
+      ]
+    },
+    {
+      "q": "How many players from one team are allowed on the court at the same time during a regulation basketball game?",
+      "a": "5",
+      "choices": [
+        "5",
+        "6",
+        "7",
+        "4"
+      ]
+    },
+    {
+      "q": "In baseball, what is it called when a batter hits a home run with all three bases loaded?",
+      "a": "A grand slam",
+      "choices": [
+        "A grand slam",
+        "A hat trick",
+        "A triple play",
+        "A walk-off"
+      ]
+    },
+    {
+      "q": "What is the name of the famous championship trophy awarded each year to the winner of the NHL playoffs?",
+      "a": "The Stanley Cup",
+      "choices": [
+        "The Stanley Cup",
+        "The Vince Lombardi Trophy",
+        "The Heisman Trophy",
+        "The Davis Cup"
+      ]
+    },
+    {
+      "q": "In soccer, which player is the only one on a team allowed to use their hands inside the penalty area?",
+      "a": "The goalkeeper",
+      "choices": [
+        "The goalkeeper",
+        "The striker",
+        "The midfielder",
+        "The team captain"
+      ]
+    },
+    {
+      "q": "In tennis, what word is used to announce a score of zero?",
+      "a": "Love",
+      "choices": [
+        "Love",
+        "Deuce",
+        "Fault",
+        "Let"
+      ]
+    },
+    {
+      "q": "In golf, what is the term for completing a hole in one stroke under par?",
+      "a": "A birdie",
+      "choices": [
+        "A birdie",
+        "An eagle",
+        "A bogey",
+        "An albatross"
+      ]
+    },
+    {
+      "q": "Which Jamaican sprinter holds the world record for both the 100-meter and 200-meter dashes?",
+      "a": "Usain Bolt",
+      "choices": [
+        "Usain Bolt",
+        "Carl Lewis",
+        "Noah Lyles",
+        "Michael Johnson"
+      ]
+    },
+    {
+      "q": "Which American swimmer has won more Olympic gold medals (23) than any other athlete in history?",
+      "a": "Michael Phelps",
+      "choices": [
+        "Michael Phelps",
+        "Katie Ledecky",
+        "Ryan Lochte",
+        "Caeleb Dressel"
+      ]
+    },
+    {
+      "q": "Which city hosted the 2024 Summer Olympic Games?",
+      "a": "Paris",
+      "choices": [
+        "Paris",
+        "Tokyo",
+        "London",
+        "Los Angeles"
+      ]
+    },
+    {
+      "q": "What is the real first name of the famous YouTuber known as MrBeast?",
+      "a": "Jimmy",
+      "choices": [
+        "Jimmy",
+        "Ryan",
+        "Mark",
+        "Logan"
+      ]
+    },
+    {
+      "q": "Which former NASA engineer is famous on YouTube for building glitter-bomb packages and squirrel obstacle courses?",
+      "a": "Mark Rober",
+      "choices": [
+        "Mark Rober",
+        "Marques Brownlee",
+        "Colin Furze",
+        "William Osman"
+      ]
+    },
+    {
+      "q": "What is the name of the kid-friendly YouTube channel that started with a boy reviewing toys and grew into a huge toy brand?",
+      "a": "Ryan's World",
+      "choices": [
+        "Ryan's World",
+        "Blippi",
+        "Vlad and Niki",
+        "Like Nastya"
+      ]
+    },
+    {
+      "q": "What milestone award does YouTube send to a creator when their channel reaches 1 million subscribers?",
+      "a": "The Gold Creator Award",
+      "choices": [
+        "The Gold Creator Award",
+        "The Silver Creator Award",
+        "The Diamond Creator Award",
+        "The Ruby Creator Award"
+      ]
+    },
+    {
+      "q": "In what year was YouTube founded and its very first video (\"Me at the zoo\") uploaded?",
+      "a": "2005",
+      "choices": [
+        "2005",
+        "2001",
+        "2008",
+        "2010"
+      ]
+    },
+    {
+      "q": "In the daily word puzzle game Wordle, how many tries do you get to guess the secret five-letter word?",
+      "a": "6",
+      "choices": [
+        "6",
+        "5",
+        "7",
+        "4"
+      ]
+    },
+    {
+      "q": "What popular brand of foam-dart blasters was originally introduced by Parker Brothers in 1969 with a soft foam ball?",
+      "a": "Nerf",
+      "choices": [
+        "Nerf",
+        "Super Soaker",
+        "Beyblade",
+        "Hot Wheels"
+      ]
+    },
+    {
+      "q": "In the spinning-top battle toy franchise Beyblade, what is the name of the plastic arena where tops clash?",
+      "a": "A Beystadium",
+      "choices": [
+        "A Beystadium",
+        "A Battle Dome",
+        "A Spin Ring",
+        "A Duel Deck"
+      ]
+    },
+    {
+      "q": "What colorful, customizable foam clogs made by a Colorado company can be decorated with snap-in charms called Jibbitz?",
+      "a": "Crocs",
+      "choices": [
+        "Crocs",
+        "Hey Dude",
+        "Birkenstocks",
+        "Vans"
+      ]
+    },
+    {
+      "q": "In the classic board game Clue, what three things must a player correctly deduce to win the game?",
+      "a": "The suspect, the weapon, and the room",
+      "choices": [
+        "The suspect, the weapon, and the room",
+        "The suspect, the motive, and the time",
+        "The weapon, the room, and the escape route",
+        "The suspect, the accomplice, and the room"
+      ]
+    },
+    {
+      "q": "In the classic game Battleship, how many pegs long is the largest ship, the Aircraft Carrier?",
+      "a": "5",
+      "choices": [
+        "5",
+        "4",
+        "6",
+        "3"
+      ]
+    },
+    {
+      "q": "How many cards are in a standard deck of playing cards, not counting the Jokers?",
+      "a": "52",
+      "choices": [
+        "52",
+        "48",
+        "54",
+        "56"
+      ]
+    },
+    {
+      "q": "In Pokémon, what is the name of the iconic yellow Electric-type mascot who is Ash Ketchum's partner?",
+      "a": "Pikachu",
+      "choices": [
+        "Pikachu",
+        "Eevee",
+        "Charmander",
+        "Jigglypuff"
+      ]
+    },
+    {
+      "q": "What is the name of the paddle sport that combines elements of tennis, badminton, and ping-pong and became the fastest-growing sport in the U.S.?",
+      "a": "Pickleball",
+      "choices": [
+        "Pickleball",
+        "Squash",
+        "Racquetball",
+        "Padel"
       ]
     }
   ],
