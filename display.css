@@ -399,6 +399,42 @@
   opacity: 0.4;
 }
 
+/* Sequential Game Show Host Voiceover Reveal */
+.disp-choice-card.disp-choice-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.95);
+  pointer-events: none;
+}
+
+.disp-choice-card.disp-choice-reading {
+  border-color: var(--gold-400);
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  box-shadow: 0 0 0 4px rgba(245, 214, 123, 0.55), 0 10px 24px rgba(161, 98, 7, 0.2);
+  animation: dispChoicePopIn 0.36s cubic-bezier(0.2, 1.3, 0.3, 1);
+}
+
+@keyframes dispChoicePopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.disp-timer-bar-wrap.reading {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 24px rgba(245, 214, 123, 0.35);
+}
+
+.disp-timer-bar-wrap.reading .disp-timer-clock {
+  color: var(--gold-300);
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+}
+
 .disp-outcome-banner {
   margin-top: 20px;
   padding: 16px 22px;
