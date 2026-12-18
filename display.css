@@ -557,3 +557,32 @@
   font-size: clamp(0.95rem, 1.5vw, 1.25rem);
   padding: 10px 22px;
 }
+
+/* ==================== Enhanced Fullscreen Controls ==================== */
+.disp-ctrl-btn {
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  color: var(--pine-950);
+  border: none;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.disp-ctrl-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+body.is-fullscreen .disp-floating-controls {
+  opacity: 0.12;
+  transition: opacity 0.25s ease;
+}
+
+body.is-fullscreen .disp-floating-controls:hover {
+  opacity: 1;
+}
+
+body.is-fullscreen .disp-ctrl-btn {
+  background: rgba(12, 36, 25, 0.85);
+  color: var(--snow-100);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}

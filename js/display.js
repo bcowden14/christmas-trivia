@@ -36,14 +36,40 @@ function init() {
     if (wheel) wheel.resize();
   });
 
-  // Fullscreen button
-  document.getElementById('btn-disp-fullscreen').addEventListener('click', () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
+  // Fullscreen button, 'F' shortcut, and header double-click
+  const fsBtn = document.getElementById('btn-disp-fullscreen');
+  const toggleFullscreen = () => {
+    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    if (!isFs) {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) req.call(el)?.catch?.(() => {});
     } else {
-      document.exitFullscreen?.().catch(() => {});
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) exit.call(document)?.catch?.(() => {});
+    }
+  };
+
+  const syncFullscreenUI = () => {
+    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    document.body.classList.toggle('is-fullscreen', isFs);
+    if (fsBtn) {
+      fsBtn.textContent = isFs ? '✕ Exit Fullscreen' : '⛶ Go Fullscreen (F)';
+    }
+    if (wheel) setTimeout(() => wheel.resize(), 80);
+  };
+
+  if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
+  document.querySelector('.disp-header')?.addEventListener('dblclick', toggleFullscreen);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'f' || e.key === 'F') {
+      e.preventDefault();
+      toggleFullscreen();
     }
   });
+  document.addEventListener('fullscreenchange', syncFullscreenUI);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+  syncFullscreenUI();
 
   // Setup BroadcastChannel + localStorage fallback
   if ('BroadcastChannel' in window) {
