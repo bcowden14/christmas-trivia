@@ -3,7 +3,7 @@
  * Zero external audio files needed — works 100% offline in any classroom!
  */
 
-import { customAudio } from './custom-audio.js?v=27';
+import { customAudio } from './custom-audio.js?v=31';
 
 export const FUNNY_MISS_MODES = [
   { id: 'random', label: '🎲 Random Funny Mix (Recommended)' },
@@ -191,6 +191,7 @@ class SoundManager {
 
   /** Joyful holiday ding-ding + sleigh bell sparkle for a correct answer */
   playCorrect() {
+    if (customAudio.playNext('correct', { muted: this.muted })) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
 
@@ -580,6 +581,7 @@ class SoundManager {
 
   /** Dramatic bright game-show "TA-DA!" chord + sleigh bell burst on answer reveal */
   playRevealTaDa() {
+    if (customAudio.playNext('correct', { muted: this.muted })) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
 

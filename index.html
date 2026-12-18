@@ -394,6 +394,20 @@
                 <div class="audio-clip-list" id="audio-list-win"></div>
               </div>
 
+              <div class="audio-slot-box" data-slot="correct">
+                <div class="audio-slot-head">
+                  <div>
+                    <div class="audio-slot-title">✅ Right Answer</div>
+                    <div class="audio-slot-meta" id="audio-meta-correct">Using built-in sound</div>
+                  </div>
+                  <label class="btn btn-sm btn-evergreen audio-upload-btn">
+                    + Upload MP3(s)
+                    <input type="file" id="upload-audio-correct" accept="audio/mpeg,audio/mp3,audio/*" multiple hidden />
+                  </label>
+                </div>
+                <div class="audio-clip-list" id="audio-list-correct"></div>
+              </div>
+
               <div class="audio-slot-box" data-slot="wrong">
                 <div class="audio-slot-head">
                   <div>
@@ -584,6 +598,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/app.js?v=30"></script>
+  <script type="module" src="js/app.js?v=31"></script>
 </body>
 </html>

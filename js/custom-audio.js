@@ -12,13 +12,13 @@
 
 const DB_NAME = 'christmas-trivia-custom-audio-v1';
 const STORE_NAME = 'clips';
-export const AUDIO_SLOTS = ['win', 'wrong', 'wheel'];
+export const AUDIO_SLOTS = ['win', 'correct', 'wrong', 'wheel'];
 
 class CustomAudioManager {
   constructor() {
     this.dbPromise = null;
-    this.clipsBySlot = { win: [], wrong: [], wheel: [] };
-    this.nextIndex = { win: 0, wrong: 0, wheel: 0 };
+    this.clipsBySlot = { win: [], correct: [], wrong: [], wheel: [] };
+    this.nextIndex = { win: 0, correct: 0, wrong: 0, wheel: 0 };
     this.activeWheelAudio = null;
     this.activeSfxAudio = null;
     this.readyPromise = this.init();

@@ -17,8 +17,8 @@ import {
 } from './bracket.js?v=22';
 import { DEFAULT_CATEGORIES, QUESTION_BANK } from './questions.js?v=23';
 import { CategoryWheel } from './wheel.js?v=27';
-import { sound, FUNNY_MISS_MODES } from './sound.js?v=30';
-import { customAudio, AUDIO_SLOTS } from './custom-audio.js?v=27';
+import { sound, FUNNY_MISS_MODES } from './sound.js?v=31';
+import { customAudio, AUDIO_SLOTS } from './custom-audio.js?v=31';
 
 const STORAGE_KEY = 'christmas-trivia-5th-grade-v1';
 const CATEGORIES_VERSION = 4;
@@ -522,7 +522,14 @@ function initCustomAudioUI() {
       input.value = '';
       renderCustomAudioLists();
       if (count > 0) {
-        const slotName = slot === 'win' ? 'Win' : slot === 'wrong' ? 'Wrong Answer' : 'Wheel Spin';
+        const slotName =
+          slot === 'win'
+            ? 'Round Win'
+            : slot === 'correct'
+            ? 'Right Answer'
+            : slot === 'wrong'
+            ? 'Wrong Answer'
+            : 'Wheel Spin';
         showToast(`🎵 Added ${count} ${slotName} audio clip${count > 1 ? 's' : ''}!`);
       }
     });
@@ -536,6 +543,7 @@ function initCustomAudioUI() {
 function renderCustomAudioLists() {
   const defaultMeta = {
     win: 'Using built-in sound',
+    correct: 'Using built-in sound',
     wrong: 'Using built-in sound',
     wheel: 'Using built-in Wheel of Fortune clack',
   };
